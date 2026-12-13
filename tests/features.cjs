@@ -2289,6 +2289,12 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
 // 0.9.3.183: без пацієнта після старту відкрито «Пацієнт і лікар», а не порожню область
 { const pr=w.eval('PID'); w.eval('PID=null'); w.localStorage.removeItem('po.last'); w.eval('clearAll(true)'); w.eval('restoreLast()');
   ok('Без пацієнта після старту відкрито вкладку «Пацієнт і лікар»', !w.eval('PID') && !w.eval('patientName()') && w.eval('TABS[active].id')==='meta', JSON.stringify([w.eval('TABS[active].id'), pr])); }
+// 0.9.3.184: блок «Направлення» згорнуто/відкрито кліком або Enter, стан узгоджено з aria-expanded (синтетичні дані; режим повертається)
+{ const hd=doc.querySelector('.ref-h'); const prev=w.eval('MODE'); doc.querySelector('[data-mode="hosp"]').click();
+  const st=()=>hd.classList.contains('ref-open') && hd.getAttribute('aria-expanded')==='true';
+  const s0=st(); hd.click(); const s1=st(); hd.click(); const s2=st();
+  doc.querySelector('[data-mode="'+prev+'"]').click();
+  ok('Направлення (п. 9 ф. 003/о): клік по заголовку відкриває й згортає блок (стан у класі й aria-expanded)', s0!==s1 && s1!==s2 && s0===s2 && w.eval('MODE')===prev, JSON.stringify([s0,s1,s2,prev])); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
