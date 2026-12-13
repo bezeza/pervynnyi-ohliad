@@ -2667,3 +2667,6 @@ body.pop-ext .tn-card{display:none!important}
 
 /* 0.9.3.182 — пояснення під неправильною датою народження */
 .dob-msg{display:block;margin-top:2px;font-size:12px;color:#a12a2a}
+/* 0.9.3.184 — блок «Направлення» згорнуто за замовчуванням */
+.ref-h{cursor:pointer}
+.ref-h:not(.ref-open) ~ .ref-f{display:none!important}
