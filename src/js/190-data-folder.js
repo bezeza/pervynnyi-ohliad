@@ -109,7 +109,7 @@ async function fsLoad(how){
   for await (const [nm, fh] of pd.entries()){
     if (!/\.json$/.test(nm) || fh.kind !== 'file') continue;
     try{ const o = JSON.parse(await (await fh.getFile()).text()); if (!o || o.type !== 'po-patients') continue;
-      for (const id in o.items){ const it = o.items[id]; if (it && it.snap && it.snap.f && (!st[id] || (it.updated || 0) > (st[id].updated || 0))){ st[id] = it; n++; } } }catch(e){}
+      for (const id in o.items){ const it = o.items[id]; if (it && it.snap && it.snap.f && (!st[id] || (it.updated || 0) > (st[id].updated || 0))){ st[id] = it; try{ scrubImportedItems({[id]: it}); }catch(e){} n++; } } }catch(e){}
   }
   if (n) saveStore(st);
   let changed = false;
