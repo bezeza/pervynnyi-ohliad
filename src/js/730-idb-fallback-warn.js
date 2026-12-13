@@ -16,7 +16,7 @@ function plainFallbackMark(){
   return r; }; }
 { const d0 = v2stDraw; v2stDraw = function(){
   const r = d0.apply(this, arguments);
-  try{ if (PLAIN_FALLBACK && !IDB.ok && V2ST.bar && !V2ST.bar.hidden) V2ST.bar.append(h('span', {class:'st-warn'}, PLAIN_WARN_TEXT)); }catch(e){}
+  try{ if (V2ST.bar) V2ST.bar.querySelectorAll('.st-warn').forEach(n=>n.remove()); if (PLAIN_FALLBACK && !IDB.ok && V2ST.bar && !V2ST.bar.hidden) V2ST.bar.append(h('span', {class:'st-warn'}, PLAIN_WARN_TEXT)); }catch(e){}
   return r; }; }
 /* без IndexedDB пацієнта можуть не зберігати одразу: перевіряємо після старту */
 setTimeout(()=>{ if (!IDB.ok){ PLAIN_FALLBACK = true; try{ v2stLater(); }catch(e){} } }, 4000);
