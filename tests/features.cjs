@@ -2197,6 +2197,28 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
     try{ for (const k of ['ter','pulm','nevr','khir','amb']){ const h=blanksWordHtml([k]); const a=fs(h), l=lh(h); o[k]=a.length>20&&Math.min(...a)>=7.5&&(l.length>0&&Math.min(...l)>=1.09)&&(h.match(/page-break-inside:avoid/g)||[]).length>=2; }
     }finally{ window.getComputedStyle=gcs0; } o.reset = BW_FS===1&&BW_LH===1&&BW_MINF===0&&(typeof BW_MINLH==='undefined'||BW_MINLH===0); return JSON.stringify(o); })()`);
     const o=JSON.parse(r); ok('Word-бланки: щоденники (терапія, пульмо, невро, хірургія, амб.) — шрифт ≥ 7,5 пт, інтервал ≥ 1,1, 2 на аркуш; налаштування скидаються', Object.values(o).every(Boolean), r); }
+  // 0.9.3.173 — аудит 30.11: NEWS2 шкала 2 на повітрі, апіксабан при ВТЕ, класи взаємодій (727-audit-calc-fixes.js)
+  { const r=w.eval(`(()=>{ const o={}; const ids=['rr','spo','sbp','hr','t']; const keep={}; ids.forEach(k=>keep[k]=document.getElementById('pt_'+k).value);
+    const set=(k,v)=>{ document.getElementById('pt_'+k).value=v; }; const c=CALCS.find(x=>x.id==='news'); const box=k=>document.getElementById('c_news_'+k);
+    const sel=document.querySelector('[id^="c_news_avpu"]'); const av0=sel?sel.value:null; if (sel){ sel.value=sel.options[1].value; }
+    set('rr','16'); set('sbp','130'); set('hr','80'); set('t','36,8');
+    box('s2').checked=true; box('o2').checked=false;
+    set('spo','98'); o.airHigh=c.run(c).score; set('spo','90'); o.air90=c.run(c).score; set('spo','84'); o.air84=c.run(c).score;
+    box('o2').checked=true; set('spo','98'); o.o2High=c.run(c).score;
+    box('s2').checked=false; box('o2').checked=false; set('spo','98'); o.sc1=c.run(c).score;
+    o.kept=document.getElementById('pt_spo').value==='98';
+    ids.forEach(k=>set(k,keep[k])); if (sel) sel.value=av0;
+    const ck=curKey; const cr=document.getElementById('pt_cr'), crk=cr?cr.value:''; 
+    const rn=renalNow; renalNow=()=>({v:25,l:'КК'});
+    curKey='pe'; o.apiPe=renalMsg({drug:'Апіксабан'}); curKey='af'; o.apiAf=renalMsg({drug:'Апіксабан'});
+    renalNow=()=>({v:10,l:'КК'}); curKey='pe'; o.api10=renalMsg({drug:'Апіксабан'});
+    renalNow=rn; curKey=ck;
+    o.pen=DCLS.pen.includes('Ампіцилін'); o.ac=DCLS.ac.includes('Варфарин'); o.raas=['Сакубітрил/валсартан','Лозартан','Периндоприл/амлодипін'].every(n=>DCLS.raas.includes(n));
+    return JSON.stringify(o); })()`); const o=JSON.parse(r);
+    ok('NEWS2 шкала 2: SpO2 98 % на повітрі — 0 балів за SpO2 (як 90 %), на кисні — 3 + 2 за кисень', o.airHigh===o.air90 && o.air84!==o.air90 && parseInt(o.o2High)===parseInt(o.air90)+5 && o.kept, r);
+    ok('NEWS2 шкала 1 не змінилась (SpO2 98 % — 0 балів)', o.sc1===o.air90, r);
+    ok('Апіксабан, КК 25: при ТЕЛА дозу не знижують, при ФП — 2,5 мг × 2; КК 10 — не застосовувати', /не знижують/.test(o.apiPe) && !/не знижують/.test(o.apiAf) && /2,5 мг 2 р\/д/.test(o.apiAf) && /не застосовувати/.test(o.api10), r);
+    ok('Взаємодії: ампіцилін — пеніциліни, варфарин — антикоагулянти, сакубітрил/валсартан, лозартан, периндоприл/амлодипін — РААС', o.pen && o.ac && o.raas, r); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

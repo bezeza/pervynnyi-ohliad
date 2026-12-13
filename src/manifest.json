@@ -214,6 +214,7 @@
   "721-dept-overview.js",
   "722-nurse-sheet.js",
   "724-blanks-word.js",
-  "726-prelim-dx.js"
+  "726-prelim-dx.js",
+  "727-audit-calc-fixes.js"
  ]
 }
