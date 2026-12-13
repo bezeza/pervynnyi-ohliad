@@ -2661,3 +2661,6 @@ body.pop-ext .tn-card{display:none!important}
 
 /* 0.9.3.178 — попередження в запасному режимі без IndexedDB */
 .st-warn{display:block;font-weight:600;color:#7a3300}
+
+/* 0.9.3.181 — попередження про папку даних у рядку стану */
+.st-folder{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#7a3300}

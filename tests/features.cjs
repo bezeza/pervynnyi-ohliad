@@ -2273,6 +2273,12 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   const hh = w.eval(`(loadStore()['${id}'] || {}).snap.diaries[0].html`) || '';
   ok('Імпорт з файлу: HTML щоденника очищено (без onerror), текст «ок» і тег <b> лишилися', typeof hh === 'string' && !/onerror/i.test(hh) && /<b>ок<\/b>/.test(hh) && !w.__px, hh);
   w.eval(`(()=>{ const s = loadStore(); delete s['${id}']; saveStore(s); })()`); }
+// 0.9.3.181: папку даних не підключено — попередження в рядку стану (одне, без дублів; синтетичний пацієнт)
+{ w.showDirectoryPicker=()=>{}; set('meta_pib','Тестовий Пацієнт'); w.eval('v2stLater()'); await sleep(60); w.eval('v2stLater()'); await sleep(60);
+  const fw=doc.querySelectorAll('.st-folder'); const sp=fw[0];
+  ok('Папку не підключено: рядок стану показує «Дані лише в цьому браузері» з кнопкою «Підключити папку» (одна, без дублів)', fw.length===1 && !w.eval('V2ST.bar.hidden') && /Дані лише в цьому браузері/.test(sp.textContent) && [...sp.querySelectorAll('button')].some(b=>b.textContent==='Підключити папку'), fw.length+' '+(sp&&sp.textContent));
+  delete w.showDirectoryPicker; w.eval('v2stLater()'); await sleep(60);
+  ok('Без підтримки папок попередження не показується', doc.querySelectorAll('.st-folder').length===0); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
