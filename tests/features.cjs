@@ -2304,6 +2304,17 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
 // 0.9.3.189: попередження в запасному режимі — одне в рядку стану після кількох оновлень (без дублів)
 { w.eval('PLAIN_FALLBACK=true; V2ST.state=""; v2stDraw(); v2stDraw(); v2stDraw(); v2stDraw()'); const n=doc.querySelectorAll('.st-warn').length;
   ok('Запасний режим: «Без шифрування…» у рядку стану один після 4 оновлень', n===1 && !w.eval('IDB.ok'), 'count='+n); }
+// 0.9.3.191: імпорт із папки даних очищує HTML щоденника (синтетичний пацієнт з «шкідливим» тегом)
+{ const oldDir=w.eval('FS.dir'), oldOk=w.eval('FS.ok');
+  const rec={type:'po-patients', items:{t_fold_fix:{name:'Тест Папка', updated:Date.now()+1000, snap:{f:1, diaries:[{html:'<b>ок</b><img src=x onerror="window.__pf=1">'}]}}}};
+  const fh={kind:'file', getFile:async()=>({text:async()=>JSON.stringify(rec)})};
+  w.eval('FS.dir=null'); w.__fake={entries:async function*(){ yield ['Тест_t_fold_fix.json', fh]; }, getDirectoryHandle:async()=>w.__fake, getFileHandle:async()=>{ throw new Error('nofile'); }};
+  w.eval('FS.dir=window.__fake; FS.ok=true');
+  try{ await w.eval('fsLoad("fill")'); }catch(e){}
+  const h=w.eval("(loadStore().t_fold_fix||{}).snap?loadStore().t_fold_fix.snap.diaries[0].html:''");
+  w.eval("FS.dir=null; FS.ok="+(oldOk?'true':'false')+"; delete window.__fake; const st=loadStore(); delete st.t_fold_fix; saveStore(st);");
+  ok('Імпорт із папки даних: HTML щоденника очищено (onerror прибрано, <b> лишено)', /<b>ок<\/b>/.test(h) && !/onerror/.test(h) && !w.eval('window.__pf'), JSON.stringify(h));
+}
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
