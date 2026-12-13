@@ -2658,3 +2658,6 @@ body.pop-ext .tn-card{display:none!important}
 /* 0.9.3.156 — «Лист на сьогодні» */
 .nurse-l{margin:4px 0 8px 18px;padding:0}
 .nurse-l li.nurse-inj{font-weight:600}
+
+/* 0.9.3.178 — попередження в запасному режимі без IndexedDB */
+.st-warn{display:block;font-weight:600;color:#7a3300}

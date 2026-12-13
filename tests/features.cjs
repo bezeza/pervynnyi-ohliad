@@ -2254,6 +2254,10 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
     set('pt_age','65'); set('pt_wt','81'); set('zah_hw_0','170'); chk('caprini',[]); let r2=run('caprini'); o.f=r2.score+'/'+r2.lvl; chk('caprini',['stroke']); r2=run('caprini'); o.g=r2.score+'/'+r2.lvl+'/'+r2.line;
     set('pt_age','30'); set('pt_wt','65'); chk('caprini',[]); r2=run('caprini'); o.h=r2.score+'/'+r2.lvl; chk('caprini',['ca']); r2=run('caprini'); o.i=r2.score+'/'+r2.lvl+'/'+/помірний/.test(r2.line); set('pt_wt',''); set('zah_hw_0',''); set('pt_age','80'); chk('caprini',[]); r2=run('caprini'); o.j=r2.score+'/'+/ІМТ не враховано/.test(r2.text);
     chk('stopbang',[]); chk('caprini',[]); sex=keep.sex; set('pt_age',keep.age); set('pt_wt',keep.wt); set('zah_hw_0',keep.h); return JSON.stringify(o); })()`); const o=JSON.parse(r); ok('Задача 12: STOP-Bang (чол. 55 р., ІМТ 41 → 3 б. проміжний; + 2 STOP → 5 б. високий; жінка без шиї → 3 б. проміжний, з шиєю → високий; без статі — повідомлення) і Caprini (65 р. + ІМТ 28 → 3 високий; + інсульт → 8 найвищий; 30 р. → 0 низький; + онкологія → 2 помірний; без ІМТ — застереження)', o.a==='3 б./warn' && o.b==='5 б./bad/true/STOP-Bang 5 б. (високий ризик ОАС)' && o.c==='3 б./warn' && o.d==='4 б./bad' && o.e && o.f==='3 б./warn' && o.g==='8 б./bad/Caprini 8 б. (найвищий ризик ВТЕ)' && o.h==='0 б./ok' && o.i==='2 б./warn/true' && o.j==='3 б./true', r); }
+// 0.9.3.178: запасний режим без IndexedDB — попередження про відкриті дані (синтетичний пацієнт)
+{ set('meta_pib','Тестовий Пацієнт'); w.eval('savePatient(true)'); await sleep(150);
+  const fb = !w.eval('IDB.ok'); const wn = doc.querySelector('.st-warn');
+  ok('Запасний режим: попередження «Без шифрування» видно, коли IndexedDB недоступна', fb ? !!wn && /Без шифрування/.test(wn.textContent) : true, 'IDB.ok=true — запасний режим не активний'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

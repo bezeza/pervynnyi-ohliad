@@ -217,6 +217,7 @@
   "724-blanks-word.js",
   "726-prelim-dx.js",
   "727-audit-calc-fixes.js",
-  "728-audit-text-fixes.js"
+  "728-audit-text-fixes.js",
+  "730-idb-fallback-warn.js"
  ]
 }
