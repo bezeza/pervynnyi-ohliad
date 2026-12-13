@@ -2710,7 +2710,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.172 від 22.11.2026">v0.9.3.172 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.173 від 30.11.2026">v0.9.3.173 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -4933,8 +4933,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.172', VDATE = '22.11.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.173', VDATE = '30.11.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.173', '30.11.2026', 'за аудитом 30.11: NEWS2 (шкала SpO2 № 2) — SpO2 ≥ 93 % на повітрі дає 0 балів; апіксабан — зниження до 2,5 мг × 2 при КК 15–29 підказується лише при ФП, для ТГВ/ТЕЛА дозу не знижують; перевірка алергії й взаємодій знає ампіцилін, варфарин, сакубітрил/валсартан, лозартан, периндоприл/амлодипін'],
   ['0.9.3.172', '22.11.2026', 'Бланки у Word: щоденники знову по 2 на аркуш (терапія теж), шрифт щоденників не менше 7,5 пт, інтервал не менше 1,1 від шрифту; налаштування експорту скидаються після кожного експорту.'],
   ['0.9.3.171', '19.11.2026', 'Щоденник з огляду не вигадує: колір шкіри (гіперемія, землисто-сірий, ціаноз), «дихання ослаблене» лише якщо воно в огляді, крепітація не стає «вологими хрипами», «ритм правильний» лише якщо ритм оцінено.'],
   ['0.9.3.169', '22.11.2026', '«Попередній діагноз» до підтвердження: для ТЕЛА, інсульту, ШКК, менінгіту, пневмонії шаблон знає підтверджуюче обстеження — поки результату немає, «Попередній діагноз: … — потребує підтвердження: …», після внесення результату автоматично «Клінічний діагноз». Ручний вибір лікаря сильніший; в епікризі без підтвердження лишається «Попередній» із зауваженням у «Перевірці».'],
@@ -25009,6 +25010,33 @@ document.addEventListener('change', ev=>{ try{ const e = vydEl(); if (e && ev.ta
 { const r0 = restore; restore = function(S){ const r = r0.apply(this, arguments); try{ const e = vydEl(); if (e){ if (S && S.vm) e.dataset.man = '1'; else delete e.dataset.man; } }catch(x){} return r; }; }
 { const a0 = applyPreset; applyPreset = function(){ const e = vydEl(); if (e) delete e.dataset.man; return a0.apply(this, arguments); }; }
 { const c0 = clearAll; clearAll = function(){ const e = vydEl(); if (e) delete e.dataset.man; return c0.apply(this, arguments); }; }
+/* 0.9.3.173 — виправлення за незалежним аудитом 30.11.2026 (docs/AUDIT-2026-11-30.md). Наявні функції не переписано — лише обгортки.
+   A-05  NEWS2, шкала SpO2 № 2 (RCP, NEWS2 2017, табл. 1): SpO2 ≥ 93 % на ПОВІТРІ — 0 балів; 93–94 / 95–96 / ≥ 97 % дають 1 / 2 / 3 бали
+         лише на кисні. Раніше бали нараховувалися й на повітрі.
+   A-06  Апіксабан: зниження до 2,5 мг × 2 р/д при КК 15–29 мл/хв — лише при фібриляції передсердь (SmPC Eliquis, EMA, розд. 4.2).
+         Для лікування ТГВ/ТЕЛА і профілактики ВТЕ дозу за ниркову функцію не знижують; при КК 15–29 — з обережністю; < 15 — не застосовувати.
+   A-07  Класи взаємодій: ампіцилін — пеніциліни (алергія); варфарин — антикоагулянти; сакубітрил/валсартан, лозартан,
+         периндоприл/амлодипін — блокатори РААС (поєднання іАПФ з сакубітрилом/валсартаном протипоказане). */
+try{
+  [['pen', ['Ампіцилін']], ['ac', ['Варфарин']], ['raas', ['Сакубітрил/валсартан', 'Лозартан', 'Периндоприл/амлодипін']]]
+    .forEach(([c, L])=>L.forEach(n=>{ if (DCLS[c] && !DCLS[c].includes(n)) DCLS[c].push(n); }));
+}catch(e){}
+{ const c = CALCS.find(x=>x.id === 'news');
+  if (c){ const r0 = c.run;
+    c.run = function(cc){
+      const e = document.getElementById('pt_spo'), sp = pv('spo');
+      if (!(cc.on('s2') && !cc.on('o2') && sp >= 93) || !e) return r0.apply(this, arguments);
+      /* на повітрі ≥ 93 % за шкалою 2 — 0 балів, як і 88–92 %: рахуємо з 90 % і повертаємо поле як було */
+      const keep = e.value; e.value = '90';
+      try{ return r0.apply(this, arguments); } finally { e.value = keep; }
+    }; } }
+{ const rm0 = renalMsg;
+  renalMsg = function(it){
+    const m = rm0.apply(this, arguments);
+    if (!m || !/^Апіксабан/i.test(String(it && it.drug || '')) || (typeof curKey !== 'undefined' && curKey === 'af')) return m;
+    const k = typeof renalNow === 'function' ? renalNow() : null; if (!k || k.v < 15) return m;
+    return `${k.l} ${k.v} мл/хв: дозу апіксабану для лікування чи профілактики ВТЕ не знижують — з обережністю; 2,5 мг × 2 р/д — лише при ФП (перевірте за інструкцією)`;
+  }; }
 </script>
 
 </body>
