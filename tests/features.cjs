@@ -2295,6 +2295,12 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   const s0=st(); hd.click(); const s1=st(); hd.click(); const s2=st();
   doc.querySelector('[data-mode="'+prev+'"]').click();
   ok('Направлення (п. 9 ф. 003/о): клік по заголовку відкриває й згортає блок (стан у класі й aria-expanded)', s0!==s1 && s1!==s2 && s0===s2 && w.eval('MODE')===prev, JSON.stringify([s0,s1,s2,prev])); }
+// 0.9.3.188: у шапці немає чіпів «Ч/Ж»; перемикач «Чоловік/Жінка» ховає підказку «Стать?» (синтетичний пацієнт)
+{ const prevSex=w.eval('sex'); set('meta_pib','Тестовий Пацієнт'); w.eval("sex=''; sexAsk()");
+  const sp=doc.getElementById('sexAsk'); const shown=!sp.hidden; const nb=sp.querySelectorAll('button').length;
+  doc.querySelector('#sexSeg [data-sex="f"]').click(); const hid=sp.hidden;
+  ok('Стать: у шапці немає чіпів «Ч/Ж»; підказка «Стать?» видна, доки не вибрано в перемикачі «Чоловік/Жінка»', shown && nb===0 && hid && doc.querySelector('#sexSeg [data-sex="f"]').textContent==='Жінка', JSON.stringify([shown,nb,hid]));
+  w.eval(`sex=${JSON.stringify(prevSex)}; sexAsk()`); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
