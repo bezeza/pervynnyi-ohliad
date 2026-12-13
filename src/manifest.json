@@ -219,6 +219,7 @@
   "727-audit-calc-fixes.js",
   "728-audit-text-fixes.js",
   "730-idb-fallback-warn.js",
-  "731-pin-weak-warn.js"
+  "731-pin-weak-warn.js",
+  "729-import-sanitize.js"
  ]
 }

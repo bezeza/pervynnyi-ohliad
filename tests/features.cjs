@@ -2267,6 +2267,12 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   ok('PIN «Abc12345» (довший, з літерами): попередження ховається', strongHidden);
   const dl = p1.closest('.navsheet,[role=dialog]'); if (dl) dl.remove();
   ok('Налаштування PIN: чесний опис ліміту спроб', !!doc.querySelector('.pin-honest') && /не від того, хто має доступ/.test(doc.querySelector('.pin-honest').textContent)); }
+// 0.9.3.180: HTML щоденника з файлу очищується під час внесення (синтетичний пацієнт, без реальних даних)
+{ const id = 't_imp_fixture'; w.__imp = {[id]:{name:'Тестовий Імпорт', updated: Date.now(), snap:{f:{}, cache:{}, rx:[], res:[], diaries:[{dt:'2026-12-01T10:00', html:'<b>ок</b><img src=x onerror="window.__px=1">', data:{f:{}}}]}}};
+  w.eval('trApply(trPlan(window.__imp), null)'); await sleep(50);
+  const hh = w.eval(`(loadStore()['${id}'] || {}).snap.diaries[0].html`) || '';
+  ok('Імпорт з файлу: HTML щоденника очищено (без onerror), текст «ок» і тег <b> лишилися', typeof hh === 'string' && !/onerror/i.test(hh) && /<b>ок<\/b>/.test(hh) && !w.__px, hh);
+  w.eval(`(()=>{ const s = loadStore(); delete s['${id}']; saveStore(s); })()`); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
