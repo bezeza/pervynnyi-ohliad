@@ -38,8 +38,8 @@ document.querySelectorAll('#sexSeg button').forEach(b=>b.addEventListener('click
     sx.setAttribute('aria-labelledby', 'sexLbl');
   } }
 /* у шапці — лише коли стать невідома */
-const SEX_ASK = h('span', {id:'sexAsk', class:'sexask', hidden:''}, h('span', {}, 'Стать?'),
-  ...[['m','Ч','Чоловік'],['f','Ж','Жінка']].map(([v, t, l])=>h('button', {type:'button', title:l, 'aria-label':'Стать: ' + l, onclick:()=>{ const b = document.querySelector(`#sexSeg button[data-sex="${v}"]`); if (b) b.click(); }}, t)));
+/* 0.9.3.187: чіпи «Ч/Ж» прибрано — два способи вказати стать були зайві; лишився перемикач «Чоловік/Жінка» в блоці «Пацієнт» */
+const SEX_ASK = h('span', {id:'sexAsk', class:'sexask', hidden:''}, h('span', {}, 'Стать?'));
 { const line = document.getElementById('ptline'), bar = document.getElementById('ptbar'); if (line && bar) bar.after(SEX_ASK); else if (line) line.append(SEX_ASK);
   /* у стилі «Класичний» рядок пацієнта стоїть поза main — без орієнтира текст «Стать?» поза регіонами (axe: region) */
   if (line && !line.getAttribute('role')){ line.setAttribute('role', 'region'); if (!line.getAttribute('aria-label')) line.setAttribute('aria-label', 'Пацієнт'); } }
