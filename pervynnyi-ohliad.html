@@ -2711,12 +2711,15 @@ body.pop-ext .tn-card{display:none!important}
 
 /* 0.9.3.181 — попередження про папку даних у рядку стану */
 .st-folder{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#7a3300}
+
+/* 0.9.3.182 — пояснення під неправильною датою народження */
+.dob-msg{display:block;margin-top:2px;font-size:12px;color:#a12a2a}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.181 від 13.12.2026">v0.9.3.181 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.182 від 13.12.2026">v0.9.3.182 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -4939,8 +4942,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.181', VDATE = '13.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.182', VDATE = '13.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.182', '13.12.2026', 'Дата народження: неправильна або майбутня дата тепер має пояснення під полем (неіснуючий день, рік раніше 1900, дата в майбутньому); вік не розраховується, як і раніше'],
   ['0.9.3.181', '13.12.2026', 'Папку даних не підключено — попередження «Дані лише в цьому браузері» з кнопкою «Підключити папку» видно в рядку стану внизу (раніше лише смуга, яку можна відкласти «Пізніше»)'],
   ['0.9.3.180', '13.12.2026', 'Файли перенесення й копій: HTML щоденників очищується ще під час внесення (раніше — лише при відкритті пацієнта); файл з HTML не може вставити свій код у програму · перевірити: експорт пацієнта, у файлі в щоденнику дописати тег img з атрибутом onerror, прийняти файл — після відкриття пацієнта такий тег не виконується і не показується'],
   ['0.9.3.179', '13.12.2026', 'PIN: попередження про слабкий PIN (короткий або лише з цифр) під полем нового PIN — без блокування; у налаштуваннях чесно написано, що ліміт спроб захищає від випадкового підбору в програмі, а не від доступу до файлів браузера й копій; головний захист — довгий PIN · перевірити: Налаштування → PIN, ввести «123456» — з’явиться попередження, «Abc12345» — ні'],
@@ -25202,6 +25206,34 @@ function folderWarnPaint(){
   const r = f0.apply(this, arguments);
   try{ v2stLater(); }catch(e){}
   return r; }; }
+/* ===== 0.9.3.182: неправильна дата народження — видно текст під полем, а не лише рамка =====
+   683-ui-patient.js уже ставить червону рамку і aria-invalid, але лікар бачить лише порожній вік.
+   Тут під полем з маскою з'являється пояснення причини. Вік при цьому не розраховується (як і раніше).
+   Окремий слухач на полі; наявний обробник не міняємо. */
+function dobMsgText(t){
+  const dg = (t.value || '').replace(/\D/g, '');
+  if (dg.length !== 8) return '';
+  const dd = +dg.slice(0, 2), mm = +dg.slice(2, 4), yy = +dg.slice(4), D = new Date(yy, mm - 1, dd);
+  if (!(D.getFullYear() === yy && D.getMonth() === mm - 1 && D.getDate() === dd)) return 'Такої дати не існує — перевірте день і місяць. Вік не визначено, доки дату не виправлено.';
+  if (yy < 1900) return 'Рік раніший за 1900 — перевірте рік. Вік не визначено, доки дату не виправлено.';
+  if (D > new Date()) return 'Дата народження в майбутньому — перевірте рік. Вік не визначено, доки дату не виправлено.';
+  return '';
+}
+function dobMsgPaint(t, msg){
+  const text = dobMsgText(t);
+  msg.textContent = text; msg.hidden = !text;
+  if (text) t.setAttribute('aria-describedby', 'dob-msg'); else t.removeAttribute('aria-describedby');
+}
+function dobMsgAttach(){
+  const t = V2P.t; if (!t || t.dataset.dobMsg) return;
+  t.dataset.dobMsg = '1';
+  const msg = h('span', {id:'dob-msg', class:'dob-msg', hidden:''});
+  t.after(msg);
+  t.addEventListener('input', ()=>dobMsgPaint(t, msg));
+  dobMsgPaint(t, msg);
+}
+{ const p0 = v2pDob; v2pDob = function(){ const r = p0.apply(this, arguments); try{ dobMsgAttach(); }catch(e){} return r; }; }
+{ onUpdate('733-dob-msg', ()=>{ try{ dobMsgAttach(); }catch(e){} }); }
 </script>
 
 </body>

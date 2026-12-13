@@ -2279,6 +2279,13 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   ok('Папку не підключено: рядок стану показує «Дані лише в цьому браузері» з кнопкою «Підключити папку» (одна, без дублів)', fw.length===1 && !w.eval('V2ST.bar.hidden') && /Дані лише в цьому браузері/.test(sp.textContent) && [...sp.querySelectorAll('button')].some(b=>b.textContent==='Підключити папку'), fw.length+' '+(sp&&sp.textContent));
   delete w.showDirectoryPicker; w.eval('v2stLater()'); await sleep(60);
   ok('Без підтримки папок попередження не показується', doc.querySelectorAll('.st-folder').length===0); }
+// 0.9.3.182: неправильна дата народження — пояснення під полем, вік не рахується (синтетична дата)
+{ const t=$('meta_dob_t'); const fill=v=>{ t.value=v; ev(t,'input'); }; const msg=()=>{ const x=doc.getElementById('dob-msg'); return x&&!x.hidden?x.textContent:''; };
+  fill('32131962'); const a1=msg(), g1=$('meta_age').value, b1=t.getAttribute('aria-describedby');
+  fill('01012031'); const a2=msg();
+  fill('15031998'); const a3=msg(), g3=$('meta_age').value;
+  ok('Неправильна дата народження: текст під полем («Такої дати не існує», «в майбутньому»), вік порожній; коректна дата — без тексту й з віком', !!t && /Такої дати не існує/.test(a1) && g1==='' && b1==='dob-msg' && /майбутньому/.test(a2) && a3==='' && g3!=='', JSON.stringify([a1,g1,a2,a3,g3]));
+}
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

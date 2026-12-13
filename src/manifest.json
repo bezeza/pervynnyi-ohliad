@@ -221,6 +221,7 @@
   "730-idb-fallback-warn.js",
   "731-pin-weak-warn.js",
   "729-import-sanitize.js",
-  "732-folder-status-warn.js"
+  "732-folder-status-warn.js",
+  "733-dob-invalid-msg.js"
  ]
 }
