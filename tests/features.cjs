@@ -2301,6 +2301,9 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   doc.querySelector('#sexSeg [data-sex="f"]').click(); const hid=sp.hidden;
   ok('Стать: у шапці немає чіпів «Ч/Ж»; підказка «Стать?» видна, доки не вибрано в перемикачі «Чоловік/Жінка»', shown && nb===0 && hid && doc.querySelector('#sexSeg [data-sex="f"]').textContent==='Жінка', JSON.stringify([shown,nb,hid]));
   w.eval(`sex=${JSON.stringify(prevSex)}; sexAsk()`); }
+// 0.9.3.189: попередження в запасному режимі — одне в рядку стану після кількох оновлень (без дублів)
+{ w.eval('PLAIN_FALLBACK=true; V2ST.state=""; v2stDraw(); v2stDraw(); v2stDraw(); v2stDraw()'); const n=doc.querySelectorAll('.st-warn').length;
+  ok('Запасний режим: «Без шифрування…» у рядку стану один після 4 оновлень', n===1 && !w.eval('IDB.ok'), 'count='+n); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
