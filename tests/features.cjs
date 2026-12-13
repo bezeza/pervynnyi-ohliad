@@ -2258,6 +2258,15 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
 { set('meta_pib','Тестовий Пацієнт'); w.eval('savePatient(true)'); await sleep(150);
   const fb = !w.eval('IDB.ok'); const wn = doc.querySelector('.st-warn');
   ok('Запасний режим: попередження «Без шифрування» видно, коли IndexedDB недоступна', fb ? !!wn && /Без шифрування/.test(wn.textContent) : true, 'IDB.ok=true — запасний режим не активний'); }
+// 0.9.3.179: слабкий PIN — попередження без блокування; чесний опис ліміту спроб (синтетичні PIN)
+{ w.eval('drawPin()'); w.eval('pinSetDialog("on")'); await sleep(40);
+  const p1 = doc.querySelectorAll('input[autocomplete="new-password"]')[0]; const hint = doc.querySelector('.pin-weak');
+  p1.value = '123456'; p1.dispatchEvent(new w.Event('input')); const weakShown = !!hint && !hint.hidden;
+  p1.value = 'Abc12345'; p1.dispatchEvent(new w.Event('input')); const strongHidden = !!hint && hint.hidden;
+  ok('PIN «123456» (слабкий): з’являється попередження', weakShown);
+  ok('PIN «Abc12345» (довший, з літерами): попередження ховається', strongHidden);
+  const dl = p1.closest('.navsheet,[role=dialog]'); if (dl) dl.remove();
+  ok('Налаштування PIN: чесний опис ліміту спроб', !!doc.querySelector('.pin-honest') && /не від того, хто має доступ/.test(doc.querySelector('.pin-honest').textContent)); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
