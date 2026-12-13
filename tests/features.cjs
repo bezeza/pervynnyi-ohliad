@@ -2286,6 +2286,9 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   fill('15031998'); const a3=msg(), g3=$('meta_age').value;
   ok('Неправильна дата народження: текст під полем («Такої дати не існує», «в майбутньому»), вік порожній; коректна дата — без тексту й з віком', !!t && /Такої дати не існує/.test(a1) && g1==='' && b1==='dob-msg' && /майбутньому/.test(a2) && a3==='' && g3!=='', JSON.stringify([a1,g1,a2,a3,g3]));
 }
+// 0.9.3.183: без пацієнта після старту відкрито «Пацієнт і лікар», а не порожню область
+{ const pr=w.eval('PID'); w.eval('PID=null'); w.localStorage.removeItem('po.last'); w.eval('clearAll(true)'); w.eval('restoreLast()');
+  ok('Без пацієнта після старту відкрито вкладку «Пацієнт і лікар»', !w.eval('PID') && !w.eval('patientName()') && w.eval('TABS[active].id')==='meta', JSON.stringify([w.eval('TABS[active].id'), pr])); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
