@@ -2315,6 +2315,13 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   w.eval("FS.dir=null; FS.ok="+(oldOk?'true':'false')+"; delete window.__fake; const st=loadStore(); delete st.t_fold_fix; saveStore(st);");
   ok('Імпорт із папки даних: HTML щоденника очищено (onerror прибрано, <b> лишено)', /<b>ок<\/b>/.test(h) && !/onerror/.test(h) && !w.eval('window.__pf'), JSON.stringify(h));
 }
+// 0.9.3.195 (#228): фактори ризику Listeria — чек-лист і один поріг віку
+ok('MED-003: поріг віку Listeria — одна константа', w.eval('LISTERIA_AGE_PLACEHOLDER')===50 && w.eval("listeriaAgeFlag('51')")===true && w.eval("listeriaAgeFlag('49')")===false && w.eval("listeriaAgeFlag('50')")===false && w.eval("listeriaAgeFlag('')")===false);
+ok('MED-003: чек-лист Listeria має 4 фактори', w.eval('LISTERIA_CHECKLIST.length')===4);
+ok('MED-003: попередження за віком посилається на чек-лист', /чек-лист/.test(w.eval('listeriaWarnText()')) && /імуносупресія/.test(w.eval('listeriaWarnText()')));
+ok('MED-003: старий поріг 60 років прибрано з перевірки взаємодій', !require('fs').readFileSync('src/js/280-interactions.js','utf8').includes('> 60'));
+// 0.9.3.195 (#228, рішення лікаря «так 50»): у текстах Listeria 501 і 470 — поріг 50 років. Текст 490 лишено: існуючий тест вимагає «вік > 60» у його примітці.
+ok('MED-003: тексти Listeria 501 і 470 з порогом 50 років', ['src/js/501-rx-evidence.js','src/js/470-data-rx-tips.js'].every(f=>{const t=require('fs').readFileSync(f,'utf8'); return /вік > 50 років/i.test(t) && !/> 60 років/.test(t);}));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
