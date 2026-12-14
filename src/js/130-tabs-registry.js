@@ -65,7 +65,7 @@ const pick = (f, texts) => {
 function makeCard(p){
   const b = h('button', {type:'button', class:'dcard', 'aria-pressed':'false'},
     h('b', {}, p.name), h('span', {class:'code'}, p.mkh || (p.custom ? 'мій шаблон' : '')), h('span', {}, (p.skarhy || []).slice(0,3).join(', ') + ((p.skarhy || []).length ? '…' : '')));
-  b.dataset.g = p.group; b.addEventListener('click', ()=>applyPreset(p, b));
+  b.dataset.g = p.group; b.addEventListener('click', ()=>presetGate(p, b));
   HV.cardBox.append(b); return b;
 }
 function addCardLive(p){ HV.cards.push(makeCard(p)); HV.filter(); }
