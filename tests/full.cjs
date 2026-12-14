@@ -34,13 +34,17 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  ok('4. Вік рахується з дати народження', $('meta_age').value==='68');
  // 5 профілі хвороб
  const vis=()=>[...doc.querySelectorAll('.dcard')].filter(c=>!c.hidden).length;
+ // 0.9.3.193: клік по шаблону спершу показує діалог знахідок; обираємо «Лише діагноз і скарги»
+ const pgSafe=()=>{ const g=doc.querySelector('.pgate-ov [data-pgate="safe"]'); if(g) g.click(); };
  let prof=[]; [...doc.querySelectorAll('.gtab[data-g]')].filter(g=>!g.closest('.rxsets')).forEach(g=>{g.click(); prof.push(vis());});
  ok('5. Кожен профіль показує свої хвороби (сімейна — 14) (Мої — порожньо)', prof.join()==='14,11,10,10,14,10,0', prof.join());
  doc.querySelectorAll('.gtab')[0].click();
- let bad=[]; [...doc.querySelectorAll('.dcard')].forEach(c=>{const n0=d.errs.length; c.click(); if(d.errs.length>n0) bad.push(c.querySelector('b').textContent);});
+ let bad=[]; [...doc.querySelectorAll('.dcard')].forEach(c=>{const n0=d.errs.length; c.click(); pgSafe(); if(d.errs.length>n0) bad.push(c.querySelector('b').textContent);});
  ok('5. Усі 28 заготовок застосовуються без помилок', bad.length===0, bad.join(', '));
  // 6 стать
  doc.querySelector('[data-sex="f"]').click(); doc.querySelectorAll('.gtab')[0].click(); doc.querySelectorAll('.dcard')[0].click();
+ // сценарій 6–16 перевіряє знахідки огляду з шаблону — тому тут «Внести знахідки»
+ { const g=doc.querySelector('.pgate-ov [data-pgate="all"]'); if(g) g.click(); }
  set('morbi_dur_n','21'); set('morbi_hosp','1');
  ok('6. Узгодження за статтю й відмінювання', out().includes('хворою протягом 21 дня') && out().includes('Госпіталізована за самозверненням'));
  ok('6. Скарги в порядку важливості', out().includes('Скарги: на підвищення температури тіла'));
