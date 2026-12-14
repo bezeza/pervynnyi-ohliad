@@ -132,10 +132,10 @@ function autoSet(f, v){
 function anPreset(p){
   const a = ANH[p.key], tr = p.group === 'tr';
   if (!tr){
-    autoSet(F('morbi.dur'), a && a[0] ? [a[0], a[1]] : null);
+    if (!PGATE_SKIP_ANH) autoSet(F('morbi.dur'), a && a[0] ? [a[0], a[1]] : null);   // 0.9.3.193: «Лише діагноз і скарги» не вписує тривалість
     autoSet(F('morbi.onset'), a ? a[2] : -1);
     autoSet(F('morbi.prych'), []);
-    autoSet(F('morbi.hron'), a ? a[4] : -1);
+    if (!PGATE_SKIP_ANH) autoSet(F('morbi.hron'), a ? a[4] : -1);
     autoSet(F('morbi.likuv'), -1);
     autoSet(F('morbi.ax'), a && a[6] ? a[6] : '');
   }

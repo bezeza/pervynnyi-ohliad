@@ -2318,7 +2318,8 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
 // 0.9.3.193 (MED-001, #157): знахідки шаблону не вписуються мовчки — діалог; «Лише діагноз і скарги» лишає огляд без знахідок; «Внести» вписує (синтетично)
 { const i=w.eval("PRESETS.findIndex(p=>p.key==='pneu')"); const list=w.eval(`presetFindings(PRESETS[${i}])`);
   w.eval('clearAll(true)');
-  const read=()=>list.map(x=>w.eval("F('"+x.key+"').el.value"));
+  const read=()=>list.map(x=>w.eval("(f=>f.type==='numsel'?f.inp.value+'|'+f.unit.value:f.el.value)(F('"+x.key+"'))"));
+  ok('Шаблон з тривалістю: тривалість хвороби входить у знахідки діалогу', list.some(x=>x.key==='morbi.dur'), JSON.stringify(list.map(x=>x.key)));
   const v0=read();
   w.eval(`presetGate(PRESETS[${i}], HV.cards[${i}])`);
   const shown=!!doc.querySelector('.pgate') && list.length>0, focusSafe=!!doc.activeElement && doc.activeElement.dataset.pgate==='safe';
