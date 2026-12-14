@@ -2315,6 +2315,8 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   w.eval("FS.dir=null; FS.ok="+(oldOk?'true':'false')+"; delete window.__fake; const st=loadStore(); delete st.t_fold_fix; saveStore(st);");
   ok('Імпорт із папки даних: HTML щоденника очищено (onerror прибрано, <b> лишено)', /<b>ок<\/b>/.test(h) && !/onerror/.test(h) && !w.eval('window.__pf'), JSON.stringify(h));
 }
+// 0.9.3.194 (#228): тривалість цефтріаксону при менінгіті — по посіву і ПЛР, не фіксована
+ok('MED-003: цефтріаксон при менінгіті — тривалість по посіву і ПЛР', /тривалість — по посіву і ПЛР/.test(w.eval("RXS.mening.find(r=>r[0]==='Цефтріаксон')[5]")));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
