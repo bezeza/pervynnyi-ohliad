@@ -2315,6 +2315,20 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   w.eval("FS.dir=null; FS.ok="+(oldOk?'true':'false')+"; delete window.__fake; const st=loadStore(); delete st.t_fold_fix; saveStore(st);");
   ok('Імпорт із папки даних: HTML щоденника очищено (onerror прибрано, <b> лишено)', /<b>ок<\/b>/.test(h) && !/onerror/.test(h) && !w.eval('window.__pf'), JSON.stringify(h));
 }
+// 0.9.3.193 (MED-001, #157): знахідки шаблону не вписуються мовчки — діалог; «Лише діагноз і скарги» лишає огляд без знахідок; «Внести» вписує (синтетично)
+{ const i=w.eval("PRESETS.findIndex(p=>p.key==='pneu')"); const list=w.eval(`presetFindings(PRESETS[${i}])`);
+  w.eval('clearAll(true)');
+  const read=()=>list.map(x=>w.eval("(f=>f.type==='numsel'?f.inp.value+'|'+f.unit.value:f.el.value)(F('"+x.key+"'))"));
+  ok('Шаблон з тривалістю: тривалість хвороби входить у знахідки діалогу', list.some(x=>x.key==='morbi.dur'), JSON.stringify(list.map(x=>x.key)));
+  const v0=read();
+  w.eval(`presetGate(PRESETS[${i}], HV.cards[${i}])`);
+  const shown=!!doc.querySelector('.pgate') && list.length>0, focusSafe=!!doc.activeElement && doc.activeElement.dataset.pgate==='safe';
+  doc.querySelector('[data-pgate="safe"]').click();
+  const gone=!doc.querySelector('.pgate'), v1=read(), noFind=JSON.stringify(v1)===JSON.stringify(v0);
+  w.eval('clearAll(true)'); w.eval(`presetGate(PRESETS[${i}], HV.cards[${i}])`); doc.querySelector('[data-pgate="all"]').click();
+  const v2=read(), wrote=JSON.stringify(v2)!==JSON.stringify(v0);
+  ok('Шаблон з знахідками: діалог з фокусом на «Лише діагноз і скарги»; без вибору знахідки не вписуються; «Внести знахідки» вписує', shown && focusSafe && gone && noFind && wrote, JSON.stringify([list.length, shown, focusSafe, gone, noFind, wrote]));
+}
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

@@ -5,7 +5,7 @@ function searchItems(){
   SECTIONS.forEach(sc=>{ const i = TABS.indexOf(sc); if (i < 0 || !tabVis(sc)) return;
     sc.fields.forEach(f=>{ if (!f.label || f.type === 'hdr' || f.type === 'auto') return;
       L.push({k:sc.short || sc.title, t:f.label.replace(/\s*\(.*?\)\s*$/, ''), go:()=>{ show(i); setTimeout(()=>{ const el = f.el || (f.inputs && f.inputs[0]) || f.inp || (f.chips && f.chips[0]) || f.d1; if (el){ el.scrollIntoView({block:'center'}); try{ el.focus({preventScroll:true}); }catch(e){} } }, 30); }}); }); });
-  PRESETS.forEach((p,k)=>{ if (p.name) L.push({k:'Хвороба', t:p.name, s:p.mkh || '', go:()=>applyPreset(p, HV.cards[k])}); });
+  PRESETS.forEach((p,k)=>{ if (p.name) L.push({k:'Хвороба', t:p.name, s:p.mkh || '', go:()=>presetGate(p, HV.cards[k])}); });
   const act = (t, fn, s) => L.push({k:'Дія', t, s:s || '', go:fn});
   act('Копіювати текст', copy, 'Ctrl+Enter'); act('Друк / PDF', doPrint, 'Ctrl+P'); act('Зберегти у Word', ()=>$('#docxBtn').click());
   act('Пацієнти: перемкнути або знайти', openSwitcher); act('Новий пацієнт', newPatient); act('Скасувати останню дію', undoLast, 'Ctrl+Z');

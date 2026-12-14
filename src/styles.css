@@ -2670,3 +2670,10 @@ body.pop-ext .tn-card{display:none!important}
 /* 0.9.3.184 — блок «Направлення» згорнуто за замовчуванням */
 .ref-h{cursor:pointer}
 .ref-h:not(.ref-open) ~ .ref-f{display:none!important}
+
+/* 0.9.3.193 — діалог знахідок шаблону (MED-001) */
+.pgate-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:9000}
+.pgate{background:var(--surface,#fff);color:inherit;border-radius:var(--r-m,10px);padding:18px 20px;max-width:560px;width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pgate h3{margin:0 0 8px}
+.pgate-l{margin:8px 0 12px 18px;padding:0;max-height:40vh;overflow:auto}
+.pgate-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
