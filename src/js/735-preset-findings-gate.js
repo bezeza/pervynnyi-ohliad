@@ -12,8 +12,37 @@ function presetAnamnesis(p){
   if (a[4] >= 0 && hr && hr.opts && hr.opts[a[4]] != null) out.push({key:'morbi.hron', label:'Анамнез: ' + (hr.label || 'тривалість'), value: O(hr.opts[a[4]]).t});
   return out;
 }
+// 0.9.3.196 (#157, рішення лікаря «Лише тяжкість і стадію»): стадія, ступінь і тяжкість у тексті діагнозу —
+// фрагменти, дослівно з osn пресету. Класи й групи (ФК, EHRA, група, клінічна група) лишаються в тексті.
+// «Внести знахідки» пише діагноз як є; «Лише діагноз і скарги» — без цих фрагментів. Тексти пресетів не змінюються.
+const PGATE_DX = {
+  gh:[['II стадії, 2 ступеня','стадія / ступінь']], de:[['II стадії','стадія']],
+  dm:[['середньої тяжкості','тяжкість'],['стадія субкомпенсації','стадія']],
+  dpn:[['середньої тяжкості','тяжкість'],['стадія субкомпенсації','стадія']],
+  anem:[['легкого ступеня','ступінь']],
+  arvi:[['середньої тяжкості','тяжкість']], flu:[['середньої тяжкості','тяжкість']], covid:[['середньої тяжкості','тяжкість']],
+  food:[['середньої тяжкості','тяжкість']], hep:[['середньої тяжкості','тяжкість']], ery:[['середньої тяжкості','тяжкість']],
+  mono:[['середньої тяжкості','тяжкість']], varic:[['середньої тяжкості','тяжкість']], asthma:[['середньої тяжкості','тяжкість']],
+  copd:[['середньої тяжкості','тяжкість']], mening:[['тяжкий перебіг','тяжкість']]
+};
+function pgateDxFrags(p){
+  return p && p.key && p.osn ? (PGATE_DX[p.key] || []).filter(([f]) => p.osn.includes(f)) : [];
+}
+function presetSeverity(p){
+  return pgateDxFrags(p).map(([f, kind]) => ({key:'dx.osn', label:'Діагноз: ' + kind, value:f}));
+}
+function pgateOsnSafe(p){
+  let t = p.osn || '';
+  for (const [f] of pgateDxFrags(p)){
+    for (const pat of [', ' + f, ' ' + f, f + ', ']){
+      const i = t.indexOf(pat);
+      if (i >= 0){ t = t.slice(0, i) + t.slice(i + pat.length); break; }
+    }
+  }
+  return t.replace(/\s+\./g, '.').replace(/\s{2,}/g, ' ').trim();
+}
 function presetFindings(p){
-  const out = presetAnamnesis(p);
+  const out = presetAnamnesis(p).concat(presetSeverity(p));
   for (const k in (p && p.set || {})){
     const sec = SECTIONS.find(s => s.id === k.split('.')[0]);
     if (!sec || !sec.objective || DSEC.includes(sec.id)) continue;
@@ -26,7 +55,7 @@ function presetFindings(p){
 function presetGate(p, b){
   const list = presetFindings(p);
   if (!list.length) return applyPreset(p, b);
-  const safe = Object.assign({}, p, {set: Object.fromEntries(Object.entries(p.set || {}).filter(([k]) => !list.some(x => x.key === k)))});
+  const safe = Object.assign({}, p, {osn: pgateOsnSafe(p), set: Object.fromEntries(Object.entries(p.set || {}).filter(([k]) => !list.some(x => x.key === k)))});
   const runSafe = () => { PGATE_SKIP_ANH = true; try { applyPreset(safe, b); } finally { PGATE_SKIP_ANH = false; } };
   const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); close(); } };
   const close = () => { ov.remove(); document.removeEventListener('keydown', onKey, true); };

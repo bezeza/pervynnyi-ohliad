@@ -2329,6 +2329,12 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   const v2=read(), wrote=JSON.stringify(v2)!==JSON.stringify(v0);
   ok('Шаблон з знахідками: діалог з фокусом на «Лише діагноз і скарги»; без вибору знахідки не вписуються; «Внести знахідки» вписує', shown && focusSafe && gone && noFind && wrote, JSON.stringify([list.length, shown, focusSafe, gone, noFind, wrote]));
 }
+// 0.9.3.196 (#157): стадія й тяжкість у діагнозі — через вікно; «Внести» пише текст як є
+{ const r=w.eval(`(()=>{ const P=k=>PRESETS.find(p=>p.key===k); const full=P('gh').osn, dm=P('dm').osn;
+    return JSON.stringify({ghSafe:pgateOsnSafe(P('gh')), dmSafe:pgateOsnSafe(P('dm')), pneuSafe:pgateOsnSafe(P('pneu'))===P('pneu').osn,
+      ghFrags:presetSeverity(P('gh')).map(x=>x.value), pneuSev:presetSeverity(P('pneu')).length, ghFull:full, dmFull:dm }); })()`);
+  const o=JSON.parse(r);
+  ok('MED-001: стадія й тяжкість у вікні; «Лише діагноз» прибирає їх, «Внести» пише текст як є', o.ghSafe==='Гіпертонічна хвороба. Гіпертензивне серце: гіпертрофія лівого шлуночка. СН 0. Ризик високий' && o.dmSafe==='Цукровий діабет 2 типу' && o.pneuSafe && o.pneuSev===0 && o.ghFrags.length===1, r); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
