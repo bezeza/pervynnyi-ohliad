@@ -1898,7 +1898,7 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
     age('1958-03-14'); ap('mening'); const oldM=T();
     const meningBaseNoAmp = !/Ромберг/.test(oldM) && !/Нюх збережений/.test(oldM) && !/корнеальні рефлекси збережені/.test(oldM) && /оглушення/.test(oldM) && /Ригідність м’язів потилиці/.test(oldM) && !/Ампіцилін/.test(drugs()) && /Цефтріаксон/.test(drugs());
     const lv=rxVariants(PRESETS.find(p=>p.key==='mening')).find(v=>/Listeria/.test(v[0]));
-    const explicitListeria=!!lv && lv[1].some(r=>r[0]==='Ампіцилін' && (r[5]||'').includes('вік > 60')) && TIPS.mening.some(t=>t.includes('вагітність') && t.includes('цукровий діабет'));
+    const explicitListeria=!!lv && lv[1].some(r=>r[0]==='Ампіцилін' && (r[5]||'').includes('вік > 50')) && TIPS.mening.some(t=>t.includes('вагітність') && t.includes('цукровий діабет'));
     age('2000-01-01'); const young=!/Ампіцилін/.test(drugs()) && /Цефтріаксон/.test(drugs());
     age(''); const noAge=!/Ампіцилін/.test(drugs());
     age('1990-01-01'); ap('awd'); const aw=T();
@@ -2320,8 +2320,8 @@ ok('MED-003: поріг віку Listeria — одна константа', w.ev
 ok('MED-003: чек-лист Listeria має 4 фактори', w.eval('LISTERIA_CHECKLIST.length')===4);
 ok('MED-003: попередження за віком посилається на чек-лист', /чек-лист/.test(w.eval('listeriaWarnText()')) && /імуносупресія/.test(w.eval('listeriaWarnText()')));
 ok('MED-003: старий поріг 60 років прибрано з перевірки взаємодій', !require('fs').readFileSync('src/js/280-interactions.js','utf8').includes('> 60'));
-// 0.9.3.195 (#228, рішення лікаря «так 50»): у текстах Listeria 501 і 470 — поріг 50 років. Текст 490 лишено: існуючий тест вимагає «вік > 60» у його примітці.
-ok('MED-003: тексти Listeria 501 і 470 з порогом 50 років', ['src/js/501-rx-evidence.js','src/js/470-data-rx-tips.js'].every(f=>{const t=require('fs').readFileSync(f,'utf8'); return /вік > 50 років/i.test(t) && !/> 60 років/.test(t);}));
+// 0.9.3.195 (#228, рішення лікаря «так 50»): тексти Listeria (490, 501, 470) — поріг 50 років, без 60
+ok('MED-003: тексти Listeria з порогом 50 років (490, 501, 470)', ['src/js/490-data-rx-variants.js','src/js/501-rx-evidence.js','src/js/470-data-rx-tips.js'].every(f=>{const t=require('fs').readFileSync(f,'utf8'); return /вік > 50 років/i.test(t) && !/> 60 років/.test(t);}));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
