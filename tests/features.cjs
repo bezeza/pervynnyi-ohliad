@@ -2377,6 +2377,14 @@ ok('Ноутбук: компактні правила для низького ш
   const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
   ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Режим палатний;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
   ok('Натиснута швидка кнопка має фон', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.chip.q[aria-pressed="true"]{background:var(--accent)'))); }
+// 0.9.3.201: фокус у модальних вікнах
+{ w.eval('jfOpen()'); const m=doc.querySelector('.jf-ov'), tab=sh=>doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',shiftKey:sh,bubbles:true,cancelable:true}));
+  const btns=[...m.querySelectorAll('button:not([disabled]),textarea')]; btns[btns.length-1].focus(); tab(false); const a=doc.activeElement===btns[0];
+  tab(true); const b=doc.activeElement===btns[btns.length-1]; doc.body.focus(); doc.activeElement.blur(); tab(false); const c=m.contains(doc.activeElement); m.remove();
+  ok('Вікно: Tab ходить по колу й не виходить назовні', a&&b&&c, [a,b,c].join());
+  w.eval("restoreFromObj({type:'po-patients',items:{}},'тест')"); const had=!!doc.querySelector('.packsheet')&&doc.querySelector('.packsheet').contains(doc.activeElement);
+  doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+  ok('Відновлення: фокус у вікні, Escape закриває', had&&!doc.querySelector('.packsheet'), String(had)); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

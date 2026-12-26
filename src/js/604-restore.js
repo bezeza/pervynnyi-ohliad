@@ -57,7 +57,7 @@ function restoreFromObj(o, src){
         h('button', {type:'button', class:'btn danger', onclick:async e=>{ const b = e.currentTarget; if (!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Точно? Поточні дані буде замінено копією'; setTimeout(()=>{ delete b.dataset.arm; b.textContent = 'Замінити все копією'; }, 4000); return; }
           await bakPut('перед повною заміною копією'); const s2 = {}; ids.forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); PID = null; newPatient(); renderPatients(); dlg.remove(); toast('Дані замінено копією. Попередні — у внутрішніх копіях (Налаштування)', 5000); try{ logAct('Повна заміна даних копією', ids.length + ' пацієнтів'); }catch(e){} }}, 'Замінити все копією')) : '',
       h('p', {class:'chips-hint'}, 'Перед будь-яким відновленням програма сама робить копію поточних даних — її видно в «Налаштування → Резервні копії».')));
-  document.body.append(dlg);
+  document.body.append(dlg); const fb = dlg.querySelector('.nshead button'); if (fb) fb.focus();
 }
 function checkBackupFile(file, thenRestore){
   const rd = new FileReader();
