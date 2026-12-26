@@ -2322,6 +2322,8 @@ ok('MED-003: попередження за віком посилається н�
 ok('MED-003: старий поріг 60 років прибрано з перевірки взаємодій', !require('fs').readFileSync('src/js/280-interactions.js','utf8').includes('> 60'));
 // 0.9.3.195 (#228, рішення лікаря «так 50»): тексти Listeria (490, 501, 470) — поріг 50 років, без 60
 ok('MED-003: тексти Listeria з порогом 50 років (490, 501, 470)', ['src/js/490-data-rx-variants.js','src/js/501-rx-evidence.js','src/js/470-data-rx-tips.js'].every(f=>{const t=require('fs').readFileSync(f,'utf8'); return /вік > 50 років/i.test(t) && !/> 60 років/.test(t);}));
+// 0.9.3.194 (#228): тривалість цефтріаксону при менінгіті — по посіву і ПЛР, не фіксована
+ok('MED-003: цефтріаксон при менінгіті — тривалість по посіву і ПЛР', /тривалість — по посіву і ПЛР/.test(w.eval("RXS.mening.find(r=>r[0]==='Цефтріаксон')[5]")));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
