@@ -100,7 +100,8 @@ function b066v12(){
 }
 /* назви документа */
 Object.defineProperty(DOCTITLES, 'f066', {get:()=>F066ED === '2016' ? 'КАРТА ПАЦІЄНТА, ЯКИЙ ВИБУВ ІЗ СТАЦІОНАРУ' : 'КАРТА ХВОРОГО, ЯКИЙ ВИБУВ ІЗ СТАЦІОНАРУ', configurable:true, enumerable:true});
-{ const fc = formCode; formCode = function(){ return DOC === 'f066' ? '066/о' : fc.apply(this, arguments); };
+{ FORMS['066/о'] = 'Карта хворого, який вибув із стаціонару';   // без цього в шапці друку було «undefined №»
+  const fc = formCode; formCode = function(){ return DOC === 'f066' ? '066/о' : fc.apply(this, arguments); };
   const dt = docTitle; docTitle = function(){ return DOC === 'f066' ? 'Карта вибулого (ф. 066/о)' : dt.apply(this, arguments); }; }
 /* п. 18 і 17б — лише коли «помер»; підказки з журналу обстежень */
 { onUpdate('612-f066', ()=>{ 

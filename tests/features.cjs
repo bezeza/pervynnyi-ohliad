@@ -2385,6 +2385,9 @@ ok('Ноутбук: компактні правила для низького ш
   w.eval("restoreFromObj({type:'po-patients',items:{}},'тест')"); const had=!!doc.querySelector('.packsheet')&&doc.querySelector('.packsheet').contains(doc.activeElement);
   doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
   ok('Відновлення: фокус у вікні, Escape закриває', had&&!doc.querySelector('.packsheet'), String(had)); }
+// 0.9.3.202: шапка друку кожного документа — без «undefined»
+{ const bad=w.eval(`(()=>{ const bad=[], keep=DOC, m=MODE; for(const md of ['hosp','amb']){ MODE=md; for(const d of ALLDOCS.concat('f066')){ DOC=d; const H=formHeader(); if(/undefined|null|NaN/.test([].concat(H.left,H.right,H.card,H.pat).join(' '))) bad.push(md+':'+d+' '+H.card); } } DOC=keep; MODE=m; return bad.join(' | '); })()`);
+  ok('Шапка друку: назва форми є в кожному документі', !bad, bad); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
