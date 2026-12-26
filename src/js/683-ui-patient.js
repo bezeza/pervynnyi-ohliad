@@ -39,7 +39,8 @@ function v2pImportMenu(anchor){
   const item = (t, s, fn) => h('button', {type:'button', class:'v2imp-i', onclick:()=>{ close(); fn(); }}, h('b', {}, t), h('span', {}, s));
   const pop = h('div', {class:'v2imp-pop', role:'menu', 'aria-label':'Імпорт пацієнта'},
     mis ? item('З МІС', 'ПІБ, стать і дата народження — з буфера після закладки', ()=>mis.click()) : '',
-    typeof h24ImportOpen === 'function' ? item('З Health24', 'Дані з кнопки «→ в Первинний огляд» у МІС; спершу покаже, що заповниться', ()=>h24ImportOpen()) : '');
+    typeof h24ImportOpen === 'function' ? item('З Health24', 'Дані з кнопки «→ в Первинний огляд» у МІС; спершу покаже, що заповниться', ()=>h24ImportOpen()) : '',
+    item('З JSON від ШІ', 'Скопіюйте інструкцію в ШІ, вставте відповідь — огляд заповниться', ()=>jfOpen()));
   if (bm){ const c = bm.cloneNode(true); c.classList.add('v2imp-bm'); c.onclick = e=>{ e.preventDefault(); toast('Перетягніть цю кнопку на панель закладок (Ctrl+Shift+B — показати панель)', 4000); };
     pop.append(h('div', {class:'v2imp-note'}, 'Закладка для МІС — один раз перетягніть на панель закладок:'), c); }
   document.body.append(pop);

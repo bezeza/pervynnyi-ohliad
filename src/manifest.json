@@ -225,6 +225,7 @@
   "732-folder-status-warn.js",
   "733-dob-invalid-msg.js",
   "734-empty-start-meta.js",
-  "735-preset-findings-gate.js"
+  "735-preset-findings-gate.js",
+    "736-json-fill.js"
  ]
 }
