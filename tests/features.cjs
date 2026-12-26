@@ -2371,6 +2371,12 @@ ok('MED-003: цефтріаксон при менінгіті — тривалі
   ok('JSON: чужий JSON відхиляється', !!w.eval(`jfParse('{"a":1}').error`)&&!!w.eval("jfParse('текст').error")); }
 // 0.9.3.199: компактний екран ноутбука (вигляд перевірено знімками; тут — що правила у зібраному файлі)
 ok('Ноутбук: компактні правила для низького широкого екрана', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('@media (min-width:1300px) and (max-height:850px)')));
+// 0.9.3.200: аудит інтерфейсу
+{ const keep=w.eval('JSON.stringify(RX)');
+  w.eval("RX=[{id:1,drug:'Режим палатний',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'2 р/д',days:3,note:''}]");
+  const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
+  ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Режим палатний;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
+  ok('Натиснута швидка кнопка має фон', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.chip.q[aria-pressed="true"]{background:var(--accent)'))); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
