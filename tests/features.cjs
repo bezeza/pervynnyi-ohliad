@@ -2369,6 +2369,8 @@ ok('MED-003: цефтріаксон при менінгіті — тривалі
   ok('JSON: нова картка заповнена', JSON.stringify(got)===JSON.stringify(['Тестовий Тест Тестович','m','0','true','38,2','3']), JSON.stringify([got,plan.bad]));
   ok('JSON: HTML з файлу не стає розміткою', !doc.querySelector('#out img')&&!doc.querySelector('.jf-res img'));
   ok('JSON: чужий JSON відхиляється', !!w.eval(`jfParse('{"a":1}').error`)&&!!w.eval("jfParse('текст').error")); }
+// 0.9.3.199: компактний екран ноутбука (вигляд перевірено знімками; тут — що правила у зібраному файлі)
+ok('Ноутбук: компактні правила для низького широкого екрана', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('@media (min-width:1300px) and (max-height:850px)')));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
