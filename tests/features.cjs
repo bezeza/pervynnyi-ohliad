@@ -1898,7 +1898,7 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
     age('1958-03-14'); ap('mening'); const oldM=T();
     const meningBaseNoAmp = !/Ромберг/.test(oldM) && !/Нюх збережений/.test(oldM) && !/корнеальні рефлекси збережені/.test(oldM) && /оглушення/.test(oldM) && /Ригідність м’язів потилиці/.test(oldM) && !/Ампіцилін/.test(drugs()) && /Цефтріаксон/.test(drugs());
     const lv=rxVariants(PRESETS.find(p=>p.key==='mening')).find(v=>/Listeria/.test(v[0]));
-    const explicitListeria=!!lv && lv[1].some(r=>r[0]==='Ампіцилін' && (r[5]||'').includes('вік > 60')) && TIPS.mening.some(t=>t.includes('вагітність') && t.includes('цукровий діабет'));
+    const explicitListeria=!!lv && lv[1].some(r=>r[0]==='Ампіцилін' && (r[5]||'').includes('вік > 50')) && TIPS.mening.some(t=>t.includes('вагітність') && t.includes('цукровий діабет'));
     age('2000-01-01'); const young=!/Ампіцилін/.test(drugs()) && /Цефтріаксон/.test(drugs());
     age(''); const noAge=!/Ампіцилін/.test(drugs());
     age('1990-01-01'); ap('awd'); const aw=T();
@@ -2315,6 +2315,13 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   w.eval("FS.dir=null; FS.ok="+(oldOk?'true':'false')+"; delete window.__fake; const st=loadStore(); delete st.t_fold_fix; saveStore(st);");
   ok('Імпорт із папки даних: HTML щоденника очищено (onerror прибрано, <b> лишено)', /<b>ок<\/b>/.test(h) && !/onerror/.test(h) && !w.eval('window.__pf'), JSON.stringify(h));
 }
+// 0.9.3.195 (#228): фактори ризику Listeria — чек-лист і один поріг віку
+ok('MED-003: поріг віку Listeria — одна константа', w.eval('LISTERIA_AGE_PLACEHOLDER')===50 && w.eval("listeriaAgeFlag('51')")===true && w.eval("listeriaAgeFlag('49')")===false && w.eval("listeriaAgeFlag('50')")===false && w.eval("listeriaAgeFlag('')")===false);
+ok('MED-003: чек-лист Listeria має 4 фактори', w.eval('LISTERIA_CHECKLIST.length')===4);
+ok('MED-003: попередження за віком посилається на чек-лист', /чек-лист/.test(w.eval('listeriaWarnText()')) && /імуносупресія/.test(w.eval('listeriaWarnText()')));
+ok('MED-003: старий поріг 60 років прибрано з перевірки взаємодій', !require('fs').readFileSync('src/js/280-interactions.js','utf8').includes('> 60'));
+// 0.9.3.195 (#228, рішення лікаря «так 50»): тексти Listeria (490, 501, 470) — поріг 50 років, без 60
+ok('MED-003: тексти Listeria з порогом 50 років (490, 501, 470)', ['src/js/490-data-rx-variants.js','src/js/501-rx-evidence.js','src/js/470-data-rx-tips.js'].every(f=>{const t=require('fs').readFileSync(f,'utf8'); return /вік > 50 років/i.test(t) && !/> 60 років/.test(t);}));
 // 0.9.3.194 (#228): тривалість цефтріаксону при менінгіті — по посіву і ПЛР, не фіксована
 ok('MED-003: цефтріаксон при менінгіті — тривалість по посіву і ПЛР', /тривалість — по посіву і ПЛР/.test(w.eval("RXS.mening.find(r=>r[0]==='Цефтріаксон')[5]")));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
