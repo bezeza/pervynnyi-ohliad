@@ -65,7 +65,7 @@ const pick = (f, texts) => {
 function makeCard(p){
   const b = h('button', {type:'button', class:'dcard', 'aria-pressed':'false'},
     h('b', {}, p.name), h('span', {class:'code'}, p.mkh || (p.custom ? 'мій шаблон' : '')), h('span', {}, (p.skarhy || []).slice(0,3).join(', ') + ((p.skarhy || []).length ? '…' : '')));
-  b.dataset.g = p.group; b.addEventListener('click', ()=>applyPreset(p, b));
+  b.dataset.g = p.group; b.addEventListener('click', ()=>presetGate(p, b));
   HV.cardBox.append(b); return b;
 }
 function addCardLive(p){ HV.cards.push(makeCard(p)); HV.filter(); }
@@ -132,10 +132,10 @@ function autoSet(f, v){
 function anPreset(p){
   const a = ANH[p.key], tr = p.group === 'tr';
   if (!tr){
-    autoSet(F('morbi.dur'), a && a[0] ? [a[0], a[1]] : null);
+    if (!PGATE_SKIP_ANH) autoSet(F('morbi.dur'), a && a[0] ? [a[0], a[1]] : null);   // 0.9.3.193: «Лише діагноз і скарги» не вписує тривалість
     autoSet(F('morbi.onset'), a ? a[2] : -1);
     autoSet(F('morbi.prych'), []);
-    autoSet(F('morbi.hron'), a ? a[4] : -1);
+    if (!PGATE_SKIP_ANH) autoSet(F('morbi.hron'), a ? a[4] : -1);
     autoSet(F('morbi.likuv'), -1);
     autoSet(F('morbi.ax'), a && a[6] ? a[6] : '');
   }

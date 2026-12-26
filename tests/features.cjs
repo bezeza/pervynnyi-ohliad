@@ -2315,6 +2315,26 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
   w.eval("FS.dir=null; FS.ok="+(oldOk?'true':'false')+"; delete window.__fake; const st=loadStore(); delete st.t_fold_fix; saveStore(st);");
   ok('Імпорт із папки даних: HTML щоденника очищено (onerror прибрано, <b> лишено)', /<b>ок<\/b>/.test(h) && !/onerror/.test(h) && !w.eval('window.__pf'), JSON.stringify(h));
 }
+// 0.9.3.193 (MED-001, #157): знахідки шаблону не вписуються мовчки — діалог; «Лише діагноз і скарги» лишає огляд без знахідок; «Внести» вписує (синтетично)
+{ const i=w.eval("PRESETS.findIndex(p=>p.key==='pneu')"); const list=w.eval(`presetFindings(PRESETS[${i}])`);
+  w.eval('clearAll(true)');
+  const read=()=>list.map(x=>w.eval("(f=>f.type==='numsel'?f.inp.value+'|'+f.unit.value:f.el.value)(F('"+x.key+"'))"));
+  ok('Шаблон з тривалістю: тривалість хвороби входить у знахідки діалогу', list.some(x=>x.key==='morbi.dur'), JSON.stringify(list.map(x=>x.key)));
+  const v0=read();
+  w.eval(`presetGate(PRESETS[${i}], HV.cards[${i}])`);
+  const shown=!!doc.querySelector('.pgate') && list.length>0, focusSafe=!!doc.activeElement && doc.activeElement.dataset.pgate==='safe';
+  doc.querySelector('[data-pgate="safe"]').click();
+  const gone=!doc.querySelector('.pgate'), v1=read(), noFind=JSON.stringify(v1)===JSON.stringify(v0);
+  w.eval('clearAll(true)'); w.eval(`presetGate(PRESETS[${i}], HV.cards[${i}])`); doc.querySelector('[data-pgate="all"]').click();
+  const v2=read(), wrote=JSON.stringify(v2)!==JSON.stringify(v0);
+  ok('Шаблон з знахідками: діалог з фокусом на «Лише діагноз і скарги»; без вибору знахідки не вписуються; «Внести знахідки» вписує', shown && focusSafe && gone && noFind && wrote, JSON.stringify([list.length, shown, focusSafe, gone, noFind, wrote]));
+}
+// 0.9.3.196 (#157): стадія й тяжкість у діагнозі — через вікно; «Внести» пише текст як є
+{ const r=w.eval(`(()=>{ const P=k=>PRESETS.find(p=>p.key===k); const full=P('gh').osn, dm=P('dm').osn;
+    return JSON.stringify({ghSafe:pgateOsnSafe(P('gh')), dmSafe:pgateOsnSafe(P('dm')), pneuSafe:pgateOsnSafe(P('pneu'))===P('pneu').osn,
+      ghFrags:presetSeverity(P('gh')).map(x=>x.value), pneuSev:presetSeverity(P('pneu')).length, ghFull:full, dmFull:dm }); })()`);
+  const o=JSON.parse(r);
+  ok('MED-001: стадія й тяжкість у вікні; «Лише діагноз» прибирає їх, «Внести» пише текст як є', o.ghSafe==='Гіпертонічна хвороба. Гіпертензивне серце: гіпертрофія лівого шлуночка. СН 0. Ризик високий' && o.dmSafe==='Цукровий діабет 2 типу' && o.pneuSafe && o.pneuSev===0 && o.ghFrags.length===1, r); }
 // 0.9.3.195 (#228): фактори ризику Listeria — чек-лист і один поріг віку
 ok('MED-003: поріг віку Listeria — одна константа', w.eval('LISTERIA_AGE_PLACEHOLDER')===50 && w.eval("listeriaAgeFlag('51')")===true && w.eval("listeriaAgeFlag('49')")===false && w.eval("listeriaAgeFlag('50')")===false && w.eval("listeriaAgeFlag('')")===false);
 ok('MED-003: чек-лист Listeria має 4 фактори', w.eval('LISTERIA_CHECKLIST.length')===4);

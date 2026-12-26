@@ -2717,6 +2717,13 @@ body.pop-ext .tn-card{display:none!important}
 /* 0.9.3.184 — блок «Направлення» згорнуто за замовчуванням */
 .ref-h{cursor:pointer}
 .ref-h:not(.ref-open) ~ .ref-f{display:none!important}
+
+/* 0.9.3.193 — діалог знахідок шаблону (MED-001) */
+.pgate-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:9000}
+.pgate{background:var(--surface,#fff);color:inherit;border-radius:var(--r-m,10px);padding:18px 20px;max-width:560px;width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pgate h3{margin:0 0 8px}
+.pgate-l{margin:8px 0 12px 18px;padding:0;max-height:40vh;overflow:auto}
+.pgate-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2727,7 +2734,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.195 від 13.12.2026">v0.9.3.195 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.196 від 13.12.2026">v0.9.3.196 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -4950,10 +4957,12 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.195', VDATE = '13.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.196', VDATE = '13.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.196', '21.12.2026', 'Шаблони хвороби (MED-001, #157): стадія, ступінь і тяжкість у тексті діагнозу — у вікні підтвердження. «Лише діагноз і скарги» пише діагноз без них; «Внести знахідки» — текст як є. Класи й групи лишаються в тексті.'],
   ['0.9.3.195', '14.12.2026', 'Менінгіт (MED-003, #228): ампіцилін проти Listeria — чек-лист факторів ризику (вік, імуносупресія, вагітність, місцевий протокол) замість одного віку. Поріг віку — 50 років (рішення лікаря); один порог у всьому коді.'],
   ['0.9.3.194', '14.12.2026', 'Менінгіт (MED-003, #228): тривалість цефтріаксону — по посіву і ПЛР, а не фіксовані 10 днів (рішення лікаря). Ампіцилін за віком не змінено.'],
+  ['0.9.3.193', '13.12.2026', 'Шаблони хвороби: знахідки огляду (типові приклади) не вписуються мовчки — спершу діалог; за замовчуванням лише діагноз і скарги. Клінічний зміст шаблонів без змін (#157)'],
   ['0.9.3.192', '13.12.2026', 'Журнал змін: записи вирівняно за версією (191, 190, 189, 188…); код і збірка без змін'],
   ['0.9.3.191', '13.12.2026', 'Імпорт із папки даних: HTML щоденників пацієнтів очищується під час завантаження, так само як при внесенні з файлу'],
   ['0.9.3.190', '13.12.2026', 'Тест «Відділення сьогодні» (задача 17): ізольований набір пацієнтів і повернення збереженого стану — результат не залежить від інших тестів і від дати запуску; логіка програми без змін'],
@@ -5247,7 +5256,7 @@ const pick = (f, texts) => {
 function makeCard(p){
   const b = h('button', {type:'button', class:'dcard', 'aria-pressed':'false'},
     h('b', {}, p.name), h('span', {class:'code'}, p.mkh || (p.custom ? 'мій шаблон' : '')), h('span', {}, (p.skarhy || []).slice(0,3).join(', ') + ((p.skarhy || []).length ? '…' : '')));
-  b.dataset.g = p.group; b.addEventListener('click', ()=>applyPreset(p, b));
+  b.dataset.g = p.group; b.addEventListener('click', ()=>presetGate(p, b));
   HV.cardBox.append(b); return b;
 }
 function addCardLive(p){ HV.cards.push(makeCard(p)); HV.filter(); }
@@ -5314,10 +5323,10 @@ function autoSet(f, v){
 function anPreset(p){
   const a = ANH[p.key], tr = p.group === 'tr';
   if (!tr){
-    autoSet(F('morbi.dur'), a && a[0] ? [a[0], a[1]] : null);
+    if (!PGATE_SKIP_ANH) autoSet(F('morbi.dur'), a && a[0] ? [a[0], a[1]] : null);   // 0.9.3.193: «Лише діагноз і скарги» не вписує тривалість
     autoSet(F('morbi.onset'), a ? a[2] : -1);
     autoSet(F('morbi.prych'), []);
-    autoSet(F('morbi.hron'), a ? a[4] : -1);
+    if (!PGATE_SKIP_ANH) autoSet(F('morbi.hron'), a ? a[4] : -1);
     autoSet(F('morbi.likuv'), -1);
     autoSet(F('morbi.ax'), a && a[6] ? a[6] : '');
   }
@@ -10924,7 +10933,7 @@ function searchItems(){
   SECTIONS.forEach(sc=>{ const i = TABS.indexOf(sc); if (i < 0 || !tabVis(sc)) return;
     sc.fields.forEach(f=>{ if (!f.label || f.type === 'hdr' || f.type === 'auto') return;
       L.push({k:sc.short || sc.title, t:f.label.replace(/\s*\(.*?\)\s*$/, ''), go:()=>{ show(i); setTimeout(()=>{ const el = f.el || (f.inputs && f.inputs[0]) || f.inp || (f.chips && f.chips[0]) || f.d1; if (el){ el.scrollIntoView({block:'center'}); try{ el.focus({preventScroll:true}); }catch(e){} } }, 30); }}); }); });
-  PRESETS.forEach((p,k)=>{ if (p.name) L.push({k:'Хвороба', t:p.name, s:p.mkh || '', go:()=>applyPreset(p, HV.cards[k])}); });
+  PRESETS.forEach((p,k)=>{ if (p.name) L.push({k:'Хвороба', t:p.name, s:p.mkh || '', go:()=>presetGate(p, HV.cards[k])}); });
   const act = (t, fn, s) => L.push({k:'Дія', t, s:s || '', go:fn});
   act('Копіювати текст', copy, 'Ctrl+Enter'); act('Друк / PDF', doPrint, 'Ctrl+P'); act('Зберегти у Word', ()=>$('#docxBtn').click());
   act('Пацієнти: перемкнути або знайти', openSwitcher); act('Новий пацієнт', newPatient); act('Скасувати останню дію', undoLast, 'Ctrl+Z');
@@ -25287,6 +25296,79 @@ function dobMsgAttach(){
   const r = rl0.apply(this, arguments);
   try{ if (!PID && !patientName() && META.docs.includes(DOC)) show(TABS.indexOf(META)); }catch(e){}
   return r; }; }
+/* ===== 0.9.3.193 — MED-001 (#157): шаблон не вписує знахідки огляду мовчки =====
+   Знахідки шаблону (поля огляду в set) — типові приклади, а не результати огляду лікаря. Раніше вони вписувалися одразу.
+   Тепер клік по картці хвороби або пошук спершу питають: за замовчуванням — «Лише діагноз і скарги» (знахідки не вносяться),
+   «Внести знахідки» — лише явним кліком; «Скасувати» нічого не змінює. Клінічний зміст шаблонів не змінено. */
+// 0.9.3.193 (#157, рішення лікаря: тривалість — тільки після вибору): тривалість хвороби з таблиці анамнезу шаблону
+let PGATE_SKIP_ANH = false;
+function presetAnamnesis(p){
+  const out = [], a = p && p.key && p.group !== 'tr' ? ANH[p.key] : null;
+  if (!a) return out;
+  const dur = F('morbi.dur'), hr = F('morbi.hron');
+  if (a[0] && dur) out.push({key:'morbi.dur', label:'Анамнез: ' + (dur.label || 'тривалість'), value: a[0] + ' ' + ((dur.ulabels || [])[a[1]] || '')});
+  if (a[4] >= 0 && hr && hr.opts && hr.opts[a[4]] != null) out.push({key:'morbi.hron', label:'Анамнез: ' + (hr.label || 'тривалість'), value: O(hr.opts[a[4]]).t});
+  return out;
+}
+// 0.9.3.196 (#157, рішення лікаря «Лише тяжкість і стадію»): стадія, ступінь і тяжкість у тексті діагнозу —
+// фрагменти, дослівно з osn пресету. Класи й групи (ФК, EHRA, група, клінічна група) лишаються в тексті.
+// «Внести знахідки» пише діагноз як є; «Лише діагноз і скарги» — без цих фрагментів. Тексти пресетів не змінюються.
+const PGATE_DX = {
+  gh:[['II стадії, 2 ступеня','стадія / ступінь']], de:[['II стадії','стадія']],
+  dm:[['середньої тяжкості','тяжкість'],['стадія субкомпенсації','стадія']],
+  dpn:[['середньої тяжкості','тяжкість'],['стадія субкомпенсації','стадія']],
+  anem:[['легкого ступеня','ступінь']],
+  arvi:[['середньої тяжкості','тяжкість']], flu:[['середньої тяжкості','тяжкість']], covid:[['середньої тяжкості','тяжкість']],
+  food:[['середньої тяжкості','тяжкість']], hep:[['середньої тяжкості','тяжкість']], ery:[['середньої тяжкості','тяжкість']],
+  mono:[['середньої тяжкості','тяжкість']], varic:[['середньої тяжкості','тяжкість']], asthma:[['середньої тяжкості','тяжкість']],
+  copd:[['середньої тяжкості','тяжкість']], mening:[['тяжкий перебіг','тяжкість']]
+};
+function pgateDxFrags(p){
+  return p && p.key && p.osn ? (PGATE_DX[p.key] || []).filter(([f]) => p.osn.includes(f)) : [];
+}
+function presetSeverity(p){
+  return pgateDxFrags(p).map(([f, kind]) => ({key:'dx.osn', label:'Діагноз: ' + kind, value:f}));
+}
+function pgateOsnSafe(p){
+  let t = p.osn || '';
+  for (const [f] of pgateDxFrags(p)){
+    for (const pat of [', ' + f, ' ' + f, f + ', ']){
+      const i = t.indexOf(pat);
+      if (i >= 0){ t = t.slice(0, i) + t.slice(i + pat.length); break; }
+    }
+  }
+  return t.replace(/\s+\./g, '.').replace(/\s{2,}/g, ' ').trim();
+}
+function presetFindings(p){
+  const out = presetAnamnesis(p).concat(presetSeverity(p));
+  for (const k in (p && p.set || {})){
+    const sec = SECTIONS.find(s => s.id === k.split('.')[0]);
+    if (!sec || !sec.objective || DSEC.includes(sec.id)) continue;
+    const f = F(k); if (!f) continue;
+    const v = p.set[k]; if (v === '' || v == null) continue;
+    out.push({key:k, label:(sec.short || sec.title) + ': ' + (f.label || k), value: Array.isArray(v) ? v.join('; ') : String(v)});
+  }
+  return out;
+}
+function presetGate(p, b){
+  const list = presetFindings(p);
+  if (!list.length) return applyPreset(p, b);
+  const safe = Object.assign({}, p, {osn: pgateOsnSafe(p), set: Object.fromEntries(Object.entries(p.set || {}).filter(([k]) => !list.some(x => x.key === k)))});
+  const runSafe = () => { PGATE_SKIP_ANH = true; try { applyPreset(safe, b); } finally { PGATE_SKIP_ANH = false; } };
+  const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); close(); } };
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey, true); };
+  const ov = h('div', {class:'pgate-ov'}, h('div', {class:'pgate', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'pgateT'},
+    h('h3', {id:'pgateT'}, 'Шаблон «' + (p.name || '') + '»'),
+    h('p', {}, 'Шаблон хоче внести в огляд ' + list.length + ' знахідок. Це типові приклади з шаблону, а не результати вашого огляду.'),
+    h('ul', {class:'pgate-l'}, ...list.map(x => h('li', {}, x.label + ' — ' + x.value))),
+    h('div', {class:'pgate-b'},
+      h('button', {type:'button', class:'btn primary', 'data-pgate':'safe', onclick:()=>{ close(); runSafe(); }}, 'Лише діагноз і скарги'),
+      h('button', {type:'button', class:'btn', 'data-pgate':'all', onclick:()=>{ close(); applyPreset(p, b); }}, 'Внести знахідки'),
+      h('button', {type:'button', class:'btn', onclick:close}, 'Скасувати'))));
+  document.body.append(ov);
+  document.addEventListener('keydown', onKey, true);
+  ov.querySelector('[data-pgate="safe"]').focus();
+}
 </script>
 
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>

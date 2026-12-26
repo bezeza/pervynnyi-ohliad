@@ -51,6 +51,10 @@ const set=(id,value)=>{const e=$(id);e.value=value;e.dispatchEvent(new w.Event(e
  const card=[...doc.querySelectorAll('.dcard')].find(b=>b.textContent.includes('Негоспітальна пневмонія'));
  check('Profile preset available',!!card);
  flow.push(timed('Choose profile preset',()=>card.click()));
+ // 0.9.3.193: клік по шаблону спершу показує діалог знахідок; обираємо «Лише діагноз і скарги»
+ const gateSafe=doc.querySelector('.pgate-ov [data-pgate="safe"]');
+ check('Preset findings dialog shown',!!gateSafe);
+ if(gateSafe)gateSafe.click();
  check('Preset generated a reviewable document',$('out').textContent.length>500);
  const autoStart=Date.now();
  while(!Object.keys(w.eval('loadStore()')).length&&Date.now()-autoStart<2500)await sleep(25);
