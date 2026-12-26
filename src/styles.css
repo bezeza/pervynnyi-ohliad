@@ -2677,3 +2677,7 @@ body.pop-ext .tn-card{display:none!important}
 .pgate h3{margin:0 0 8px}
 .pgate-l{margin:8px 0 12px 18px;padding:0;max-height:40vh;overflow:auto}
 .pgate-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pgate.jf{max-width:680px;max-height:calc(100vh - 24px);overflow:auto}
+.pgate.jf textarea{width:100%;box-sizing:border-box;margin:10px 0}
+.pgate.jf .pgate-l{max-height:24vh}
+.jf-err{color:var(--danger,#b3261e)}

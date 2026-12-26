@@ -2357,6 +2357,18 @@ ok('MED-003: цефтріаксон при менінгіті — тривалі
   w.eval("SIDE='b'"); w.eval(`presetGate(PRESETS[${j}], HV.cards[${j}])`); doc.querySelector('[data-pgate="safe"]').click();
   const b1=bkeys.map(read); w.eval(`SIDE=${JSON.stringify(side)}`);
   ok('MED-001: двобічний варіант не повертає знахідки після «Лише діагноз і скарги»', JSON.stringify(b1)===JSON.stringify(b0), JSON.stringify([bkeys,b0,b1])); }
+// 0.9.3.198: заповнення з JSON від ШІ
+{ w.eval('newPatient()'); const pr=w.eval('jfPrompt()'), sel=w.eval("jfFields().find(x=>x.f.type==='sel'&&x.s.id==='zah').key"), t0=w.eval(`O(F('${sel}').opts[0]).t`), c0=w.eval("O(F('skarhy.'+SECTIONS.find(s=>s.id==='skarhy').fields.find(f=>f.type==='multi').id).opts[0]).t"), ck='skarhy.'+w.eval("SECTIONS.find(s=>s.id==='skarhy').fields.find(f=>f.type==='multi').id");
+  const json={type:'po-fill',v:1,patient:{pib:'Тестовий Тест Тестович',dob:'1970-02-01',sex:'m'},fields:{[sel]:t0,[ck]:[c0,'вигадана скарга'],'zah.temp':['38,2'],'morbi.dur':['3','днів'],'morbi.ax':'<img src=x onerror=alert(1)>','zah.nema':'x'}};
+  const plan=w.eval(`jfPlan(jfParse(${JSON.stringify('```json\n'+JSON.stringify(json)+'\n```')}).o)`);
+  ok('JSON: інструкція без даних пацієнта, з ключами полів', pr.includes('po-fill')&&pr.includes(sel+' — ')&&!pr.includes('Тестовий'), pr.length);
+  w.eval('jfOpen()'); const ta=doc.getElementById('jfText'); ta.value=JSON.stringify(json); ta.dispatchEvent(new w.Event('input'));
+  const shown=doc.querySelector('.jf-res').textContent; doc.querySelector('[data-jf="fill"]').click();
+  ok('JSON: невідоме показано лікарю', shown.includes('вигадана скарга')&&shown.includes('zah.nema'), shown.slice(-200));
+  const got=[w.eval("mv('pib')"), w.eval('sex'), w.eval(`F('${sel}').el.value`), w.eval(`F('${ck}').chips[0].getAttribute('aria-pressed')`), w.eval("F('zah.temp').inputs[0].value"), w.eval("F('morbi.dur').inp.value")];
+  ok('JSON: нова картка заповнена', JSON.stringify(got)===JSON.stringify(['Тестовий Тест Тестович','m','0','true','38,2','3']), JSON.stringify([got,plan.bad]));
+  ok('JSON: HTML з файлу не стає розміткою', !doc.querySelector('#out img')&&!doc.querySelector('.jf-res img'));
+  ok('JSON: чужий JSON відхиляється', !!w.eval(`jfParse('{"a":1}').error`)&&!!w.eval("jfParse('текст').error")); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
