@@ -10,6 +10,10 @@ function presetAnamnesis(p){
   const dur = F('morbi.dur'), hr = F('morbi.hron');
   if (a[0] && dur) out.push({key:'morbi.dur', label:'Анамнез: ' + (dur.label || 'тривалість'), value: a[0] + ' ' + ((dur.ulabels || [])[a[1]] || '')});
   if (a[4] >= 0 && hr && hr.opts && hr.opts[a[4]] != null) out.push({key:'morbi.hron', label:'Анамнез: ' + (hr.label || 'тривалість'), value: O(hr.opts[a[4]]).t});
+  // 0.9.3.197: початок і «Додатково» з таблиці анамнезу — теж лише після вибору
+  const on = F('morbi.onset'), ax = F('morbi.ax');
+  if (a[2] >= 0 && on && on.opts && on.opts[a[2]] != null) out.push({key:'morbi.onset', label:'Анамнез: ' + (on.label || 'початок'), value: O(on.opts[a[2]]).t});
+  if (a[6] && ax) out.push({key:'morbi.ax', label:'Анамнез: додатково', value: a[6]});
   return out;
 }
 // 0.9.3.196 (#157, рішення лікаря «Лише тяжкість і стадію»): стадія, ступінь і тяжкість у тексті діагнозу —
@@ -45,7 +49,8 @@ function presetFindings(p){
   const out = presetAnamnesis(p).concat(presetSeverity(p));
   for (const k in (p && p.set || {})){
     const sec = SECTIONS.find(s => s.id === k.split('.')[0]);
-    if (!sec || !sec.objective || DSEC.includes(sec.id)) continue;
+    // 0.9.3.197: крім розділів огляду — локальний статус (loc) і механізм/обставини травми
+    if (!sec || DSEC.includes(sec.id) || !(sec.objective || sec.id === 'loc' || k === 'morbi.tmech' || k === 'morbi.tvyd')) continue;
     const f = F(k); if (!f) continue;
     const v = p.set[k]; if (v === '' || v == null) continue;
     out.push({key:k, label:(sec.short || sec.title) + ': ' + (f.label || k), value: Array.isArray(v) ? v.join('; ') : String(v)});
@@ -53,15 +58,18 @@ function presetFindings(p){
   return out;
 }
 function presetGate(p, b){
-  const list = presetFindings(p);
+  const list = presetFindings(sidePreset(p));   // у вікні — текст для вибраної сторони
   if (!list.length) return applyPreset(p, b);
-  const safe = Object.assign({}, p, {osn: pgateOsnSafe(p), set: Object.fromEntries(Object.entries(p.set || {}).filter(([k]) => !list.some(x => x.key === k)))});
+  const strip = set => Object.fromEntries(Object.entries(set || {}).filter(([k]) => !list.some(x => x.key === k)));
+  const safe = Object.assign({}, p, {osn: pgateOsnSafe(p), set: strip(p.set)});
+  // двобічний варіант додає власні set і osn уже всередині applyPreset — очищаємо і їх
+  if (p.both) safe.both = Object.assign({}, p.both, {set: strip(p.both.set)}, p.both.osn ? {osn: pgateOsnSafe({key: p.key, osn: p.both.osn})} : {});
   const runSafe = () => { PGATE_SKIP_ANH = true; try { applyPreset(safe, b); } finally { PGATE_SKIP_ANH = false; } };
   const onKey = e => { if (e.key === 'Escape'){ e.preventDefault(); close(); } };
   const close = () => { ov.remove(); document.removeEventListener('keydown', onKey, true); };
   const ov = h('div', {class:'pgate-ov'}, h('div', {class:'pgate', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'pgateT'},
     h('h3', {id:'pgateT'}, 'Шаблон «' + (p.name || '') + '»'),
-    h('p', {}, 'Шаблон хоче внести в огляд ' + list.length + ' знахідок. Це типові приклади з шаблону, а не результати вашого огляду.'),
+    h('p', {}, 'Шаблон хоче внести ' + list.length + ' пунктів в огляд, анамнез і діагноз. Це типові приклади з шаблону, а не результати вашого огляду.'),
     h('ul', {class:'pgate-l'}, ...list.map(x => h('li', {}, x.label + ' — ' + x.value))),
     h('div', {class:'pgate-b'},
       h('button', {type:'button', class:'btn primary', 'data-pgate':'safe', onclick:()=>{ close(); runSafe(); }}, 'Лише діагноз і скарги'),

@@ -2344,6 +2344,19 @@ ok('MED-003: старий поріг 60 років прибрано з пере�
 ok('MED-003: тексти Listeria з порогом 50 років (490, 501, 470)', ['src/js/490-data-rx-variants.js','src/js/501-rx-evidence.js','src/js/470-data-rx-tips.js'].every(f=>{const t=require('fs').readFileSync(f,'utf8'); return /вік > 50 років/i.test(t) && !/> 60 років/.test(t);}));
 // 0.9.3.194 (#228): тривалість цефтріаксону при менінгіті — по посіву і ПЛР, не фіксована
 ok('MED-003: цефтріаксон при менінгіті — тривалість по посіву і ПЛР', /тривалість — по посіву і ПЛР/.test(w.eval("RXS.mening.find(r=>r[0]==='Цефтріаксон')[5]")));
+// 0.9.3.197 (#157): локальний статус, обставини травми, анамнез і двобічний варіант — лише після вибору
+{ const i=w.eval("PRESETS.findIndex(p=>p.key==='tdr')"), j=w.eval("PRESETS.findIndex(p=>p.key==='pneu')");
+  const read=k=>w.eval("(f=>f.type==='numsel'?f.inp.value:f.el?f.el.value:f.chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent).join())(F('"+k+"'))");
+  w.eval('clearAll(true)');
+  const keys=JSON.parse(w.eval(`JSON.stringify(presetFindings(PRESETS[${i}]).map(x=>x.key))`)), v0=keys.map(read);
+  w.eval(`presetGate(PRESETS[${i}], HV.cards[${i}])`); const shown=!!doc.querySelector('.pgate');
+  if(shown) doc.querySelector('[data-pgate="safe"]').click();
+  ok('MED-001: травма — локальний статус і обставини не вписуються без вибору', shown && keys.some(k=>k.startsWith('loc.')) && keys.includes('morbi.tmech') && JSON.stringify(keys.map(read))===JSON.stringify(v0), JSON.stringify([keys, v0, keys.map(read)]));
+  w.eval('clearAll(true)'); const side=w.eval('SIDE');
+  const bkeys=JSON.parse(w.eval(`JSON.stringify(Object.keys(PRESETS[${j}].both.set))`)), b0=bkeys.map(read);
+  w.eval("SIDE='b'"); w.eval(`presetGate(PRESETS[${j}], HV.cards[${j}])`); doc.querySelector('[data-pgate="safe"]').click();
+  const b1=bkeys.map(read); w.eval(`SIDE=${JSON.stringify(side)}`);
+  ok('MED-001: двобічний варіант не повертає знахідки після «Лише діагноз і скарги»', JSON.stringify(b1)===JSON.stringify(b0), JSON.stringify([bkeys,b0,b1])); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
