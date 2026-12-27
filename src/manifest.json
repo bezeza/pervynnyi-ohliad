@@ -236,6 +236,7 @@
     "743-verified-dx.js",
     "744-record-lock.js",
     "745-custom-blanks.js",
-    "746-backup-defs.js"
+    "746-backup-defs.js",
+    "747-group-tabs.js"
  ]
 }

@@ -8,19 +8,22 @@ const OPG = { on:false, qe:true, lock:0, raf:0 };
 /* 0.9.3.116: за замовчуванням — по одному розділу (лікар: «дуже довгі гортання»); однією сторінкою — лише якщо обрано */
 try{ OPG.on = localStorage.getItem('po.onepage') === '1'; OPG.qe = localStorage.getItem('po.qedit') !== '0'; }catch(e){}
 const OP_SKIP = ['hv', 'calc', 'tpl', 'set', 'help'];
-function opSet(){ return tabOrder().filter(i=>TABS[i] && !OP_SKIP.includes(TABS[i].id)); }
+/* grp — режим «вкладками»: на одній сторінці лише розділи вкладки, де стоїть розділ i */
+function opSet(i){ const all = tabOrder().filter(k=>TABS[k] && !OP_SKIP.includes(TABS[k].id));
+  const k = i === undefined ? active : i; return OPG.grp && all.includes(k) ? all.filter(n=>tabGroupLabel(n) === tabGroupLabel(k)) : all; }
 function opScrollTo(el, off){ OPG.lock = Date.now(); const y = el.getBoundingClientRect().top + window.scrollY - (off || 70); window.scrollTo({top:Math.max(0, y)}); }
 { const s0 = show; show = function(i){
     try{ qeClose(); }catch(e){}
-    const set = OPG.on ? opSet() : [], on = set.includes(i);
+    const set = OPG.on ? opSet(i) : [], on = set.includes(i);
     document.body.classList.toggle('onepage', on);
     const r = s0.apply(this, arguments);
+    TABS.forEach(t=>{ t.panel.style.order = ''; });
     if (on){
       set.forEach((k, n)=>{ const t = TABS[k]; t.panel.hidden = false; t.panel.style.order = n; });
       try{ if (set.some(k=>TABS[k].id === 'dx') && TABS[i].id !== 'dx') dxPanel(); }catch(e){}
       try{ if (set.some(k=>TABS[k] === RXT) && TABS[i] !== RXT) renderRx(); }catch(e){}
       if (!OPG.quiet) opScrollTo(TABS[i].panel);
-    } else TABS.forEach(t=>{ t.panel.style.order = ''; });
+    }
     return r;
   }; }
 { const gf0 = goField; goField = function(){ OPG.lock = Date.now() + 600; return gf0.apply(this, arguments); }; }

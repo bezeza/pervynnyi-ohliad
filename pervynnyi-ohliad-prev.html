@@ -2766,7 +2766,8 @@ body.pop-ext .tn-card{display:none!important}
 .lex-punct,.lex-tools{display:flex;flex-wrap:wrap;gap:4px}
 .lex-tools[hidden]{display:none}
 .lex-new{width:100%;box-sizing:border-box}
-.lex-btn{align-self:flex-start;margin-top:4px}
+.lex-btn{align-self:flex-start;margin-top:6px;border:1px solid var(--accent);color:var(--accent);background:var(--surface);font-weight:600}
+.lex-top-btn{color:var(--accent);font-weight:600;white-space:nowrap}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
@@ -2820,7 +2821,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.218 від 27.12.2026">v0.9.3.218 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.220 від 27.12.2026">v0.9.3.220 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5044,8 +5045,10 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.218', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.220', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.220', '27.12.2026', '«≡ Фрази» тепер у шапці поруч із «Текст» і «Друк»; кнопка під полями помітніша. У дерево поля можна додати всі готові варіанти розділу.'],
+  ['0.9.3.219', '27.12.2026', 'Резервна копія й файл перенесення тепер містять дерево фраз, свої бланки та список обстежень.'],
   ['0.9.3.218', '27.12.2026', 'Виправлено: під замком запису «Норма всюди», шаблони, скасування й вставка з ШІ не змінюють форму; довгі пункти листа обстежень більше не обрізаються на друку. «Нова госпіталізація» переносить лист уточнених діагнозів.'],
   ['0.9.3.217', '27.12.2026', 'Нове: «Мої бланки» (Інструменти або Ctrl+K) — власні бланки з назвою й до восьми полів, із деревом фраз для кожного поля та друком.'],
   ['0.9.3.216', '27.12.2026', 'Нове: «Заблокувати запис» (Інструменти або Ctrl+K) — запис пацієнта не змінюється й не видаляється, доки ви його не розблокуєте. Друк і копіювання працюють.'],
@@ -6309,7 +6312,7 @@ function exportCurrent(){
 }
 function exportAll(){
   const st = loadStore(); if (!Object.keys(st).length){ toast('Збережених пацієнтів немає'); return; }
-  const d = new Date(); downloadJSON({type:'po-patients', items:st}, `patsienty_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`)
+  const d = new Date(); downloadJSON({type:'po-patients', items:st, defs:bkDefs()}, `patsienty_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`)
     .then(ok=>{ if (ok){ try{ localStorage.setItem('po.backup', String(Date.now())); }catch(e){} renderToday(); } });
 }
 /* ===== 0.9.3.163 — міграція «Плану обстеження» у збережених пацієнтів (версія схеми snap.sv) =====
@@ -11206,7 +11209,7 @@ function trPayload(scope, withTpl){
   const st = loadStore(), wk = Date.now() - 7 * 864e5, items = {};
   Object.keys(st).forEach(id=>{ if (scope === 'all' || (scope === 'cur' && id === PID) || (scope === 'week' && st[id].updated >= wk)) items[id] = st[id]; });
   const o = {type:'po-transfer', v:1, made:Date.now(), app:VERSION, items};
-  if (withTpl) o.custom = CUSTOM;
+  if (withTpl){ o.custom = CUSTOM; o.defs = bkDefs(); }
   return o;
 }
 async function trSend(scope, withTpl, pass, share){
@@ -11255,9 +11258,10 @@ function trReceive(obj){
     const dlg = h('div', {class:'navsheet packsheet', role:'dialog', 'aria-label':'Прийняти пацієнтів'}, h('div', {class:'nvbox'},
       h('h3', {}, 'Прийняти пацієнтів з файлу'),
       h('ul', {}, h('li', {}, `Нових пацієнтів: ${plan.add.length}`), h('li', {}, `Оновиться (у файлі новіша версія): ${plan.upd.length}`), h('li', {}, `Без змін (тут новіша або та сама): ${plan.old.length}`),
-        p.custom ? h('li', {}, 'Мої шаблони й набори — додадуться ті, яких тут немає') : ''),
+        p.custom ? h('li', {}, 'Мої шаблони й набори — додадуться ті, яких тут немає') : '',
+        bkNames(p.defs) ? h('li', {}, `Також: ${bkNames(p.defs)} — додасться те, чого тут немає`) : ''),
       plan.add.concat(plan.upd).length ? h('p', {class:'chips-hint'}, plan.add.concat(plan.upd).slice(0, 12).map(([,it])=>it.name).join(', ') + (plan.add.length + plan.upd.length > 12 ? '…' : '')) : '',
-      h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', onclick:()=>{ dlg.remove(); trApply(plan, p.custom); }}, 'Прийняти'), h('button', {type:'button', class:'more', onclick:()=>dlg.remove()}, 'Скасувати'))));
+      h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', onclick:()=>{ dlg.remove(); trApply(plan, p.custom); const d = bkApply(p.defs, false); if (d) toast('Також додано: ' + d, 4000); }}, 'Прийняти'), h('button', {type:'button', class:'more', onclick:()=>dlg.remove()}, 'Скасувати'))));
     document.body.append(dlg);
   };
   if (obj && obj.type === 'po-transfer-enc'){
@@ -15786,7 +15790,7 @@ async function bakGet(at){ const db = await bakOpen(); if (!db) return null; ret
 async function bakPut(reason){
   const st = loadStore(), n = Object.keys(st).length; if (!n) return null;
   const db = await bakOpen(); if (!db) return null;
-  const at = Date.now(), rec = {at, ver:VERSION, reason, n, data:JSON.stringify({type:'po-patients', app:VERSION, at, items:st})};
+  const at = Date.now(), rec = {at, ver:VERSION, reason, n, data:JSON.stringify({type:'po-patients', app:VERSION, at, items:st, defs:bkDefs()})};
   await bakTx(db, 'readwrite', os=>os.put(rec, 'b' + at));
   const L = await bakList(); if (L.length > BAKN){ await bakTx(db, 'readwrite', os=>{ L.slice(BAKN).forEach(b=>os.delete('b' + b.at)); }); }
   try{ logAct('Резервна копія в браузері', reason); }catch(e){}
@@ -15798,7 +15802,7 @@ function bakReport(o){
   if (!o || typeof o !== 'object'){ R.err.push('файл не прочитано як JSON'); return R; }
   if (o.type !== 'po-patients' && o.type !== 'po-transfer'){ R.err.push('це не файл пацієнтів цієї програми'); return R; }
   if (!o.items || typeof o.items !== 'object'){ R.err.push('у файлі немає пацієнтів'); return R; }
-  R.app = o.app || ''; R.at = o.at || 0;
+  R.app = o.app || ''; R.at = o.at || 0; R.defs = bkNames(o.defs);
   for (const id in o.items){ const p = o.items[id];
     if (!p || !p.snap || !p.snap.f){ R.err.push(`запис ${id}: немає даних огляду`); continue; }
     R.n++; R.diaries += (p.snap.diaries || []).length; R.res += (p.snap.res || []).length; R.rx += (p.snap.rx || []).length; R.newest = Math.max(R.newest, p.updated || 0); }
@@ -15816,6 +15820,7 @@ function bakReportBox(R, title){
   const d = R.at ? new Date(R.at).toLocaleString('uk-UA') : '';
   return h('div', {class:'bakrep ' + (R.ok ? 'ok' : 'bad')}, h('b', {}, (R.ok ? '✓ ' : '⚠ ') + title),
     h('div', {}, `Пацієнтів: ${R.n} · записів щоденника: ${R.diaries} · аналізів: ${R.res} · призначень: ${R.rx}`),
+    R.defs ? h('div', {}, 'Також у копії: ' + R.defs) : '',
     d || R.app ? h('div', {class:'chips-hint'}, [d ? 'копію зроблено ' + d : '', R.app ? 'версією ' + R.app : '', R.newest ? 'найсвіжіша зміна ' + new Date(R.newest).toLocaleDateString('uk-UA') : ''].filter(Boolean).join(' · ')) : '',
     R.err.length ? h('ul', {}, ...R.err.slice(0, 8).map(e=>h('li', {}, e))) : '');
 }
@@ -15829,9 +15834,9 @@ function restoreFromObj(o, src){
       bakReportBox(R, src),
       R.ok ? h('p', {}, `Нових пацієнтів: ${add.length}. У копії новіші версії: ${newer.length}. У вас новіші (не чіпаю): ${older.length}.`) : '',
       R.ok ? h('div', {class:'acts2'},
-        h('button', {type:'button', class:'btn primary', onclick:async ()=>{ await bakPut('перед відновленням з копії'); const s2 = loadStore(); [...add, ...newer].forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); renderPatients(); dlg.remove(); toast(`Відновлено: ${add.length + newer.length}. Поточні дані перед цим збережено копією`, 4500); try{ logAct('Відновлення з копії', `${add.length + newer.length} пацієнтів`); }catch(e){} }}, 'Додати нових і оновити старіші'),
+        h('button', {type:'button', class:'btn primary', onclick:async ()=>{ await bakPut('перед відновленням з копії'); const s2 = loadStore(); [...add, ...newer].forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); bkApply(o.defs, false); renderPatients(); dlg.remove(); toast(`Відновлено: ${add.length + newer.length}. Поточні дані перед цим збережено копією`, 4500); try{ logAct('Відновлення з копії', `${add.length + newer.length} пацієнтів`); }catch(e){} }}, 'Додати нових і оновити старіші'),
         h('button', {type:'button', class:'btn danger', onclick:async e=>{ const b = e.currentTarget; if (!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Точно? Поточні дані буде замінено копією'; setTimeout(()=>{ delete b.dataset.arm; b.textContent = 'Замінити все копією'; }, 4000); return; }
-          await bakPut('перед повною заміною копією'); const s2 = {}; ids.forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); PID = null; newPatient(); renderPatients(); dlg.remove(); toast('Дані замінено копією. Попередні — у внутрішніх копіях (Налаштування)', 5000); try{ logAct('Повна заміна даних копією', ids.length + ' пацієнтів'); }catch(e){} }}, 'Замінити все копією')) : '',
+          await bakPut('перед повною заміною копією'); const s2 = {}; ids.forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); bkApply(o.defs, true); PID = null; newPatient(); renderPatients(); dlg.remove(); toast('Дані замінено копією. Попередні — у внутрішніх копіях (Налаштування)', 5000); try{ logAct('Повна заміна даних копією', ids.length + ' пацієнтів'); }catch(e){} }}, 'Замінити все копією')) : '',
       h('p', {class:'chips-hint'}, 'Перед будь-яким відновленням програма сама робить копію поточних даних — її видно в «Налаштування → Резервні копії».')));
   document.body.append(dlg); const fb = dlg.querySelector('.nshead button'); if (fb) fb.focus();
 }
@@ -16002,7 +16007,7 @@ async function pinRewriteAll(key, oldKey){
 { const bp = bakPut; bakPut = async function(reason){
     if (!PINC.key) return bp.apply(this, arguments);
     const st = loadStore(), n = Object.keys(st).length; if (!n) return null; const db = await bakOpen(); if (!db) return null;
-    const at = Date.now(), rec = {at, ver:VERSION, reason, n, encData:await encObj({type:'po-patients', app:VERSION, at, items:st})};
+    const at = Date.now(), rec = {at, ver:VERSION, reason, n, encData:await encObj({type:'po-patients', app:VERSION, at, items:st, defs:bkDefs()})};
     await bakTx(db, 'readwrite', os=>os.put(rec, 'b' + at));
     const L = await bakList(); if (L.length > BAKN) await bakTx(db, 'readwrite', os=>{ L.slice(BAKN).forEach(b=>os.delete('b' + b.at)); });
     return rec; };
@@ -25724,7 +25729,36 @@ function lexRoot(key){
   if (!r){ r = {t: lexFieldTitle(key), f: key, c: []}; lexTree.push(r); }
   return r;
 }
-/* фрази для поля з наявних заготовок: скарги — зі списків скарг, огляд — з тексту того самого розділу */
+/* готові варіанти самого розділу (те, що є кнопками у формі): скарги — за групами, решта — за назвою пункту */
+function lexOptionPhrases(sec){
+  const s = SECTIONS.find(x=>x.id === sec), out = [];
+  if (!s) return out;
+  const put = (title, list) => {
+    const seen = new Set(), c = [];
+    list.forEach(raw=>{ const t = g(String(raw || '')).trim(); if (t && !t.includes('{') && t !== '—' && !seen.has(t)){ seen.add(t); c.push({t, c: []}); } });
+    if (c.length) out.push({t: title, c});
+  };
+  s.fields.forEach(f=>{
+    if (f.noOut || !f.opts || (f.type !== 'sel' && f.type !== 'multi')) return;
+    if (f.type === 'multi' && f.chips){
+      const groups = new Map();
+      f.chips.forEach((c, i)=>{ const box = c.closest('.cg'), head = box && box.querySelector('.cgl, b, h4'), name = (head && head.textContent.trim()) || f.label || s.title;
+        if (!groups.has(name)) groups.set(name, []); groups.get(name).push(O(f.opts[i]).t); });
+      groups.forEach((list, name)=>put(name, list));
+    } else put(f.label || s.title, f.opts.map(o=>O(o).t));
+  });
+  return out;
+}
+/* фрази, яких у дереві поля ще немає: гілки додаються, наявні доповнюються — свої фрази не чіпаються */
+function lexMissing(key){
+  const have = (lexRootOf(key) || {}).c || [];
+  return lexFieldPhrases(key).map(n=>{ const same = have.find(x=>x.t === n.t); return {t: n.t, c: same ? n.c.filter(x=>!same.c.some(y=>y.t === x.t)) : n.c}; }).filter(n=>n.c.length);
+}
+function lexFill(key){
+  const count = {n: lexTotal()}, root = lexRoot(key);
+  lexClean(lexMissing(key), 2, count).forEach(n=>{ const same = root.c.find(x=>x.t === n.t); if (same) same.c.push(...n.c); else root.c.push(n); });
+}
+/* фрази для поля з наявних заготовок: скарги — зі списків скарг, огляд — з тексту того самого розділу; плюс варіанти розділу */
 function lexFieldPhrases(key){
   const sec = key.split('.')[0], s = SECTIONS.find(x=>x.id === sec), out = [];
   PRESETS.forEach(p=>{
@@ -25732,9 +25766,9 @@ function lexFieldPhrases(key){
     if (sec === 'skarhy') list = [].concat(p.skarhy || []);
     else if (s && s.objective) Object.keys(p.set || {}).filter(k=>k.split('.')[0] === sec).forEach(k=>list.push([].concat(p.set[k]).join(', ')));
     list = list.filter(x=>typeof x === 'string' && x.trim());
-    if (list.length) out.push({t: p.name, c: list.map(t=>({t, c: []}))});
+    if (list.length) out.push({t: p.name, c: list.map(t=>({t: g(t), c: []}))});
   });
-  return out;
+  return [...lexOptionPhrases(sec), ...out];
 }
 
 /* --- вставка і пропуски --- */
@@ -25922,9 +25956,11 @@ function lexOpen(key){
       tree.append(h('div', {class:'lex-top'}, lexFieldTitle(lexKey)));
       if (!view().length){
         tree.append(h('p', {class:'chips-hint'}, 'Дерево цього поля порожнє. Додайте фрази з заготовок або натисніть «Редагувати» і складіть свої.'));
-        if (lexFieldPhrases(lexKey).length) tree.append(h('button', {type:'button', class:'btn primary sm', 'data-lex':'fill', onclick:()=>{
-          const count = {n: lexTotal()}; lexRoot(lexKey).c.push(...lexClean(lexFieldPhrases(lexKey), 2, count)); changed(); }}, 'Фрази з заготовок для цього поля'));
-      } else tree.append(...view().map(row));
+        if (lexFieldPhrases(lexKey).length) tree.append(h('button', {type:'button', class:'btn primary sm', 'data-lex':'fill', onclick:()=>{ lexFill(lexKey); changed(); }}, 'Готові фрази для цього поля'));
+      } else {
+        tree.append(...view().map(row));
+        if (lexMissing(lexKey).length) tree.append(h('button', {type:'button', class:'btn sm', 'data-lex':'more', onclick:()=>{ lexFill(lexKey); changed(); }}, '+ Додати готові фрази'));
+      }
       return;
     }
     if (!view().length) tree.append(h('p', {class:'chips-hint'}, 'Дерево порожнє. Додайте готові гілки за спеціальностями або натисніть «Редагувати» і складіть свої: «+ Гілка», далі «+ Підгілка» з фразами.'),
@@ -25953,9 +25989,29 @@ function lexImport(text){
 SECTIONS.forEach(s=>s.fields.forEach(f=>{
   if (f.type !== 'text' || !f.wrapEl || !f.el) return;
   const key = s.id + '.' + f.id; f.el.dataset.lexKey = key;
-  f.wrapEl.append(h('button', {type:'button', class:'more lex-btn', title:'Фрази цього поля (Alt+Shift+L)', onclick:()=>{ lexLast = f.el; f.el.focus();
+  f.wrapEl.append(h('button', {type:'button', class:'btn sm lex-btn', title:'Фрази цього поля (Alt+Shift+L)', onclick:()=>{ lexLast = f.el; f.el.focus();
     if (!document.getElementById('lexPanel')) lexOpen(key); else { lexKey = key; lexSel = null; if (lexRedraw) lexRedraw(); } }}, '≡ Фрази'));
 }));
+
+/* 0.9.3.220: вхід на видноті — кнопка «Фрази» у шапці (біля «Текст» і «Друк») і пункт у пошуку Ctrl+K.
+   Відкриває дерево поля, де стояв курсор; інакше — першого видимого текстового поля розділу; інакше загальне. */
+const lexSeen = el => !!(el && el.isConnected && el.getClientRects().length && !el.closest('[hidden]'));
+function lexOpenTop(){
+  if (document.getElementById('lexPanel')){ lexClose(); return; }
+  const el = lexSeen(lexLast) && lexKeyOf(lexLast) ? lexLast : [...document.querySelectorAll('#panels textarea[data-lex-key]')].find(lexSeen);
+  if (el){ lexLast = el; try{ el.focus({preventScroll:true}); }catch(e){} }
+  lexOpen(el ? lexKeyOf(el) : null);
+}
+{ const b = h('button', {type:'button', class:'btn lex-top-btn', id:'lexTopBtn', title:'Дерево ваших фраз: натисніть фразу — вона вставиться в поле (Alt+Shift+L)', onmousedown:e=>e.preventDefault(), onclick:()=>lexOpenTop()}, '≡ Фрази');
+  const tb = document.getElementById('txtBtn'); if (tb && tb.parentElement) tb.before(b); }
+{ const x0 = searchItems; searchItems = function(){ const L = x0.apply(this, arguments);
+  L.push({k:'Дія', t:'Фрази: лексичний конструктор', s:'фрази дерево вставити текст шаблонні вирази', go:()=>lexOpenTop()}); return L; }; }
+/* на телефоні шапка вузька — той самий вхід у меню дій */
+{ const x0 = openActs; openActs = function(){ const r = x0.apply(this, arguments);
+  try{ const sh = document.querySelector('.actsheet'), list = sh && sh.querySelectorAll('.as-list')[0];
+    if (list && !list.querySelector('.as-lex')) list.prepend(h('button', {type:'button', class:'btn as-lex', onclick:()=>{ sh.remove(); document.body.style.overflow = ''; lexOpenTop(); }}, '≡ Фрази'));
+  }catch(e){}
+  return r; }; }
 /* ===== 0.9.3.207 · вікно першого запуску: встановити програму й обрати папку даних =====
    Показується один раз, після знайомства, лише там, де папка даних можлива (Chrome/Edge на комп’ютері) і ще не обрана.
    «Пізніше» нічого не блокує: нагадування «Папка даних не підключена» лишається (608-folder-banner). */
@@ -26445,6 +26501,40 @@ try{ cbNav(); }catch(e){}
     if (list && !list.querySelector('.as-cb')) list.append(h('button', {type:'button', class:'btn as-cb', onclick:()=>{ sh.remove(); document.body.style.overflow = ''; cbOpen(); }}, '📝 Мої бланки'));
   }catch(e){}
   return r; }; }
+/* ===== 0.9.3.219 · дерево фраз, свої бланки й список обстежень — у резервній копії та файлі перенесення =====
+   При відновленні додається те, чого тут немає; наявне не чіпається. «Замінити все копією» замінює й їх
+   (лише те, що є у файлі). Дані з файлу проходять ті самі перевірки, що й зі сховища. */
+const BKD_KEYS = ['po.lexicon', 'po.myblanks', 'po.reflist'];
+function bkDefs(){
+  const o = {};
+  BKD_KEYS.forEach(k=>{ const v = localStorage.getItem(k); if (v && v !== '[]') o[k] = v; });
+  return Object.keys(o).length ? o : undefined;
+}
+function bkParse(defs, k){
+  const v = defs && defs[k]; if (typeof v !== 'string' || v.length > 3e6) return null;
+  try{ const a = JSON.parse(v); return Array.isArray(a) && a.length ? a : null; }catch(e){ return null; }
+}
+function bkNames(defs){
+  return [bkParse(defs, 'po.lexicon') && 'дерево фраз', bkParse(defs, 'po.myblanks') && 'свої бланки', bkParse(defs, 'po.reflist') && 'список обстежень'].filter(Boolean).join(', ');
+}
+function bkApply(defs, replace){
+  const done = [];
+  const lex = bkParse(defs, 'po.lexicon');
+  if (lex){
+    const inc = lexClean(lex, 1, {n:0});
+    /* гілки полів зіставляються за полем, загальні — за назвою */
+    const add = replace ? inc : inc.filter(n=>!lexTree.some(x=>n.f ? x.f === n.f : !x.f && x.t === n.t));
+    if (add.length){ lexTree = replace ? inc : lexClean([...lexTree, ...add], 1, {n:0}); lexSave(); if (lexRedraw) lexRedraw(); done.push('дерево фраз'); }
+  }
+  const bl = bkParse(defs, 'po.myblanks');
+  if (bl){
+    const mine = cbList(), add = replace ? bl : bl.filter(b=>b && !mine.some(x=>x.id === b.id));
+    if (add.length){ cbStore(replace ? bl : [...mine, ...add]); cbStore(cbList()); done.push('свої бланки'); }
+  }
+  const rf = bkParse(defs, 'po.reflist');
+  if (rf && (replace || !rfSaved())){ rfSave(rf.filter(x=>typeof x === 'string').slice(0, 60)); done.push('список обстежень'); }
+  return done.join(', ');
+}
 </script>
 
 </body>
