@@ -2702,7 +2702,9 @@ body.pop-ext .tn-card{display:none!important}
 .phst-ok{color:color-mix(in srgb,var(--ok) 76%,var(--ink))!important}
 .hosp-ind.warn{color:#a83c00}
 /* 0.9.3.206 · лексичний конструктор */
-.lex{position:fixed;right:8px;top:56px;bottom:56px;width:min(340px,calc(100vw - 16px));display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-m,10px);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px;z-index:60}
+.lex{position:fixed;left:0;top:0;bottom:0;width:min(var(--lex-w,320px),calc(100vw - 40px));display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--ink);border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.18);padding:10px;box-sizing:border-box;z-index:60}
+@media (min-width:1100px){body.lex-on{padding-left:var(--lex-w,320px)}}
+.lex-grip{position:absolute;top:0;bottom:0;right:-3px;width:8px;cursor:col-resize;touch-action:none}.lex-grip:hover,.lex-grip:focus-visible{background:var(--accent);opacity:.35}
 .lex-h{display:flex;gap:6px;align-items:center}.lex-h b{margin-right:auto}
 .lex-tree{flex:1;overflow:auto;min-height:80px}
 .lex-c{margin-left:14px}

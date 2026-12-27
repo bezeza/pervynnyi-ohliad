@@ -2400,7 +2400,7 @@ ok('Ноутбук: компактні правила для низького ш
 ok('Ноутбук: верхній рядок може переноситись', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.docbar{flex-wrap:wrap;align-items:center;')&&s.textContent.includes('.docbar .seg{flex:1 1 440px')));
 // 0.9.3.206: лексичний конструктор
 { w.eval('lexClose()'); w.eval('clearAll(true)'); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]');
-  const ta=w.eval("SECTIONS.flatMap(s=>s.fields).find(f=>f.type==='text'&&f.wrapEl&&!f.wrapEl.hidden&&f.el).el");
+  const ta=w.eval("SECTIONS.flatMap(s=>s.fields).find(f=>f.type==='text'&&f.wrapEl&&f.el&&!f.el.closest('[hidden]')).el");
   ok('Лексикон: кнопка «Фрази» під текстовим полем', !!ta.parentElement.closest('.f').querySelector('.lex-btn'));
   ta.value=''; ta.focus(); ta.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true})); w.eval('lexLast=document.activeElement'); w.eval('lexOpen()');
   const P=()=>doc.getElementById('lexPanel'), B=t=>[...P().querySelectorAll('button')].find(b=>b.textContent===t), put=(btn,text)=>{ P().querySelector('.lex-new').value=text; P().querySelector('[data-lex="'+btn+'"]').click(); };
@@ -2418,7 +2418,12 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Лексикон: чужий файл відхиляється, свій додається', w.eval("lexImport('{\"a\":1}')")===-1 && w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'Нирки',c:[{t:'без змін'},{bad:1}]}]}))`)===2);
   P().querySelector('[data-lex="edit"]').click(); const n0=w.eval('lexTree.length'); [...P().querySelectorAll('.lex-t')].pop().click(); B('Вирізати').click(); const n1=w.eval('lexTree.length'); B('Вставити копію').click();
   ok('Лексикон: вирізати і вставити повертає гілку', n1===n0-1 && w.eval('lexTree.length')===n0, [n0,n1].join());
-  P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
+  P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); 
+  { w.eval('lexTree=[]'); const n=w.eval('lexAddTemplates()'); const t=w.eval('JSON.stringify(lexTree)'), j=JSON.parse(t);
+    ok('Лексикон: гілки за спеціальностями з заготовок', n===6 && j.map(x=>x.t).includes('Неврологія') && j[0].c.some(p=>p.c.some(s=>s.t==='Скарги')) && w.eval('lexAddTemplates()')===0 && !/undefined|\[object/.test(t), n);
+    ok('Лексикон: ширина панелі обмежена й запам’ятовується', w.eval('lexSetWidth(50,true)')===220 && w.localStorage.getItem('po.lexwidth')==='220' && doc.documentElement.style.getPropertyValue('--lex-w')==='220px');
+    w.localStorage.removeItem('po.lexwidth'); doc.documentElement.style.removeProperty('--lex-w'); }
+  w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
 // 0.9.3.207: вікно першого запуску
 { w.localStorage.removeItem('po.setup'); const keep=w.showDirectoryPicker; w.showDirectoryPicker=async()=>{ throw new Error('скасовано'); }; const dir0=w.eval('FS.dir'); w.eval('FS.dir=null');
   ok('Перший запуск: потрібен, коли папку не обрано', w.eval('setupNeeded()')===true);
@@ -2430,6 +2435,16 @@ ok('Ноутбук: верхній рядок може переноситись'
   D().querySelector('[data-do="close"]').click();
   ok('Перший запуск: «Пізніше» закриває й більше не показує', !D() && w.localStorage.getItem('po.setup')==='1' && w.eval('setupNeeded()')===false);
   w.showDirectoryPicker=keep; w.__d=dir0; w.eval('FS.dir=__d'); }
+// 0.9.3.208: попередження про вік і вагітність
+{ const run=(s,dob,preg,key)=>w.eval(`(()=>{ clearAll(); document.querySelector('#sexSeg [data-sex="${s}"]').click(); const m=document.getElementById('meta_dob'); m.value='${dob}'; m.dispatchEvent(new Event('input')); m.dispatchEvent(new Event('change')); applyPreset(PRESETS.find(p=>p.key==='${key}'), HV.cards[PRESETS.findIndex(p=>p.key==='${key}')]); const f=F('vitae.preg'); f.el.value='${preg}'; f.el.dispatchEvent(new Event('change')); update(); return rxWarnings().map(x=>x.t).join(' | '); })()`);
+  const child=run('m','2020-05-05','','pneu'), adult=run('m','1980-05-05','','pneu');
+  ok('Дитина: попередження про дорослі дози', /менше 18 років/.test(child) && !/менше 18 років/.test(adult), child);
+  const pr=run('f','1998-05-05','0','gh'), no=run('f','1998-05-05','','gh'), man=run('m','1998-05-05','0','gh');
+  ok('Вагітність: раміприл і статин названі, без позначки й чоловікові — ні', /Вагітність:[^|]*Раміприл/.test(pr) && /Аторвастатин/.test(pr) && !/Вагітність/.test(no) && !/Вагітність/.test(man), pr);
+  ok('Вагітність: позначка не потрапляє в текст', (run('f','1998-05-05','0','gh'), !/Вагітна/.test(doc.getElementById('out').textContent)));
+  const t=v=>w.eval(`(()=>{ sex='f'; const x=F('vitae.vx'); x.el.value=${JSON.stringify(v)}; F('vitae.preg').el.value=''; const r=isPregnant(); x.el.value=''; return r; })()`);
+  ok('Вагітність із тексту анамнезу; заперечення не рахується', t('Вагітність 20 тижнів.')===true && t('Пацієнтка вагітна.')===true && t('Не вагітна.')===false && t('Вагітність заперечує.')===false);
+  w.eval('clearAll()'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
