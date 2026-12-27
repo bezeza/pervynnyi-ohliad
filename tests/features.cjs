@@ -2525,6 +2525,17 @@ ok('Ноутбук: верхній рядок може переноситись'
     document.getElementById('tplAdd').click(); return JSON.stringify(out); })()`));
   ok('Доповнити: заповнене першим шаблоном і своє лишається, порожнє додається, без вікна', r.same && r.own==='моє' && r.added>0 && !r.dlg, JSON.stringify(r));
   w.eval('RX.length=0; clearAll()'); }
+// 0.9.3.215: лист уточнених діагнозів
+{ w.eval("switchDoc('ohl'); clearAll(true)"); w.eval("document.getElementById('meta_pib').value='Тестова Людина'; F('dx.osn').el.value='Тестовий діагноз <i>x</i>'; F('dx.mkh').el.value='J18.1'"); const D=()=>doc.getElementById('vdxDlg'), q=s=>D().querySelector(s);
+  ok('Лист діагнозів: кнопка в розділі «Діагноз»', !!doc.getElementById('vdxBtn')); w.eval('vdxOpen()'); q('[data-vdx="cur"]').click(); q('[data-vdx="cur"]').click();
+  ok('Лист діагнозів: поточний діагноз додається один раз', D().querySelectorAll('.vdx-row').length===1 && q('[data-vdx="mkh"]').value==='J18.1' && q('[data-vdx="d"]').value===w.eval('todayISO()'));
+  const x=q('[data-vdx="x"]'); x.value='2027-03-01'; x.dispatchEvent(new w.Event('input'));
+  ok('Лист діагнозів: іде в збереження пацієнта і повертається', w.eval("(()=>{ const S=snap(); clearAll(true); const empty=vdxGet().length===0; restore(S); const a=vdxGet(); return empty && a.length===1 && a[0].x==='2027-03-01' && a[0].mkh==='J18.1'; })()"));
+  w.eval('clearSection(SECTIONS.find(s=>s.id===\'dx\'))'); ok('Лист діагнозів: очищення розділу «Діагноз» лист не стирає', w.eval('vdxGet().length')===1);
+  const tb=w.eval('vdxTable(vdxGet())');
+  ok('Лист діагнозів: друк — 10 рядків, дати, текст не стає розміткою', tb.querySelectorAll('tbody tr').length===10 && tb.textContent.includes('01.03.2027') && !tb.querySelector('i'));
+  w.eval("vdxInput().value='{\"a\":1}'"); ok('Лист діагнозів: зіпсовані дані не ламають', w.eval('vdxGet().length')===0);
+  w.eval("document.getElementById('vdxDlg') && document.getElementById('vdxDlg').remove(); clearAll(true); document.getElementById('meta_pib').value=''"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
