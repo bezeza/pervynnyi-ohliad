@@ -2770,6 +2770,10 @@ body.pop-ext .tn-card{display:none!important}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
+/* 0.9.3.216 · замок запису */
+.lk-bar{position:sticky;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 10px;background:var(--surface)}
+.lk-bar[hidden]{display:none}body.lk-on #panels{opacity:.65}
+@media print{#lkBar{display:none!important}}
 /* 0.9.3.215 · лист уточнених діагнозів */
 .vdx-entry{margin:10px 0}
 .vdx-rows{max-height:55vh;overflow:auto}
@@ -2810,7 +2814,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.215 від 27.12.2026">v0.9.3.215 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.216 від 27.12.2026">v0.9.3.216 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5034,8 +5038,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.215', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.216', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.216', '27.12.2026', 'Нове: «Заблокувати запис» (Інструменти або Ctrl+K) — запис пацієнта не змінюється й не видаляється, доки ви його не розблокуєте. Друк і копіювання працюють.'],
   ['0.9.3.215', '27.12.2026', 'Нове: «Лист уточнених діагнозів» пацієнта (кнопка в розділі «Діагноз» або Ctrl+K): дати встановлення й зняття, МКХ-10, лікар, друк.'],
   ['0.9.3.214', '27.12.2026', 'Нове: варіанти прямо в тексті — «[2 тижнів /// 1 місяця]», подвійний клік обирає один або кілька. «За хворобою» → «Доповнити»: шаблон заповнює лише порожні поля.'],
   ['0.9.3.213', '27.12.2026', 'Лексичний конструктор: у кожного текстового поля своє дерево фраз (і «Загальне» поруч); більше кнопок знаків, «і», «або»; перехід до попереднього й наступного пропуску «#».'],
@@ -26227,6 +26232,72 @@ function vdxOpen(){
 { const x0 = clearAll; clearAll = function(){ const e = vdxInput(); if (e) e.value = ''; return x0.apply(this, arguments); }; }
 { const x0 = searchItems; searchItems = function(){ const L = x0.apply(this, arguments);
   L.push({k:'Дія', t:'Лист уточнених діагнозів', s:'діагноз МКХ лист заключних уточнених', go:()=>vdxOpen()}); return L; }; }
+/* ===== 0.9.3.216 · блокування запису пацієнта від змін =====
+   Замкнений запис не перезаписується (головний захист — у savePatient), поля форми й текст документа не редагуються,
+   видалити пацієнта не можна. Друк і копіювання працюють. Знімає замок сам лікар, двома натисканнями.
+   Позначка — st[id].locked (час блокування), тож іде в копії й папку даних разом із пацієнтом. */
+const lkAt = id => { const p = id && loadStore()[id]; return p && p.locked ? p.locked : 0; };
+const lkBar = h('div', {id:'lkBar', class:'lk-bar', role:'status', hidden:''});
+function lkApply(){
+  const at = lkAt(PID), out = document.getElementById('out'), panels = document.getElementById('panels');
+  if (lkBar.dataset.at === String(at)) return;
+  lkBar.dataset.at = String(at);
+  document.body.classList.toggle('lk-on', !!at);
+  panels.toggleAttribute('inert', !!at); out.setAttribute('contenteditable', at ? 'false' : 'true');
+  lkBar.hidden = !at; lkBar.innerHTML = '';
+  if (at){
+    const b = h('button', {type:'button', class:'btn sm', 'data-lk':'off', onclick:()=>{ if (!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Точно розблокувати?'; setTimeout(()=>{ delete b.dataset.arm; b.textContent = 'Розблокувати'; }, 3000); return; } lkSet(false); }}, 'Розблокувати');
+    lkBar.append(h('span', {}, '🔒 Запис заблоковано ' + new Date(at).toLocaleString('uk-UA', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) + '. Зміни не зберігаються; друк і копіювання працюють.'), b);
+  }
+  lkNav(); lkStick();
+}
+/* смуга лишається на виду при гортанні: під закріпленою панеллю документів */
+function lkStick(){
+  if (lkBar.hidden) return;
+  const d = document.querySelector('.docbar'), cs = d && getComputedStyle(d);
+  lkBar.style.top = (cs && cs.position === 'sticky' ? (parseFloat(cs.top) || 0) + d.offsetHeight : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pth')) || 0)) + 'px';
+}
+window.addEventListener('resize', lkStick); window.addEventListener('scroll', lkStick, {passive:true});
+function lkSet(on){
+  if (on && !savePatient(true)){ toast('Щоб заблокувати запис, спершу впишіть ПІБ пацієнта'); return false; }
+  if (!on) clearTimeout(saveTimer);
+  const st = loadStore(); if (!PID || !st[PID]) return false;
+  const now = Date.now(), p = Object.assign({}, st[PID], {updated: now});
+  if (on) p.locked = now; else delete p.locked;
+  st[PID] = p;
+  if (!saveStore(st)){ toast('Не вдалося зберегти: браузер заборонив сховище або воно переповнене', 5000); return false; }
+  /* знявши замок, повертаємо на екран збережений запис: те, що набрали під замком, у нього не потрапляє */
+  if (!on){ lkBar.dataset.at = ''; restore(p.snap); }
+  lkBar.dataset.at = ''; lkApply();
+  toast(on ? 'Запис заблоковано від змін' : 'Запис розблоковано');
+  return true;
+}
+const lkToggle = () => { if (lkAt(PID)) toast('Запис уже заблоковано — кнопка «Розблокувати» вгорі форми'); else lkSet(true); };
+{ const panels = document.getElementById('panels'); panels.before(lkBar); }
+{ const x0 = savePatient; savePatient = function(){ if (lkAt(PID)){ markSaved(true); return true; } return x0.apply(this, arguments); }; }
+{ const x0 = delPatient; delPatient = function(id){ if (lkAt(id)){ toast('Запис заблоковано — спершу розблокуйте його'); return; } return x0.apply(this, arguments); }; }
+/* лист діагнозів відкривається й друкується, але під замком не змінюється — про це кажемо одразу */
+{ const x0 = vdxSet; vdxSet = function(){ if (lkAt(PID)){ toast('Запис заблоковано — зміни в листі не зберігаються', 3500); return; } return x0.apply(this, arguments); }; }
+{ const x0 = restore; restore = function(){ const r = x0.apply(this, arguments); lkApply(); return r; }; }
+{ const x0 = newPatient; newPatient = function(){ const r = x0.apply(this, arguments); lkApply(); return r; }; }
+onUpdate('744-record-lock', ()=>lkApply());
+function lkNav(){
+  const box = document.getElementById('tabs'); if (!box) return;
+  const gr = [...box.querySelectorAll('.tgrp')].find(x=>{ const l = x.querySelector('.tgl'); return l && l.textContent === 'Інструменти'; });
+  let b = document.getElementById('tab_lock');
+  if (!gr){ if (b) b.remove(); return; }
+  if (!b) b = h('button', {type:'button', class:'tab-act', role:'tab', 'aria-selected':'false', id:'tab_lock', 'data-ic':'🔒', title:'Заборонити зміни в записі цього пацієнта', onclick:()=>lkToggle()}, '🔒 Заблокувати запис');
+  if (b.parentElement !== gr) gr.append(b);
+}
+{ const x0 = layoutTabs; layoutTabs = function(){ const r = x0.apply(this, arguments); try{ lkNav(); }catch(e){} return r; }; }
+{ const x0 = searchItems; searchItems = function(){ const L = x0.apply(this, arguments);
+  L.push({k:'Дія', t:'Заблокувати запис від змін', s:'замок блокування захист запису', go:()=>lkToggle()}); return L; }; }
+{ const x0 = openActs; openActs = function(){ const r = x0.apply(this, arguments);
+  try{ const sh = document.querySelector('.actsheet'), list = sh && sh.querySelectorAll('.as-list')[0];
+    if (list && !list.querySelector('.as-lock')) list.append(h('button', {type:'button', class:'btn as-lock', onclick:()=>{ sh.remove(); document.body.style.overflow = ''; lkToggle(); }}, '🔒 Заблокувати запис'));
+  }catch(e){}
+  return r; }; }
+lkApply();
 </script>
 
 </body>

@@ -2770,6 +2770,16 @@ body.pop-ext .tn-card{display:none!important}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
+/* 0.9.3.215 · лист уточнених діагнозів */
+.vdx-entry{margin:10px 0}
+.vdx-rows{max-height:55vh;overflow:auto}
+.vdx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:0 0 8px}
+.vdx-row label{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-1);min-width:0}.vdx-row input,.vdx-row select,.vdx-row textarea{width:100%;min-width:0}.vdx-wide{grid-column:1/-1}
+@media print{
+  #print .vdx-print{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #print .vdx-print th:nth-child(5){width:40%}#print .vdx-print th:last-child{width:14%}
+  #print .vdx-print th,#print .vdx-print td{border:1px solid #000;padding:2px 4px;vertical-align:top;height:8mm;overflow-wrap:anywhere}
+}
 /* 0.9.3.214 · доповнити шаблоном; варіанти в тексті */
 .tpl-add{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
 .ch-list{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:6px}.ch-row{display:flex;gap:8px;align-items:center}.ch-opt{flex:1;text-align:left;white-space:normal}
@@ -2800,7 +2810,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.214 від 27.12.2026">v0.9.3.214 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.215 від 27.12.2026">v0.9.3.215 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5024,8 +5034,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.214', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.215', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.215', '27.12.2026', 'Нове: «Лист уточнених діагнозів» пацієнта (кнопка в розділі «Діагноз» або Ctrl+K): дати встановлення й зняття, МКХ-10, лікар, друк.'],
   ['0.9.3.214', '27.12.2026', 'Нове: варіанти прямо в тексті — «[2 тижнів /// 1 місяця]», подвійний клік обирає один або кілька. «За хворобою» → «Доповнити»: шаблон заповнює лише порожні поля.'],
   ['0.9.3.213', '27.12.2026', 'Лексичний конструктор: у кожного текстового поля своє дерево фраз (і «Загальне» поруч); більше кнопок знаків, «і», «або»; перехід до попереднього й наступного пропуску «#».'],
   ['0.9.3.212', '27.12.2026', 'Нове: «Лист обстежень» із квадратиками для галочок (бічна панель «Інструменти» або Ctrl+K). Спершу ваші найчастіші обстеження; по чотири А6 або два А5 на аркуші; можна вказати, на коли обстеження, — спільну дату або окрему біля кожного.'],
@@ -26161,6 +26172,61 @@ document.addEventListener('keydown', e=>{
   const c = chAt(t, t.selectionStart);
   if (c && t.selectionStart === c.start && t.selectionEnd === c.end) chTry(t, e);
 }, true);
+/* ===== 0.9.3.215 · «Лист уточнених діагнозів» пацієнта =====
+   Дата встановлення й зняття, код МКХ-10, формулювання, «вперше» чи «раніше відомий», лікар. Зберігається з пацієнтом
+   (приховане поле #dx_vlist, як дати плану) — тож потрапляє в копії й папку даних. Заповнює лише лікар: програма
+   пропонує поточний діагноз, але сама нічого не додає. */
+const VDX_MAX = 50, VDX_KEYS = ['d','x','mkh','t','kind','doc'];
+const VDX_KIND = ['', 'вперше', 'раніше відомий'];
+const vdxInput = () => document.getElementById('dx_vlist');
+function vdxGet(){
+  try{ const a = JSON.parse(vdxInput().value || '[]');
+    return Array.isArray(a) ? a.filter(r=>r && typeof r === 'object').slice(0, VDX_MAX).map(r=>Object.fromEntries(VDX_KEYS.map(k=>[k, typeof r[k] === 'string' ? r[k].slice(0, k === 't' ? 500 : 80) : '']))) : [];
+  }catch(e){ return []; }
+}
+function vdxSet(a){ const e = vdxInput(); if (!e) return; e.value = a.length ? JSON.stringify(a.slice(0, VDX_MAX)) : ''; autosave(); }
+function vdxFromForm(){ return {d:todayISO(), x:'', mkh:F('dx.mkh').el.value.trim(), t:g(F('dx.osn').el.value).trim(), kind:'', doc:mv('doc') || ''}; }
+function vdxTable(rows){
+  const head = ['№', 'Встановлено', 'Знято', 'Код МКХ-10', 'Діагноз', 'Вперше чи раніше', 'Лікар'];
+  const all = [...rows, ...Array.from({length:Math.max(0, 10 - rows.length)}, ()=>({}))];
+  return h('table', {class:'vdx-print'},
+    h('thead', {}, h('tr', {}, ...head.map(x=>h('th', {}, x)))),
+    h('tbody', {}, ...all.map((r, i)=>h('tr', {}, ...[String(i + 1), r.d ? fmtD(r.d) : '', r.x ? fmtD(r.x) : '', r.mkh || '', r.t || '', r.kind || '', r.doc || ''].map(x=>h('td', {}, x))))));
+}
+function vdxOpen(){
+  const old = document.getElementById('vdxDlg'); if (old) old.remove();
+  const rows = vdxGet(), box = h('div', {class:'vdx-rows'});
+  const save = () => vdxSet(rows);
+  const draw = () => {
+    box.innerHTML = '';
+    if (!rows.length) box.append(h('p', {class:'chips-hint'}, 'Записів ще немає.'));
+    rows.forEach((r, i)=>{
+      const inp = (k, type, label) => { const e = h('input', {type, 'aria-label':label + ', запис ' + (i + 1), 'data-vdx':k}); e.value = r[k]; e.addEventListener('input', ()=>{ r[k] = e.value; save(); }); return h('label', {}, label, e); };
+      const kind = h('select', {'aria-label':'Вперше чи раніше, запис ' + (i + 1), 'data-vdx':'kind'}, ...VDX_KIND.map(k=>h('option', {value:k}, k || '—')));
+      kind.value = r.kind; kind.addEventListener('change', ()=>{ r.kind = kind.value; save(); });
+      const del = h('button', {type:'button', class:'more', 'data-vdx':'del', onclick:()=>{ if (!del.dataset.arm){ del.dataset.arm = '1'; del.textContent = 'Точно видалити?'; setTimeout(()=>{ delete del.dataset.arm; del.textContent = 'Видалити запис'; }, 3000); return; } rows.splice(i, 1); save(); draw(); }}, 'Видалити запис');
+      box.append(h('div', {class:'vdx-row'}, inp('d', 'date', 'Встановлено'), inp('x', 'date', 'Знято'), inp('mkh', 'text', 'МКХ-10'), h('label', {class:'vdx-wide'}, 'Діагноз', (()=>{ const e = h('textarea', {rows:'2', 'aria-label':'Діагноз, запис ' + (i + 1), 'data-vdx':'t'}); e.value = r.t; e.addEventListener('input', ()=>{ r.t = e.value; save(); }); return e; })()), h('label', {}, 'Вперше чи раніше', kind), inp('doc', 'text', 'Лікар'), del));
+    });
+  };
+  const add = r => { if (rows.length >= VDX_MAX){ toast('У листі вже ' + VDX_MAX + ' записів'); return; } rows.push(r); save(); draw(); };
+  const dlg = h('div', {id:'vdxDlg', class:'navsheet packsheet', role:'dialog', 'aria-modal':'true', 'aria-label':'Лист уточнених діагнозів'},
+    h('div', {class:'nvbox'},
+      h('div', {class:'nshead'}, h('b', {}, 'Лист уточнених діагнозів'), h('button', {type:'button', class:'btn', onclick:()=>dlg.remove()}, 'Закрити')),
+      patientName() || PID ? null : h('p', {class:'chips-hint'}, 'Спершу впишіть ПІБ пацієнта — без нього лист не збережеться.'),
+      box,
+      h('div', {class:'acts2'},
+        h('button', {type:'button', class:'btn primary', 'data-vdx':'cur', onclick:()=>{ const r = vdxFromForm(); if (!r.t && !r.mkh){ toast('Поточний діагноз порожній'); return; }
+          if (rows.some(x=>!x.x && x.t === r.t && x.mkh === r.mkh)){ toast('Цей діагноз уже є в листі'); return; } add(r); }}, 'Додати поточний діагноз'),
+        h('button', {type:'button', class:'btn', 'data-vdx':'blank', onclick:()=>add({d:todayISO(), x:'', mkh:'', t:'', kind:'', doc:mv('doc') || ''})}, 'Порожній запис'),
+        h('button', {type:'button', class:'btn', 'data-vdx':'print', onclick:()=>{ dlg.remove(); printNode('Лист уточнених діагнозів', vdxTable(rows)); }}, 'Друкувати'))));
+  dlg.addEventListener('keydown', e=>{ if (e.key === 'Escape') dlg.remove(); });
+  document.body.append(dlg); draw();
+}
+{ const t = TABS.find(x=>x.id === 'dx');
+  if (t && t.panel) t.panel.append(h('div', {class:'vdx-entry'}, h('input', {type:'hidden', id:'dx_vlist', value:''}), h('button', {type:'button', class:'btn', id:'vdxBtn', onclick:()=>vdxOpen()}, 'Лист уточнених діагнозів'))); }
+{ const x0 = clearAll; clearAll = function(){ const e = vdxInput(); if (e) e.value = ''; return x0.apply(this, arguments); }; }
+{ const x0 = searchItems; searchItems = function(){ const L = x0.apply(this, arguments);
+  L.push({k:'Дія', t:'Лист уточнених діагнозів', s:'діагноз МКХ лист заключних уточнених', go:()=>vdxOpen()}); return L; }; }
 </script>
 
 </body>

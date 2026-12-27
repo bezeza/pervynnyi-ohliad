@@ -2536,6 +2536,19 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Лист діагнозів: друк — 10 рядків, дати, текст не стає розміткою', tb.querySelectorAll('tbody tr').length===10 && tb.textContent.includes('01.03.2027') && !tb.querySelector('i'));
   w.eval("vdxInput().value='{\"a\":1}'"); ok('Лист діагнозів: зіпсовані дані не ламають', w.eval('vdxGet().length')===0);
   w.eval("document.getElementById('vdxDlg') && document.getElementById('vdxDlg').remove(); clearAll(true); document.getElementById('meta_pib').value=''"); }
+// 0.9.3.216: блокування запису пацієнта
+{ w.eval("switchDoc('ohl'); PID=null; clearAll(true)"); const keep=w.eval('JSON.stringify(loadStore())'); const bar=()=>doc.getElementById('lkBar'), panels=doc.getElementById('panels');
+  w.eval('lkSet(true)'); ok('Замок: без ПІБ не блокує', !w.eval('PID') && bar().hidden);
+  w.eval("document.getElementById('meta_pib').value='Тестова Людина Замкова'; F('skarhy.cx').el.value='перший запис'; lkSet(true)"); const id=w.eval('PID');
+  ok('Замок: поля й текст не редагуються, видно смугу', !!id && !bar().hidden && panels.hasAttribute('inert') && doc.getElementById('out').getAttribute('contenteditable')==='false' && !!doc.getElementById('tab_lock'));
+  w.eval("F('skarhy.cx').el.value='інший текст'; savePatient(true)");
+  ok('Замок: запис не перезаписується', w.eval(`Object.values(loadStore()[PID].snap.f).includes('перший запис') && !Object.values(loadStore()[PID].snap.f).includes('інший текст')`));
+  w.eval('delPatient(PID)'); ok('Замок: видалити не можна', !!w.eval(`loadStore()['${id}']`));
+  w.eval('newPatient()'); ok('Замок: новий пацієнт вільний', bar().hidden && !panels.hasAttribute('inert') && doc.getElementById('out').getAttribute('contenteditable')==='true');
+  w.eval(`openPatient('${id}')`); ok('Замок: відкрили знову — заблокований', !bar().hidden && panels.hasAttribute('inert'));
+  const off=()=>bar().querySelector('[data-lk="off"]'); off().click(); ok('Замок: один натиск ще не знімає', panels.hasAttribute('inert')); off().click();
+  ok('Замок: другий натиск знімає, запис той самий', !panels.hasAttribute('inert') && bar().hidden && !w.eval(`loadStore()['${id}'].locked`) && w.eval("F('skarhy.cx').el.value")==='перший запис');
+  w.eval(`saveStore(${keep}); PID=null; clearAll(true); document.getElementById('meta_pib').value=''`); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
