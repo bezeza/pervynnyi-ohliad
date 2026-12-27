@@ -2667,6 +2667,14 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Дерево: правка готового тексту йде в документ і про це сказано', /дописано вручну/.test(out()) && !tv.querySelector('.tv-warn').hidden);
   tv.querySelector('[data-tv="regen"]').click(); ok('Дерево: «Оновити з форми» повертає', !/дописано вручну/.test(out()) && tv.querySelector('.tv-warn').hidden);
   w.eval("tvSet(false); lexTree=[]; lexSave(); clearAll(true)"); }
+// 0.9.3.225: «Часті» в дереві
+{ w.eval("switchDoc('ohl'); clearAll(true); localStorage.removeItem('po.freq'); lfOpen.clear(); tvSet(false); goTab('dyh'); tvSet(true)");
+  const tv=doc.getElementById('treeView'), Br=t=>[...tv.querySelectorAll('.lex-t.br')].find(b=>b.textContent.replace(/ · \d+$/,'')===t), V=re=>[...tv.querySelectorAll('.lf-v')].find(b=>re.test(b.textContent));
+  ok('Часті: поки нічого не відмічали, гілки немає', !Br('Часті'));
+  Br('Перкусія').click(); V(/коробковий/).click(); V(/коробковий/).click(); V(/коробковий/).click();
+  ok('Часті: зʼявляються після двох відміток', !!Br('Часті')); Br('Часті').click();
+  ok('Часті: пункт підписаний розділом і відмічений так само', !!V(/Органи дихання: .*коробковий/) && V(/Органи дихання: .*коробковий/).textContent.startsWith('☑'));
+  w.eval("tvSet(false); localStorage.removeItem('po.freq'); clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

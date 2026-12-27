@@ -113,13 +113,15 @@ tvFind.addEventListener('keydown', e=>{
   if (e.key === 'ArrowDown'){ e.preventDefault(); tvRows()[0]?.focus(); }
   else if (e.key === 'Enter'){ e.preventDefault(); tvList.querySelector('.lf-v')?.click(); }
 });
+/* доповнення дерева: tree(вузли) → вузли; draw() — після перемальовування */
+const TV_HOOKS = {tree:[], draw:[]};
 function tvDraw(){
   const show_ = tvOn && tvHas(active);
   TV.hidden = !show_; document.body.classList.toggle('treeview', show_);
   TV_SEG.replaceChildren(...[[false, 'Пунктики'], [true, 'Дерево']].map(([on, l])=>h('button', {type:'button', 'aria-pressed':tvOn === on ? 'true' : 'false', onclick:()=>tvSet(on)}, l)));
   if (!show_) return;
   const words = tvNorm(tvQuery.trim()).split(/\s+/).filter(Boolean);
-  let full = tvTree(); if (words.length) full = tvFilter(full, words, '');
+  let full = tvTree(); TV_HOOKS.tree.forEach(fn=>{ try{ full = fn(full); }catch(e){ poErr(e, 'дерево: доповнення'); } }); if (words.length) full = tvFilter(full, words, '');
   /* перемальовування не забирає курсор: повертаємо фокус на той самий рядок або поле */
   const top = tvList.scrollTop, ae = document.activeElement, SEL = 'button.lex-t, .tv-fields input, .tv-fields textarea';
   const at = ae && tvList.contains(ae) ? [...tvList.querySelectorAll(SEL)].indexOf(ae) : -1, pos = at >= 0 ? ae.selectionStart : null;
@@ -128,6 +130,7 @@ function tvDraw(){
   tvList.scrollTop = top;
   if (at >= 0){ const el = tvList.querySelectorAll(SEL)[at]; if (el){ el.focus({preventScroll:true}); if (pos != null) try{ el.setSelectionRange(pos, pos); }catch(e){} } }
   tvShowText();
+  TV_HOOKS.draw.forEach(fn=>{ try{ fn(); }catch(e){ poErr(e, 'дерево: доповнення'); } });
 }
 function tvReveal(){
   const sec = TABS[active]; if (!sec) return;
