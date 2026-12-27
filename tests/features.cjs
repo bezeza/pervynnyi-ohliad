@@ -2498,6 +2498,33 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Знаки: лапки впритул до слова всередині', a.value==='тон "і"', a.value);
   ok('Дерево поля: імпорт доповнює дерево того самого поля', w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'x',f:'skarhy.cx',c:[{t:'з файлу'}]}]}))`)>0 && w.eval("lexTree.filter(n=>n.f==='skarhy.cx').length")===1);
   w.eval('lexClose(); lexTree=[]; lexKey=null'); w.localStorage.removeItem('po.lexicon'); w.eval('clearAll(true)'); }
+// 0.9.3.214: варіанти в тексті й «Доповнити шаблоном»
+{ w.eval("switchDoc('ohl'); clearAll(true)"); const el=w.eval("F('skarhy.cx').el"); for(let e=el;e;e=e.parentElement) e.hidden=false;
+  const txt='хворіє [2 тижнів ///\n 1 місяця /// ], у [матері /// сестри ///] і #'; el.value=txt; const D=()=>doc.getElementById('chDlg');
+  el.focus(); el.setSelectionRange(12,12); el.dispatchEvent(new w.MouseEvent('dblclick',{bubbles:true,cancelable:true}));
+  ok('Варіанти: подвійний клік відкриває список', !!D() && [...D().querySelectorAll('.ch-opt')].map(x=>x.textContent).join('|')==='2 тижнів|1 місяця');
+  D().querySelectorAll('.ch-opt')[1].click();
+  ok('Варіанти: один натиск замінює дужки', !D() && el.value.startsWith('хворіє 1 місяця, у [матері'), el.value);
+  el.setSelectionRange(el.value.indexOf('[')+3, el.value.indexOf('[')+3); el.dispatchEvent(new w.MouseEvent('dblclick',{bubbles:true,cancelable:true}));
+  D().querySelectorAll('.ch-row input').forEach(x=>x.checked=true); D().querySelector('[data-ch="many"]').click();
+  ok('Варіанти: кілька — через кому', el.value==='хворіє 1 місяця, у матері, сестри і #', el.value);
+  el.value='a [x /// y] b'; el.setSelectionRange(0,0); w.eval('lexLast=F("skarhy.cx").el'); w.eval('lexGap(1)');
+  ok('Варіанти: перехід як до пропуску, виділено всі дужки', el.value.slice(el.selectionStart, el.selectionEnd)==='[x /// y]');
+  el.dispatchEvent(new w.Event('input',{bubbles:true})); w.eval('update(); lexPrintArm=0');
+  ok('Варіанти: перед друком попереджає', w.eval('lexPrintOk()')===false);
+  el.value='список [1] і a/b'; el.setSelectionRange(9,9); el.dispatchEvent(new w.MouseEvent('dblclick',{bubbles:true,cancelable:true}));
+  ok('Варіанти: звичайні дужки не чіпає', !D()); w.eval('clearAll(true)'); }
+{ w.eval("switchDoc('ohl'); clearAll(true); RX.length=0"); const box=doc.getElementById('tplAdd');
+  ok('Доповнити: типово вимкнено', !!box && !box.checked && w.eval('TPL_ADD')===false);
+  const r=JSON.parse(w.eval(`(()=>{ const a=PRESETS.findIndex(p=>p.key==='pneu'), b=PRESETS.findIndex((p,i)=>i!==a && p.group==='nevr'); applyPreset(PRESETS[a], HV.cards[a]);
+    const keys=Object.keys(PRESETS[a].set), val=()=>JSON.stringify([F('dx.osn').el.value,F('dx.mkh').el.value, F('skarhy.c').chips.map(c=>c.getAttribute('aria-pressed')).join(''), keys.map(k=>{const f=F(k); return f.type==='multi'?f.chips.map(c=>c.getAttribute('aria-pressed')).join(''):f.el.value;}), JSON.stringify(RX)]);
+    const own=F('skarhy.cx').el; own.value='моє'; const before=val();
+    document.getElementById('tplAdd').click(); applyPreset(PRESETS[b], HV.cards[b]);
+    const added=Object.keys(PRESETS[b].set).filter(k=>!keys.includes(k)).filter(k=>{const f=F(k); return f && (f.type==='multi'? f.chips.some(c=>c.getAttribute('aria-pressed')==='true') : f.el.value!=='');}).length;
+    const out={same:before===val(), own:own.value, added, dlg:!!document.querySelector('.stsheet'), names:PRESETS[b].name};
+    document.getElementById('tplAdd').click(); return JSON.stringify(out); })()`));
+  ok('Доповнити: заповнене першим шаблоном і своє лишається, порожнє додається, без вікна', r.same && r.own==='моє' && r.added>0 && !r.dlg, JSON.stringify(r));
+  w.eval('RX.length=0; clearAll()'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

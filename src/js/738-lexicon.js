@@ -3,7 +3,8 @@
    Клік по фразі вставляє її в поле, де стояв курсор. «#» — пропуск: Tab веде до наступного; незаповнений пропуск
    зупиняє перше натискання «Друк». Вузол: {t: текст, c: [підгілки]}. */
 const LEX_KEY = 'po.lexicon', LEX_MAX = 5000, LEX_DEPTH = 6;
-const LEX_GAP = /#(?!\d)/;
+const LEX_CHOICE = /\[[^\[\]]*\/\/\/[^\[\]]*\]/;   // «[а /// б]» — варіанти на вибір (742-text-choices.js)
+const LEX_GAP = new RegExp('#(?!\\d)|' + LEX_CHOICE.source);
 let lexLast = null, lexSel = null, lexEdit = false, lexClip = null;
 /* своє дерево поля: вузол верхнього рівня з f:'розділ.поле'. lexKey — чиє дерево відкрите (null — загальне) */
 let lexKey = null, lexRedraw = null;
@@ -68,7 +69,7 @@ function lexSelectGap(el, from){
   re.lastIndex = from; let m = re.exec(v);
   if (!m){ re.lastIndex = 0; m = re.exec(v); }
   if (!m) return false;
-  el.focus(); el.setSelectionRange(m.index, m.index + 1); return true;
+  el.focus(); el.setSelectionRange(m.index, m.index + m[0].length); return true;
 }
 function lexInsert(text){
   const el = lexLast;
@@ -95,10 +96,10 @@ function lexGap(dir){
   const el = lexLast; if (!el || !el.isConnected){ toast('Спершу поставте курсор у текстове поле форми'); return false; }
   if (dir > 0){ if (lexSelectGap(el, el.selectionEnd || 0)) return true; }
   else {
-    const at = [...el.value.matchAll(new RegExp(LEX_GAP.source, 'g'))].map(m=>m.index);
-    if (at.length){ const i = at.filter(x=>x < (el.selectionStart || 0)).pop(), j = i === undefined ? at[at.length - 1] : i; el.focus(); el.setSelectionRange(j, j + 1); return true; }
+    const at = [...el.value.matchAll(new RegExp(LEX_GAP.source, 'g'))];
+    if (at.length){ const m = at.filter(x=>x.index < (el.selectionStart || 0)).pop() || at[at.length - 1]; el.focus(); el.setSelectionRange(m.index, m.index + m[0].length); return true; }
   }
-  toast('Незаповнених пропусків «#» у полі немає'); return false;
+  toast('Незаповнених пропусків «#» чи варіантів у полі немає'); return false;
 }
 document.addEventListener('keydown', e=>{
   const t = e.target;
@@ -116,7 +117,7 @@ function lexPrintOk(){
   const gap = LEX_GAP.test(itext(document.getElementById('out'))) || [...document.querySelectorAll('#panels textarea')].some(e=>LEX_GAP.test(e.value));
   if (!gap || Date.now() < lexPrintArm) return true;
   lexPrintArm = Date.now() + 8000;
-  toast('У тексті лишились незаповнені пропуски «#». Заповніть їх або натисніть «Друк» ще раз.', 6000);
+  toast('У тексті лишились незаповнені пропуски «#» або варіанти «[… /// …]». Заповніть їх або натисніть «Друк» ще раз.', 6000);
   return false;
 }
 document.addEventListener('click', e=>{
