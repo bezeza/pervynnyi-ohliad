@@ -233,6 +233,7 @@
     "740-referral-sheet.js",
     "741-supplement.js",
     "742-text-choices.js",
-    "743-verified-dx.js"
+    "743-verified-dx.js",
+    "744-record-lock.js"
  ]
 }
