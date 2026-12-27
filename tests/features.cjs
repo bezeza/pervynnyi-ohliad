@@ -2424,6 +2424,17 @@ ok('Ноутбук: верхній рядок може переноситись'
     ok('Лексикон: ширина панелі обмежена й запам’ятовується', w.eval('lexSetWidth(50,true)')===220 && w.localStorage.getItem('po.lexwidth')==='220' && doc.documentElement.style.getPropertyValue('--lex-w')==='220px');
     w.localStorage.removeItem('po.lexwidth'); doc.documentElement.style.removeProperty('--lex-w'); }
   w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
+// 0.9.3.207: вікно першого запуску
+{ w.localStorage.removeItem('po.setup'); const keep=w.showDirectoryPicker; w.showDirectoryPicker=async()=>{ throw new Error('скасовано'); }; const dir0=w.eval('FS.dir'); w.eval('FS.dir=null');
+  ok('Перший запуск: потрібен, коли папку не обрано', w.eval('setupNeeded()')===true);
+  w.eval('setupOpen()'); const D=()=>doc.getElementById('setupDlg');
+  ok('Перший запуск: два кроки й кнопка папки', !!D() && D().querySelectorAll('h4').length===2 && !!D().querySelector('[data-do="folder"]') && D().querySelector('[data-do="close"]').textContent==='Пізніше');
+  let asked=0; const ev=new w.Event('beforeinstallprompt',{cancelable:true}); ev.prompt=async()=>{ asked++; }; w.dispatchEvent(ev); const ib=D().querySelector('[data-do="install"]');
+  if (w.location.protocol!=='file:') { ib.click(); ok('Перший запуск: «Встановити» викликає браузерний запит', asked===1 && ev.defaultPrevented); }
+  else ok('Перший запуск: у файлі кнопки встановлення немає', !ib);
+  D().querySelector('[data-do="close"]').click();
+  ok('Перший запуск: «Пізніше» закриває й більше не показує', !D() && w.localStorage.getItem('po.setup')==='1' && w.eval('setupNeeded()')===false);
+  w.showDirectoryPicker=keep; w.__d=dir0; w.eval('FS.dir=__d'); }
 // 0.9.3.208: попередження про вік і вагітність
 { const run=(s,dob,preg,key)=>w.eval(`(()=>{ clearAll(); document.querySelector('#sexSeg [data-sex="${s}"]').click(); const m=document.getElementById('meta_dob'); m.value='${dob}'; m.dispatchEvent(new Event('input')); m.dispatchEvent(new Event('change')); applyPreset(PRESETS.find(p=>p.key==='${key}'), HV.cards[PRESETS.findIndex(p=>p.key==='${key}')]); const f=F('vitae.preg'); f.el.value='${preg}'; f.el.dispatchEvent(new Event('change')); update(); return rxWarnings().map(x=>x.t).join(' | '); })()`);
   const child=run('m','2020-05-05','','pneu'), adult=run('m','1980-05-05','','pneu');
