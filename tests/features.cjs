@@ -2700,6 +2700,8 @@ ok('Ноутбук: верхній рядок може переноситись'
   const tv=doc.getElementById('treeView'), ta=w.eval("F('dyh.dod').el"); ta.value='хрипи не вислуховуються, поодинокі сухі хрипи'; ta.dispatchEvent(new w.Event('input',{bubbles:true})); w.eval('tvDraw()');
   ok('Суперечність: підказка над деревом із назвою розділу', /Перевірте: Органи дихання/.test(tv.querySelector('.tv-clash').textContent) && !tv.querySelector('.tv-clash').hidden);
   w.eval("tvSet(false); clearAll(true)"); }
+// 0.9.3.229: дерево на телефоні
+{ const css=[...doc.querySelectorAll('style')].map(s=>s.textContent).join(''); ok('Дерево на телефоні: є стилі для вузького екрана', /max-width:899px\)\{\s*\.tvseg\{display:flex/.test(css.replace(/\n\s*/g,''))); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
