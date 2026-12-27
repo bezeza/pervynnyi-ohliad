@@ -10,7 +10,7 @@ async function bakGet(at){ const db = await bakOpen(); if (!db) return null; ret
 async function bakPut(reason){
   const st = loadStore(), n = Object.keys(st).length; if (!n) return null;
   const db = await bakOpen(); if (!db) return null;
-  const at = Date.now(), rec = {at, ver:VERSION, reason, n, data:JSON.stringify({type:'po-patients', app:VERSION, at, items:st})};
+  const at = Date.now(), rec = {at, ver:VERSION, reason, n, data:JSON.stringify({type:'po-patients', app:VERSION, at, items:st, defs:bkDefs()})};
   await bakTx(db, 'readwrite', os=>os.put(rec, 'b' + at));
   const L = await bakList(); if (L.length > BAKN){ await bakTx(db, 'readwrite', os=>{ L.slice(BAKN).forEach(b=>os.delete('b' + b.at)); }); }
   try{ logAct('Резервна копія в браузері', reason); }catch(e){}
@@ -22,7 +22,7 @@ function bakReport(o){
   if (!o || typeof o !== 'object'){ R.err.push('файл не прочитано як JSON'); return R; }
   if (o.type !== 'po-patients' && o.type !== 'po-transfer'){ R.err.push('це не файл пацієнтів цієї програми'); return R; }
   if (!o.items || typeof o.items !== 'object'){ R.err.push('у файлі немає пацієнтів'); return R; }
-  R.app = o.app || ''; R.at = o.at || 0;
+  R.app = o.app || ''; R.at = o.at || 0; R.defs = bkNames(o.defs);
   for (const id in o.items){ const p = o.items[id];
     if (!p || !p.snap || !p.snap.f){ R.err.push(`запис ${id}: немає даних огляду`); continue; }
     R.n++; R.diaries += (p.snap.diaries || []).length; R.res += (p.snap.res || []).length; R.rx += (p.snap.rx || []).length; R.newest = Math.max(R.newest, p.updated || 0); }
@@ -40,6 +40,7 @@ function bakReportBox(R, title){
   const d = R.at ? new Date(R.at).toLocaleString('uk-UA') : '';
   return h('div', {class:'bakrep ' + (R.ok ? 'ok' : 'bad')}, h('b', {}, (R.ok ? '✓ ' : '⚠ ') + title),
     h('div', {}, `Пацієнтів: ${R.n} · записів щоденника: ${R.diaries} · аналізів: ${R.res} · призначень: ${R.rx}`),
+    R.defs ? h('div', {}, 'Також у копії: ' + R.defs) : '',
     d || R.app ? h('div', {class:'chips-hint'}, [d ? 'копію зроблено ' + d : '', R.app ? 'версією ' + R.app : '', R.newest ? 'найсвіжіша зміна ' + new Date(R.newest).toLocaleDateString('uk-UA') : ''].filter(Boolean).join(' · ')) : '',
     R.err.length ? h('ul', {}, ...R.err.slice(0, 8).map(e=>h('li', {}, e))) : '');
 }
@@ -53,9 +54,9 @@ function restoreFromObj(o, src){
       bakReportBox(R, src),
       R.ok ? h('p', {}, `Нових пацієнтів: ${add.length}. У копії новіші версії: ${newer.length}. У вас новіші (не чіпаю): ${older.length}.`) : '',
       R.ok ? h('div', {class:'acts2'},
-        h('button', {type:'button', class:'btn primary', onclick:async ()=>{ await bakPut('перед відновленням з копії'); const s2 = loadStore(); [...add, ...newer].forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); renderPatients(); dlg.remove(); toast(`Відновлено: ${add.length + newer.length}. Поточні дані перед цим збережено копією`, 4500); try{ logAct('Відновлення з копії', `${add.length + newer.length} пацієнтів`); }catch(e){} }}, 'Додати нових і оновити старіші'),
+        h('button', {type:'button', class:'btn primary', onclick:async ()=>{ await bakPut('перед відновленням з копії'); const s2 = loadStore(); [...add, ...newer].forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); bkApply(o.defs, false); renderPatients(); dlg.remove(); toast(`Відновлено: ${add.length + newer.length}. Поточні дані перед цим збережено копією`, 4500); try{ logAct('Відновлення з копії', `${add.length + newer.length} пацієнтів`); }catch(e){} }}, 'Додати нових і оновити старіші'),
         h('button', {type:'button', class:'btn danger', onclick:async e=>{ const b = e.currentTarget; if (!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Точно? Поточні дані буде замінено копією'; setTimeout(()=>{ delete b.dataset.arm; b.textContent = 'Замінити все копією'; }, 4000); return; }
-          await bakPut('перед повною заміною копією'); const s2 = {}; ids.forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); PID = null; newPatient(); renderPatients(); dlg.remove(); toast('Дані замінено копією. Попередні — у внутрішніх копіях (Налаштування)', 5000); try{ logAct('Повна заміна даних копією', ids.length + ' пацієнтів'); }catch(e){} }}, 'Замінити все копією')) : '',
+          await bakPut('перед повною заміною копією'); const s2 = {}; ids.forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); bkApply(o.defs, true); PID = null; newPatient(); renderPatients(); dlg.remove(); toast('Дані замінено копією. Попередні — у внутрішніх копіях (Налаштування)', 5000); try{ logAct('Повна заміна даних копією', ids.length + ' пацієнтів'); }catch(e){} }}, 'Замінити все копією')) : '',
       h('p', {class:'chips-hint'}, 'Перед будь-яким відновленням програма сама робить копію поточних даних — її видно в «Налаштування → Резервні копії».')));
   document.body.append(dlg); const fb = dlg.querySelector('.nshead button'); if (fb) fb.focus();
 }

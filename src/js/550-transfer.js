@@ -23,7 +23,7 @@ function trPayload(scope, withTpl){
   const st = loadStore(), wk = Date.now() - 7 * 864e5, items = {};
   Object.keys(st).forEach(id=>{ if (scope === 'all' || (scope === 'cur' && id === PID) || (scope === 'week' && st[id].updated >= wk)) items[id] = st[id]; });
   const o = {type:'po-transfer', v:1, made:Date.now(), app:VERSION, items};
-  if (withTpl) o.custom = CUSTOM;
+  if (withTpl){ o.custom = CUSTOM; o.defs = bkDefs(); }
   return o;
 }
 async function trSend(scope, withTpl, pass, share){
@@ -72,9 +72,10 @@ function trReceive(obj){
     const dlg = h('div', {class:'navsheet packsheet', role:'dialog', 'aria-label':'Прийняти пацієнтів'}, h('div', {class:'nvbox'},
       h('h3', {}, 'Прийняти пацієнтів з файлу'),
       h('ul', {}, h('li', {}, `Нових пацієнтів: ${plan.add.length}`), h('li', {}, `Оновиться (у файлі новіша версія): ${plan.upd.length}`), h('li', {}, `Без змін (тут новіша або та сама): ${plan.old.length}`),
-        p.custom ? h('li', {}, 'Мої шаблони й набори — додадуться ті, яких тут немає') : ''),
+        p.custom ? h('li', {}, 'Мої шаблони й набори — додадуться ті, яких тут немає') : '',
+        bkNames(p.defs) ? h('li', {}, `Також: ${bkNames(p.defs)} — додасться те, чого тут немає`) : ''),
       plan.add.concat(plan.upd).length ? h('p', {class:'chips-hint'}, plan.add.concat(plan.upd).slice(0, 12).map(([,it])=>it.name).join(', ') + (plan.add.length + plan.upd.length > 12 ? '…' : '')) : '',
-      h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', onclick:()=>{ dlg.remove(); trApply(plan, p.custom); }}, 'Прийняти'), h('button', {type:'button', class:'more', onclick:()=>dlg.remove()}, 'Скасувати'))));
+      h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', onclick:()=>{ dlg.remove(); trApply(plan, p.custom); const d = bkApply(p.defs, false); if (d) toast('Також додано: ' + d, 4000); }}, 'Прийняти'), h('button', {type:'button', class:'more', onclick:()=>dlg.remove()}, 'Скасувати'))));
     document.body.append(dlg);
   };
   if (obj && obj.type === 'po-transfer-enc'){
