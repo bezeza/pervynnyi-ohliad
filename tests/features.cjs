@@ -2373,9 +2373,9 @@ ok('MED-003: цефтріаксон при менінгіті — тривалі
 ok('Ноутбук: компактні правила для низького широкого екрана', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('@media (min-width:1300px) and (max-height:850px)')));
 // 0.9.3.200: аудит інтерфейсу
 { const keep=w.eval('JSON.stringify(RX)');
-  w.eval("RX=[{id:1,drug:'Режим палатний',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'2 р/д',days:3,note:''}]");
+  w.eval("RX=[{id:1,drug:'Натрію хлорид',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'2 р/д',days:3,note:''}]");
   const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
-  ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Режим палатний;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
+  ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Натрію хлорид;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
   ok('Натиснута швидка кнопка має фон', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.chip.q[aria-pressed="true"]{background:var(--accent)'))); }
 // 0.9.3.201: фокус у модальних вікнах
 { w.eval('jfOpen()'); const m=doc.querySelector('.jf-ov'), tab=sh=>doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',shiftKey:sh,bubbles:true,cancelable:true}));
@@ -2389,6 +2389,13 @@ ok('Ноутбук: компактні правила для низького ш
 // 0.9.3.202: шапка друку кожного документа — без «undefined»
 { const bad=w.eval(`(()=>{ const bad=[], keep=DOC, m=MODE; for(const md of ['hosp','amb']){ MODE=md; for(const d of ALLDOCS.concat('f066')){ DOC=d; const H=formHeader(); if(/undefined|null|NaN/.test([].concat(H.left,H.right,H.card,H.pat).join(' '))) bad.push(md+':'+d+' '+H.card); } } DOC=keep; MODE=m; return bad.join(' | '); })()`);
   ok('Шапка друку: назва форми є в кожному документі', !bad, bad); }
+// 0.9.3.204: пам’ятка — лише ліки, без лікарських приміток
+{ const keep=w.eval('JSON.stringify(RX)');
+  w.eval(`RX=[{id:1,drug:'Режим палатний',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Контроль АТ, ЧСС, ЧД, t°, SpO2',dose:'',route:'',freq:'2 р/д',days:'',note:'NEWS2 щодня'},
+    {id:3,drug:'Кларитроміцин',dose:'500 мг',route:'per os',freq:'2 р/д',days:5,note:'або азитроміцин 500 мг 1 р/д 3 дні'},
+    {id:4,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'за потреби',days:'',note:'при t > 38,5 °C або болю; не частіше ніж кожні 6 год, не більше 4 г/добу; доза за КК'}]`);
+  const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
+  ok('Пам’ятка: лише ліки, без NEWS2 і приміток для лікаря', t==='1) Кларитроміцин — 500 мг всередину 2 рази на день, 5 днів;\n2) Парацетамол — 500 мг всередину за потреби (при температурі понад 38,5 °C або болю; не частіше ніж раз на 6 годин; не більше 4 г на добу)', JSON.stringify(t)); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

@@ -2758,7 +2758,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.203 від 26.12.2026">v0.9.3.203 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.204 від 27.12.2026">v0.9.3.204 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -4981,8 +4981,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.203', VDATE = '26.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.204', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.204', '27.12.2026', 'Пам’ятка пацієнту: лише ліки (без режиму, дієти, процедур і NEWS2); з приміток — тільки про безпечний прийом, простими словами.'],
   ['0.9.3.203', '26.12.2026', 'Читабельність: попередження й позначки («за показаннями», «чернетка», відкладені призначення) стали контрастнішими, особливо в темній темі.'],
   ['0.9.3.202', '26.12.2026', 'Виправлено: у шапці друку форми 066/о було «undefined №» замість назви.'],
   ['0.9.3.201', '26.12.2026', 'Клавіатура: у вікнах шаблону, JSON, імпорту й відновлення Tab не виходить на сторінку позаду; відновлення закривається клавішею Escape.'],
@@ -7019,11 +7020,23 @@ function stayHints(){
 /* ===== Пам’ятка пацієнту ===== */
 const ROUTE_P = {'per os':'всередину','сублінгвально':'під язик','інгаляційно':'інгаляція','інгаляційно (небулайзер)':'інгаляція через небулайзер','п/ш':'укол під шкіру','в/м':'укол у м’яз','в/в':'внутрішньовенно','в/в струминно':'внутрішньовенно','в/в крапельно':'крапельниця','місцево':'місцево','ректально':'ректально','очні краплі':'закапувати в очі','інтраназально':'у ніс'};
 const FREQ_P = {'1 р/д':'1 раз на день','2 р/д':'2 рази на день','3 р/д':'3 рази на день','4 р/д':'4 рази на день','5 р/д':'5 разів на день','кожні 4 год':'кожні 4 години','кожні 6 год':'кожні 6 годин','кожні 8 год':'кожні 8 годин','кожні 12 год':'кожні 12 годин','вранці':'вранці','на ніч':'на ніч','перед їжею':'перед їжею','за потреби':'за потреби','одноразово':'одноразово','постійно':'постійно'};
+/* 0.9.3.204 (рішення лікаря): у пам’ятці лише ліки; режим, дієта й процедури — не «прийом ліків».
+   Примітки листа призначень писані для лікаря, тому пацієнтові йдуть тільки частини про безпечний прийом (білий список), простими словами. */
+const PAM_NOTE = /^(не більше|не частіше|не довше|при t |при хворобах печінки|при нападі|після їди|натще|за 30 хв до|з їжею|без алкоголю|полоскати рот|на ніч|достатньо рідини|і за потреби|і по .*за потреби|або за потреби)/;
+function pamPlain(t){
+  return String(t || '')
+    .replace(/(\d+(?:[–-]\d+)?) р\/д/g, (m, n)=>n + (n === '1' ? ' раз' : /^[234]$|[–-][234]$/.test(n) ? ' рази' : ' разів') + ' на день')
+    .replace(/при t > /g, 'при температурі понад ').replace(/ — гальмує компенсацію/g, '').replace(/ніж кожні (\d+) год/g, 'ніж раз на $1 годин').replace(/кожні ([\d–-]+) год(?![а-яіїєґ])/g, 'кожні $1 годин').replace(/масі < /g, 'вазі менше ')
+    .replace(/\/добу/g, ' на добу').replace(/(\d) хв(?![а-яіїєґ])/g, '$1 хвилин');
+}
+function pamNote(note){
+  return pamPlain(String(note || '').split(/;\s*|,\s+(?=не )/).filter(x=>PAM_NOTE.test(x.trim())).map(x=>x.trim()).join('; '));
+}
 function pamMeds(){
   const d = todayISO();
-  return RXACT().filter(it=>(!it.stop || it.stop >= d) && !/в\/в|в\/м|п\/ш|в\/к|інфуз|епідур/.test(it.route || '') && it.drug !== 'Оксигенотерапія').map((it,k)=>{ const how = [it.dose, ROUTE_P[it.route] || it.route, FREQ_P[it.freq] || it.freq].filter(Boolean).join(' ');
-    const tail = [how, +it.days > 0 ? `${it.days} ${plural(+it.days, ['день','дні','днів'])}` : ''].filter(Boolean).join(', ');
-    return `${k + 1}) ${it.drug}` + (tail ? ' — ' + tail : '') + (it.note ? ` (${it.note})` : '') + ';'; }).join('\n').replace(/;$/, '');
+  return RXACT().filter(it=>(!it.stop || it.stop >= d) && !/в\/в|в\/м|п\/ш|в\/к|інфуз|епідур/.test(it.route || '') && it.drug !== 'Оксигенотерапія' && rxKind(it) === 'drug').map((it,k)=>{ const how = [it.dose, ROUTE_P[it.route] || it.route, FREQ_P[it.freq] || it.freq].filter(Boolean).join(' ');
+    const tail = [pamPlain(how), +it.days > 0 ? `${it.days} ${plural(+it.days, ['день','дні','днів'])}` : ''].filter(Boolean).join(', ');
+    return `${k + 1}) ${it.drug}` + (tail ? ' — ' + tail : '') + (pamNote(it.note) ? ` (${pamNote(it.note)})` : '') + ';'; }).join('\n').replace(/;$/, '');
 }
 const RED0 = ['різко погіршився загальний стан, з’явилася сплутаність свідомості','сильна задишка, біль у грудях або непритомність'];
 const PAM = {
