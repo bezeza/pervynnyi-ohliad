@@ -2471,7 +2471,8 @@ ok('Ноутбук: верхній рядок може переноситись'
     const put=(n,v)=>{ const d=rows.find(r=>nm(r)===n).querySelector('.rf-own-date'); d.value=v; d.dispatchEvent(new w.Event('change')); };
     put('ЕхоКГ','2026-12-17'); put('ЗАК','2026-12-12'); D().querySelector('[data-rf="print"]').click();
     const li=[...P.querySelectorAll('.rf-card:first-child li')].filter(x=>x.querySelector('.rf-date')).map(x=>x.lastElementChild.textContent).join('|');
-    ok('Лист обстежень: окремі дати біля своїх обстежень (ЗАК 12.12, ЕхоКГ 17.12)', li==='ЗАК — 12.12.2026|ЕхоКГ — 17.12.2026', li); }
+    ok('Лист обстежень: окремі дати біля своїх обстежень (ЗАК 12.12, ЕхоКГ 17.12)', li==='ЗАК — 12.12.2026|ЕхоКГ — 17.12.2026', li);
+    ok('Лист обстежень: біля обстеження з датою стоїть галочка', [...P.querySelectorAll('.rf-card:first-child li')].filter(x=>x.querySelector('.rf-date')).every(x=>x.querySelector('.rf-box').textContent==='✓')); }
   ok('Лист обстежень: вибір пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.reflist'));
   w.print=p0; w.localStorage.removeItem('po.reflist'); w.eval("document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''; clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));

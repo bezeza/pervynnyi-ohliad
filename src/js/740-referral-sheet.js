@@ -30,7 +30,7 @@ function rfSheet(list, fmt, patient, when, dates){
     line('Пацієнт', patient ? mv('pib') : ''),
     h('div', {class:'rf-two'}, line('Виписано', patient ? fmtD(todayISO()) : ''), line('Лікар', mv('doc'))),
     h('div', {class:'rf-when'}, line('Обстеження на', when ? fmtD(when) : '')),
-    h('ul', {class:'rf-list'}, ...all.map(t=>h('li', {}, h('span', {class:'rf-box'}, marked.has(t) ? '✓' : ''), h('span', {}, t, dates && dates[t] ? h('b', {class:'rf-date'}, ' — ' + fmtD(dates[t])) : null)))),
+    h('ul', {class:'rf-list'}, ...all.map(t=>h('li', {}, h('span', {class:'rf-box'}, marked.has(t) || (dates && dates[t]) ? '✓' : ''), h('span', {}, t, dates && dates[t] ? h('b', {class:'rf-date'}, ' — ' + fmtD(dates[t])) : null)))),
     ...Array.from({length:F_.blank}, ()=>h('div', {class:'rf-line rf-empty'}, h('span', {class:'rf-box'}), h('span', {class:'rf-fill'}))));
   return h('div', {class:'refl refl-' + fmt}, ...Array.from({length:F_.n}, one));
 }
@@ -65,7 +65,7 @@ function rfOpen(){
   const dlg = h('div', {id:'rfDlg', class:'navsheet packsheet', role:'dialog', 'aria-modal':'true', 'aria-label':'Лист обстежень'},
     h('div', {class:'nvbox'},
       h('div', {class:'nshead'}, h('b', {}, 'Лист обстежень із галочками'), h('button', {type:'button', class:'btn', onclick:()=>dlg.remove()}, 'Закрити')),
-      h('p', {class:'chips-hint'}, 'Спершу ті, що ви призначаєте найчастіше (у дужках — скільки пацієнтів за 90 днів). Вибір запам’ятовується. Праворуч можна вказати окрему дату для обстеження.'),
+      h('p', {class:'chips-hint'}, 'Спершу ті, що ви призначаєте найчастіше (у дужках — скільки пацієнтів за 90 днів). Вибір запам’ятовується. Праворуч можна вказати окрему дату для обстеження — біля нього стане галочка.'),
       box, h('div', {class:'rf-add'}, own, h('button', {type:'button', class:'btn', onclick:addOwn}, 'Додати')),
       h('label', {class:'rf-opt'}, pat, ' Вписати поточного пацієнта і відмітити його план обстеження'),
       h('label', {class:'rf-opt'}, 'На коли обстеження (можна не вказувати) ', when),
