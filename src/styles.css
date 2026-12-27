@@ -2723,6 +2723,16 @@ body.pop-ext .tn-card{display:none!important}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
+/* 0.9.3.215 · лист уточнених діагнозів */
+.vdx-entry{margin:10px 0}
+.vdx-rows{max-height:55vh;overflow:auto}
+.vdx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:0 0 8px}
+.vdx-row label{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-1);min-width:0}.vdx-row input,.vdx-row select,.vdx-row textarea{width:100%;min-width:0}.vdx-wide{grid-column:1/-1}
+@media print{
+  #print .vdx-print{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #print .vdx-print th:nth-child(5){width:40%}#print .vdx-print th:last-child{width:14%}
+  #print .vdx-print th,#print .vdx-print td{border:1px solid #000;padding:2px 4px;vertical-align:top;height:8mm;overflow-wrap:anywhere}
+}
 /* 0.9.3.214 · доповнити шаблоном; варіанти в тексті */
 .tpl-add{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
 .ch-list{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:6px}.ch-row{display:flex;gap:8px;align-items:center}.ch-opt{flex:1;text-align:left;white-space:normal}

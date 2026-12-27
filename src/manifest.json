@@ -232,6 +232,7 @@
     "739-first-run.js",
     "740-referral-sheet.js",
     "741-supplement.js",
-    "742-text-choices.js"
+    "742-text-choices.js",
+    "743-verified-dx.js"
  ]
 }
