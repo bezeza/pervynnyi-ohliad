@@ -2371,6 +2371,24 @@ ok('MED-003: цефтріаксон при менінгіті — тривалі
   ok('JSON: чужий JSON відхиляється', !!w.eval(`jfParse('{"a":1}').error`)&&!!w.eval("jfParse('текст').error")); }
 // 0.9.3.199: компактний екран ноутбука (вигляд перевірено знімками; тут — що правила у зібраному файлі)
 ok('Ноутбук: компактні правила для низького широкого екрана', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('@media (min-width:1300px) and (max-height:850px)')));
+// 0.9.3.200: аудит інтерфейсу
+{ const keep=w.eval('JSON.stringify(RX)');
+  w.eval("RX=[{id:1,drug:'Режим палатний',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'2 р/д',days:3,note:''}]");
+  const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
+  ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Режим палатний;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
+  ok('Натиснута швидка кнопка має фон', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.chip.q[aria-pressed="true"]{background:var(--accent)'))); }
+// 0.9.3.201: фокус у модальних вікнах
+{ w.eval('jfOpen()'); const m=doc.querySelector('.jf-ov'), tab=sh=>doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',shiftKey:sh,bubbles:true,cancelable:true}));
+  const btns=[...m.querySelectorAll('button:not([disabled]),textarea')]; btns[btns.length-1].focus(); tab(false); const a=doc.activeElement===btns[0];
+  tab(true); const b=doc.activeElement===btns[btns.length-1]; doc.body.focus(); doc.activeElement.blur(); tab(false); const c=m.contains(doc.activeElement); m.jfClose();
+  ok('Вікно: Tab ходить по колу й не виходить назовні', a&&b&&c, [a,b,c].join());
+  const before=[...doc.querySelectorAll('.packsheet')];
+  w.eval("restoreFromObj({type:'po-patients',items:{}},'тест')"); const mine=[...doc.querySelectorAll('.packsheet')].find(x=>!before.includes(x)); const had=!!mine&&mine.contains(doc.activeElement);
+  doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+  ok('Відновлення: фокус у вікні, Escape закриває', had&&!mine.isConnected, JSON.stringify([had,!!mine&&mine.isConnected,before.map(x=>x.className)])); }
+// 0.9.3.202: шапка друку кожного документа — без «undefined»
+{ const bad=w.eval(`(()=>{ const bad=[], keep=DOC, m=MODE; for(const md of ['hosp','amb']){ MODE=md; for(const d of ALLDOCS.concat('f066')){ DOC=d; const H=formHeader(); if(/undefined|null|NaN/.test([].concat(H.left,H.right,H.card,H.pat).join(' '))) bad.push(md+':'+d+' '+H.card); } } DOC=keep; MODE=m; return bad.join(' | '); })()`);
+  ok('Шапка друку: назва форми є в кожному документі', !bad, bad); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

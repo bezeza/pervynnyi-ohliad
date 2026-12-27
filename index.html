@@ -2740,6 +2740,14 @@ body.pop-ext .tn-card{display:none!important}
   :root:not(.touch) #sidecol #ptline .pval{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
   :root:not(.touch) #sidecol #ptline .btn{padding-top:4px;padding-bottom:4px;min-height:28px}
 }
+/* аудит інтерфейсу: натиснута швидка кнопка («.chip.q») була білою на прозорому — напису не видно */
+:where(.ui-ios) .chip.q[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);border-style:solid;color:var(--on-accent)}
+/* дрібні кнопки на сенсорному екрані — не нижчі за 32 px */
+@media (pointer:coarse){ .chip.s,.stab,.btn.sm,.more{min-height:32px} }
+/* аудит, коло 7: контраст дрібних попереджень і позначок (було 2,4–4,1 : 1) */
+.badge.warn,.vmark.v-draft,.vmark.v-changed,.rxs-held{color:color-mix(in srgb,var(--flag) 76%,var(--ink))}
+.phst-ok{color:color-mix(in srgb,var(--ok) 76%,var(--ink))!important}
+.hosp-ind.warn{color:#a83c00}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2750,7 +2758,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.199 від 26.12.2026">v0.9.3.199 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.203 від 26.12.2026">v0.9.3.203 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -4973,8 +4981,12 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.199', VDATE = '26.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.203', VDATE = '26.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.203', '26.12.2026', 'Читабельність: попередження й позначки («за показаннями», «чернетка», відкладені призначення) стали контрастнішими, особливо в темній темі.'],
+  ['0.9.3.202', '26.12.2026', 'Виправлено: у шапці друку форми 066/о було «undefined №» замість назви.'],
+  ['0.9.3.201', '26.12.2026', 'Клавіатура: у вікнах шаблону, JSON, імпорту й відновлення Tab не виходить на сторінку позаду; відновлення закривається клавішею Escape.'],
+  ['0.9.3.200', '26.12.2026', 'Виправлено: натиснута швидка кнопка в щоденнику була невидима (біле на білому); у пам’ятці пацієнту більше немає порожнього тире «— ;»; дрібні кнопки на телефоні стали вищими.'],
   ['0.9.3.199', '26.12.2026', 'Ноутбук: документи й дії — в один рядок угорі, картка пацієнта в меню компактніша, форми видно більше.'],
   ['0.9.3.198', '26.12.2026', 'Нове: «Імпорт ▾ → З JSON від ШІ». Скопіюйте інструкцію в ШІ, вставте відповідь — огляд нового пацієнта заповниться. Перед заповненням видно, що внесеться і що не розпізнано; програма нічого не надсилає.'],
   ['0.9.3.197', '26.12.2026', 'Шаблони (MED-001, #157): локальний статус, механізм і обставини травми, початок хвороби та додатковий анамнез — теж лише після вибору у вікні. Виправлено: двобічний варіант не повертає знахідки після «Лише діагноз і скарги».'],
@@ -7009,8 +7021,9 @@ const ROUTE_P = {'per os':'всередину','сублінгвально':'п�
 const FREQ_P = {'1 р/д':'1 раз на день','2 р/д':'2 рази на день','3 р/д':'3 рази на день','4 р/д':'4 рази на день','5 р/д':'5 разів на день','кожні 4 год':'кожні 4 години','кожні 6 год':'кожні 6 годин','кожні 8 год':'кожні 8 годин','кожні 12 год':'кожні 12 годин','вранці':'вранці','на ніч':'на ніч','перед їжею':'перед їжею','за потреби':'за потреби','одноразово':'одноразово','постійно':'постійно'};
 function pamMeds(){
   const d = todayISO();
-  return RXACT().filter(it=>(!it.stop || it.stop >= d) && !/в\/в|в\/м|п\/ш|в\/к|інфуз|епідур/.test(it.route || '') && it.drug !== 'Оксигенотерапія').map((it,k)=>`${k + 1}) ${it.drug} — ` + [it.dose, ROUTE_P[it.route] || it.route, FREQ_P[it.freq] || it.freq].filter(Boolean).join(' ')
-    + (+it.days > 0 ? `, ${it.days} ${plural(+it.days, ['день','дні','днів'])}` : '') + (it.note ? ` (${it.note})` : '') + ';').join('\n').replace(/;$/, '');
+  return RXACT().filter(it=>(!it.stop || it.stop >= d) && !/в\/в|в\/м|п\/ш|в\/к|інфуз|епідур/.test(it.route || '') && it.drug !== 'Оксигенотерапія').map((it,k)=>{ const how = [it.dose, ROUTE_P[it.route] || it.route, FREQ_P[it.freq] || it.freq].filter(Boolean).join(' ');
+    const tail = [how, +it.days > 0 ? `${it.days} ${plural(+it.days, ['день','дні','днів'])}` : ''].filter(Boolean).join(', ');
+    return `${k + 1}) ${it.drug}` + (tail ? ' — ' + tail : '') + (it.note ? ` (${it.note})` : '') + ';'; }).join('\n').replace(/;$/, '');
 }
 const RED0 = ['різко погіршився загальний стан, з’явилася сплутаність свідомості','сильна задишка, біль у грудях або непритомність'];
 const PAM = {
@@ -15716,7 +15729,7 @@ function restoreFromObj(o, src){
         h('button', {type:'button', class:'btn danger', onclick:async e=>{ const b = e.currentTarget; if (!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Точно? Поточні дані буде замінено копією'; setTimeout(()=>{ delete b.dataset.arm; b.textContent = 'Замінити все копією'; }, 4000); return; }
           await bakPut('перед повною заміною копією'); const s2 = {}; ids.forEach(id=>{ s2[id] = o.items[id]; }); saveStore(s2); PID = null; newPatient(); renderPatients(); dlg.remove(); toast('Дані замінено копією. Попередні — у внутрішніх копіях (Налаштування)', 5000); try{ logAct('Повна заміна даних копією', ids.length + ' пацієнтів'); }catch(e){} }}, 'Замінити все копією')) : '',
       h('p', {class:'chips-hint'}, 'Перед будь-яким відновленням програма сама робить копію поточних даних — її видно в «Налаштування → Резервні копії».')));
-  document.body.append(dlg);
+  document.body.append(dlg); const fb = dlg.querySelector('.nshead button'); if (fb) fb.focus();
 }
 function checkBackupFile(file, thenRestore){
   const rd = new FileReader();
@@ -16472,7 +16485,8 @@ function b066v12(){
 }
 /* назви документа */
 Object.defineProperty(DOCTITLES, 'f066', {get:()=>F066ED === '2016' ? 'КАРТА ПАЦІЄНТА, ЯКИЙ ВИБУВ ІЗ СТАЦІОНАРУ' : 'КАРТА ХВОРОГО, ЯКИЙ ВИБУВ ІЗ СТАЦІОНАРУ', configurable:true, enumerable:true});
-{ const fc = formCode; formCode = function(){ return DOC === 'f066' ? '066/о' : fc.apply(this, arguments); };
+{ FORMS['066/о'] = 'Карта хворого, який вибув із стаціонару';   // без цього в шапці друку було «undefined №»
+  const fc = formCode; formCode = function(){ return DOC === 'f066' ? '066/о' : fc.apply(this, arguments); };
   const dt = docTitle; docTitle = function(){ return DOC === 'f066' ? 'Карта вибулого (ф. 066/о)' : dt.apply(this, arguments); }; }
 /* п. 18 і 17б — лише коли «помер»; підказки з журналу обстежень */
 { onUpdate('612-f066', ()=>{ 
@@ -25496,7 +25510,7 @@ function jfApply(plan){
   update(); autosave();
 }
 function jfOpen(){
-  document.querySelectorAll('.jf-ov').forEach(x=>x.remove());
+  document.querySelectorAll('.jf-ov').forEach(x=>x.jfClose ? x.jfClose() : x.remove());
   const res = h('div', {class:'jf-res', 'aria-live':'polite'});
   const ta = h('textarea', {id:'jfText', rows:8, placeholder:'Вставте сюди JSON від ШІ', 'aria-label':'JSON від ШІ', oninput:()=>draw()});
   const fill = h('button', {type:'button', class:'btn primary', 'data-jf':'fill', disabled:'', onclick:()=>{ const p = plan; close(); jfApply(p); toast('Заповнено полів: ' + p.items.length + '. Перевірте кожне перед друком.', 5000); }}, 'Заповнити нового пацієнта');
@@ -25524,10 +25538,33 @@ function jfOpen(){
     h('div', {class:'pgate-b'}, h('button', {type:'button', class:'btn', 'data-jf':'prompt', onclick:copyP}, 'Скопіювати інструкцію для ШІ')),
     ta, res,
     h('div', {class:'pgate-b'}, fill, h('button', {type:'button', class:'btn', onclick:close}, 'Скасувати'))));
+  ov.jfClose = close;
   document.body.append(ov);
   document.addEventListener('keydown', onKey, true);
   ta.focus();
 }
+/* ===== 0.9.3.201: у відкритому вікні Tab не виходить на сторінку позаду; Escape закриває вікно відновлення =====
+   Список вікон — модальні накладки без власного утримання фокуса. Меню «Профіль» і «Вигляд» не модальні. */
+function topModal(){
+  const all = [...document.querySelectorAll('body > .pgate-ov, body > #h24ImportDlg, body > .packsheet')].filter(x=>!x.hidden);
+  return all[all.length - 1] || null;
+}
+function modalFocusable(m){
+  return [...m.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>!el.closest('[hidden]'));
+}
+document.addEventListener('keydown', e=>{
+  const m = topModal(); if (!m) return;
+  if (e.key === 'Escape' && m.matches('.packsheet:not(.cmdk)')){
+    const b = m.querySelector('.nshead button'); if (b){ e.preventDefault(); b.click(); } return;
+  }
+  if (e.key !== 'Tab') return;
+  const items = modalFocusable(m); if (!items.length) return;
+  const i = items.indexOf(document.activeElement);
+  if (i < 0 || (e.shiftKey && i === 0) || (!e.shiftKey && i === items.length - 1)){
+    e.preventDefault(); items[e.shiftKey ? items.length - 1 : 0].focus();
+  }
+});
 </script>
 
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>

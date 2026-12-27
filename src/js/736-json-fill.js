@@ -97,7 +97,7 @@ function jfApply(plan){
   update(); autosave();
 }
 function jfOpen(){
-  document.querySelectorAll('.jf-ov').forEach(x=>x.remove());
+  document.querySelectorAll('.jf-ov').forEach(x=>x.jfClose ? x.jfClose() : x.remove());
   const res = h('div', {class:'jf-res', 'aria-live':'polite'});
   const ta = h('textarea', {id:'jfText', rows:8, placeholder:'Вставте сюди JSON від ШІ', 'aria-label':'JSON від ШІ', oninput:()=>draw()});
   const fill = h('button', {type:'button', class:'btn primary', 'data-jf':'fill', disabled:'', onclick:()=>{ const p = plan; close(); jfApply(p); toast('Заповнено полів: ' + p.items.length + '. Перевірте кожне перед друком.', 5000); }}, 'Заповнити нового пацієнта');
@@ -125,6 +125,7 @@ function jfOpen(){
     h('div', {class:'pgate-b'}, h('button', {type:'button', class:'btn', 'data-jf':'prompt', onclick:copyP}, 'Скопіювати інструкцію для ШІ')),
     ta, res,
     h('div', {class:'pgate-b'}, fill, h('button', {type:'button', class:'btn', onclick:close}, 'Скасувати'))));
+  ov.jfClose = close;
   document.body.append(ov);
   document.addEventListener('keydown', onKey, true);
   ta.focus();
