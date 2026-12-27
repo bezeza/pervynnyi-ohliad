@@ -51,7 +51,36 @@ function lexRoot(key){
   if (!r){ r = {t: lexFieldTitle(key), f: key, c: []}; lexTree.push(r); }
   return r;
 }
-/* фрази для поля з наявних заготовок: скарги — зі списків скарг, огляд — з тексту того самого розділу */
+/* готові варіанти самого розділу (те, що є кнопками у формі): скарги — за групами, решта — за назвою пункту */
+function lexOptionPhrases(sec){
+  const s = SECTIONS.find(x=>x.id === sec), out = [];
+  if (!s) return out;
+  const put = (title, list) => {
+    const seen = new Set(), c = [];
+    list.forEach(raw=>{ const t = g(String(raw || '')).trim(); if (t && !t.includes('{') && t !== '—' && !seen.has(t)){ seen.add(t); c.push({t, c: []}); } });
+    if (c.length) out.push({t: title, c});
+  };
+  s.fields.forEach(f=>{
+    if (f.noOut || !f.opts || (f.type !== 'sel' && f.type !== 'multi')) return;
+    if (f.type === 'multi' && f.chips){
+      const groups = new Map();
+      f.chips.forEach((c, i)=>{ const box = c.closest('.cg'), head = box && box.querySelector('.cgl, b, h4'), name = (head && head.textContent.trim()) || f.label || s.title;
+        if (!groups.has(name)) groups.set(name, []); groups.get(name).push(O(f.opts[i]).t); });
+      groups.forEach((list, name)=>put(name, list));
+    } else put(f.label || s.title, f.opts.map(o=>O(o).t));
+  });
+  return out;
+}
+/* фрази, яких у дереві поля ще немає: гілки додаються, наявні доповнюються — свої фрази не чіпаються */
+function lexMissing(key){
+  const have = (lexRootOf(key) || {}).c || [];
+  return lexFieldPhrases(key).map(n=>{ const same = have.find(x=>x.t === n.t); return {t: n.t, c: same ? n.c.filter(x=>!same.c.some(y=>y.t === x.t)) : n.c}; }).filter(n=>n.c.length);
+}
+function lexFill(key){
+  const count = {n: lexTotal()}, root = lexRoot(key);
+  lexClean(lexMissing(key), 2, count).forEach(n=>{ const same = root.c.find(x=>x.t === n.t); if (same) same.c.push(...n.c); else root.c.push(n); });
+}
+/* фрази для поля з наявних заготовок: скарги — зі списків скарг, огляд — з тексту того самого розділу; плюс варіанти розділу */
 function lexFieldPhrases(key){
   const sec = key.split('.')[0], s = SECTIONS.find(x=>x.id === sec), out = [];
   PRESETS.forEach(p=>{
@@ -59,9 +88,9 @@ function lexFieldPhrases(key){
     if (sec === 'skarhy') list = [].concat(p.skarhy || []);
     else if (s && s.objective) Object.keys(p.set || {}).filter(k=>k.split('.')[0] === sec).forEach(k=>list.push([].concat(p.set[k]).join(', ')));
     list = list.filter(x=>typeof x === 'string' && x.trim());
-    if (list.length) out.push({t: p.name, c: list.map(t=>({t, c: []}))});
+    if (list.length) out.push({t: p.name, c: list.map(t=>({t: g(t), c: []}))});
   });
-  return out;
+  return [...lexOptionPhrases(sec), ...out];
 }
 
 /* --- вставка і пропуски --- */
@@ -249,9 +278,11 @@ function lexOpen(key){
       tree.append(h('div', {class:'lex-top'}, lexFieldTitle(lexKey)));
       if (!view().length){
         tree.append(h('p', {class:'chips-hint'}, 'Дерево цього поля порожнє. Додайте фрази з заготовок або натисніть «Редагувати» і складіть свої.'));
-        if (lexFieldPhrases(lexKey).length) tree.append(h('button', {type:'button', class:'btn primary sm', 'data-lex':'fill', onclick:()=>{
-          const count = {n: lexTotal()}; lexRoot(lexKey).c.push(...lexClean(lexFieldPhrases(lexKey), 2, count)); changed(); }}, 'Фрази з заготовок для цього поля'));
-      } else tree.append(...view().map(row));
+        if (lexFieldPhrases(lexKey).length) tree.append(h('button', {type:'button', class:'btn primary sm', 'data-lex':'fill', onclick:()=>{ lexFill(lexKey); changed(); }}, 'Готові фрази для цього поля'));
+      } else {
+        tree.append(...view().map(row));
+        if (lexMissing(lexKey).length) tree.append(h('button', {type:'button', class:'btn sm', 'data-lex':'more', onclick:()=>{ lexFill(lexKey); changed(); }}, '+ Додати готові фрази'));
+      }
       return;
     }
     if (!view().length) tree.append(h('p', {class:'chips-hint'}, 'Дерево порожнє. Додайте готові гілки за спеціальностями або натисніть «Редагувати» і складіть свої: «+ Гілка», далі «+ Підгілка» з фразами.'),
@@ -280,6 +311,26 @@ function lexImport(text){
 SECTIONS.forEach(s=>s.fields.forEach(f=>{
   if (f.type !== 'text' || !f.wrapEl || !f.el) return;
   const key = s.id + '.' + f.id; f.el.dataset.lexKey = key;
-  f.wrapEl.append(h('button', {type:'button', class:'more lex-btn', title:'Фрази цього поля (Alt+Shift+L)', onclick:()=>{ lexLast = f.el; f.el.focus();
+  f.wrapEl.append(h('button', {type:'button', class:'btn sm lex-btn', title:'Фрази цього поля (Alt+Shift+L)', onclick:()=>{ lexLast = f.el; f.el.focus();
     if (!document.getElementById('lexPanel')) lexOpen(key); else { lexKey = key; lexSel = null; if (lexRedraw) lexRedraw(); } }}, '≡ Фрази'));
 }));
+
+/* 0.9.3.220: вхід на видноті — кнопка «Фрази» у шапці (біля «Текст» і «Друк») і пункт у пошуку Ctrl+K.
+   Відкриває дерево поля, де стояв курсор; інакше — першого видимого текстового поля розділу; інакше загальне. */
+const lexSeen = el => !!(el && el.isConnected && el.getClientRects().length && !el.closest('[hidden]'));
+function lexOpenTop(){
+  if (document.getElementById('lexPanel')){ lexClose(); return; }
+  const el = lexSeen(lexLast) && lexKeyOf(lexLast) ? lexLast : [...document.querySelectorAll('#panels textarea[data-lex-key]')].find(lexSeen);
+  if (el){ lexLast = el; try{ el.focus({preventScroll:true}); }catch(e){} }
+  lexOpen(el ? lexKeyOf(el) : null);
+}
+{ const b = h('button', {type:'button', class:'btn lex-top-btn', id:'lexTopBtn', title:'Дерево ваших фраз: натисніть фразу — вона вставиться в поле (Alt+Shift+L)', onmousedown:e=>e.preventDefault(), onclick:()=>lexOpenTop()}, '≡ Фрази');
+  const tb = document.getElementById('txtBtn'); if (tb && tb.parentElement) tb.before(b); }
+{ const x0 = searchItems; searchItems = function(){ const L = x0.apply(this, arguments);
+  L.push({k:'Дія', t:'Фрази: лексичний конструктор', s:'фрази дерево вставити текст шаблонні вирази', go:()=>lexOpenTop()}); return L; }; }
+/* на телефоні шапка вузька — той самий вхід у меню дій */
+{ const x0 = openActs; openActs = function(){ const r = x0.apply(this, arguments);
+  try{ const sh = document.querySelector('.actsheet'), list = sh && sh.querySelectorAll('.as-list')[0];
+    if (list && !list.querySelector('.as-lex')) list.prepend(h('button', {type:'button', class:'btn as-lex', onclick:()=>{ sh.remove(); document.body.style.overflow = ''; lexOpenTop(); }}, '≡ Фрази'));
+  }catch(e){}
+  return r; }; }
