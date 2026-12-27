@@ -2827,6 +2827,14 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
   body.grpview #tabs .tgrp.gt-off{display:none}
 }
 @media print{.gtabs{display:none!important}}
+
+/* дерево з «+ / −» і лініями */
+.lex-box{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid var(--muted);border-radius:2px;background:var(--surface);font:700 12px/1 var(--f-ui);color:var(--ink)}
+.lex-box.leaf{border:0;width:11px;height:0;border-top:1px dotted var(--muted);border-radius:0;background:none}
+.lex-tree .lex-c{margin-left:10px;padding-left:6px;border-left:1px dotted var(--muted)}
+.lex-all{display:flex;gap:4px;margin:2px 0 6px}
+.lex-t.lf-v.on{color:var(--accent);font-weight:600}
+.lf-n{color:var(--accent);font-weight:600}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2837,7 +2845,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.221 від 27.12.2026">v0.9.3.221 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.222 від 27.12.2026">v0.9.3.222 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5061,8 +5069,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.221', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.222', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.222', '27.12.2026', 'Дерево фраз: значки «+ / −» з лініями; «Повне» — увесь огляд деревом, клік по варіанту натискає кнопку у формі.'],
   ['0.9.3.221', '27.12.2026', 'Вкладки «Пацієнт · Анамнез · Огляд · Висновок»: усі розділи вкладки на одній сторінці. Пошук Ctrl+K знаходить кнопки-варіанти (напр. «задишку»), ЕКГ, резервну копію, лікарняний.'],
   ['0.9.3.220', '27.12.2026', '«≡ Фрази» тепер у шапці поруч із «Текст» і «Друк»; кнопка під полями помітніша. У дерево поля можна додати всі готові варіанти розділу.'],
   ['0.9.3.219', '27.12.2026', 'Резервна копія й файл перенесення тепер містять дерево фраз, свої бланки та список обстежень.'],
@@ -25957,7 +25966,7 @@ function lexOpen(key){
   const where = h('div', {class:'lex-where'});
   function row(n){
     const kids = n.c.length > 0, open = lexOpenSet.has(n);
-    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? (open ? '▾' : '▸') : '·');
+    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? lexBox(open) : lexBox());
     const name = h('button', {type:'button', class:'lex-t' + (kids ? ' br' : '') + (lexSel === n && lexEdit ? ' sel' : ''), onmousedown:keep, onclick:()=>{
       if (lexEdit){ lexSel = n; inp.value = n.t; draw(); return; }
       if (kids){ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); } else lexInsert(g(n.t));
@@ -25968,10 +25977,12 @@ function lexOpen(key){
   function draw(){
     edit.setAttribute('aria-pressed', lexEdit ? 'true' : 'false');
     tools.hidden = !lexEdit;
-    tree.innerHTML = ''; where.innerHTML = '';
+    const top = tree.scrollTop; tree.innerHTML = ''; where.innerHTML = '';
     const fieldKey = lexKey || lexKeyOf(lexLast);
-    if (fieldKey) where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'own', 'aria-pressed':lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexKey = fieldKey; lexSel = null; draw(); }}, 'Дерево поля'),
-      h('button', {type:'button', class:'btn sm', 'data-lex':'all', 'aria-pressed':lexKey ? 'false' : 'true', onmousedown:keep, onclick:()=>{ lexKey = null; lexSel = null; draw(); }}, 'Загальне'));
+    if (fieldKey) where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'own', 'aria-pressed':!lexFull && lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexFull = false; lexKey = fieldKey; lexSel = null; draw(); }}, 'Дерево поля'));
+    where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'all', 'aria-pressed':!lexFull && !lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexFull = false; lexKey = null; lexSel = null; draw(); }}, 'Загальне'),
+      h('button', {type:'button', class:'btn sm', 'data-lex':'full', 'aria-pressed':lexFull ? 'true' : 'false', title:'Увесь огляд деревом: етап → розділ → пункт → варіант', onmousedown:keep, onclick:()=>{ lexFull = true; lexEdit = false; lexSel = null; draw(); }}, 'Повне'));
+    edit.hidden = punct.hidden = lexFull; if (lexFull){ tools.hidden = true; lexFullDraw(tree, draw, keep); tree.scrollTop = top; return; }
     if (lexKey){
       tree.append(h('div', {class:'lex-top'}, lexFieldTitle(lexKey)));
       if (!view().length){
@@ -26600,6 +26611,51 @@ try{ gtRender(); if (OPG.grp) opApply(); }catch(e){ poErr(e, 'вкладки: з
           if (f.wrapEl && !el.getClientRects().length && f.wrapEl.querySelector('.cg')){ f.wrapEl.classList.add('si-open'); try{ siTglText(); }catch(e){} }
           el.scrollIntoView({block:'center'}); try{ el.focus({preventScroll:true}); }catch(e){} }, 60); }}); }); }); });
   return L; }; }
+/* ===== 0.9.3.222 · дерево з «+ / −» і повне дерево огляду =====
+   Повне дерево будується з самої форми: етап → розділ → пункт → (група скарг) → варіант. Клік по варіанту натискає
+   ту саму кнопку, що й у формі, тож речення складає програма, а позначки в дереві й формі завжди однакові.
+   Власні фрази лікаря лишаються в «Дерево поля» і «Загальне». */
+let lexFull = false, lfSeen = false;
+const lfOpen = new Set();
+const lexBox = open => h('span', {class:'lex-box' + (open === undefined ? ' leaf' : ''), 'aria-hidden':'true'}, open === undefined ? '' : open ? '−' : '+');
+function lfField(sec, f){
+  const lab = String(f.label || sec.title).replace(/\s*\(.*?\)\s*$/, ''), opt = i => O(f.opts[i]);
+  if (f.type === 'sel') return {id:sec.id + '.' + f.id, t:lab, c:f.opts.map((o, i)=>({t:g(String(opt(i).l || opt(i).t || '')), on:f.el.value === String(i), act:()=>{
+    f.el.value = f.el.value === String(i) && !f.headOnly ? '' : String(i);
+    f.el.dispatchEvent(new Event('input', {bubbles:true})); f.el.dispatchEvent(new Event('change', {bubbles:true})); }}))};
+  const leaf = i => ({t:g(String(opt(i).t || '')), on:f.chips[i].getAttribute('aria-pressed') === 'true', act:()=>f.chips[i].click()});
+  const groups = new Map();
+  f.chips.forEach((c, i)=>{ const box = c.closest('.cg'), head = box && box.querySelector('.cgl, b, h4'), name = (head && head.textContent.trim()) || '';
+    if (!groups.has(name)) groups.set(name, []); groups.get(name).push(leaf(i)); });
+  const kids = groups.size > 1 ? [...groups].map(([name, c])=>({id:sec.id + '.' + f.id + '.' + name, t:name || 'Інші', c})) : [...groups.values()][0] || [];
+  return {id:sec.id + '.' + f.id, t:lab, c:kids};
+}
+function lexFullTree(){
+  return phtGroups().map(stage=>({id:'=' + stage.l, t:stage.l, c:stage.idx.map(i=>TABS[i]).filter(sec=>SECTIONS.includes(sec)).map(sec=>({id:sec.id, t:sec.title,
+    c:sec.fields.filter(f=>!f.noOut && f.opts && (f.type === 'sel' ? f.el : f.type === 'multi' && f.chips) && f.wrapEl && !f.wrapEl.hidden).map(f=>lfField(sec, f)).filter(n=>n.c.length)})).filter(n=>n.c.length)})).filter(n=>n.c.length);
+}
+const lfCount = n => n.c ? n.c.reduce((a, x)=>a + lfCount(x), 0) : n.on ? 1 : 0;
+function lexFullDraw(tree, redraw, keep){
+  const full = lexFullTree(), cur = TABS[active];
+  if (!lfSeen){ lfSeen = true; full.forEach(s=>s.c.forEach(n=>{ if (cur && n.id === cur.id){ lfOpen.add(s.id); lfOpen.add(n.id); } })); }
+  const all = (list, on) => list.forEach(n=>{ if (n.c){ on ? lfOpen.add(n.id) : lfOpen.delete(n.id); all(n.c, on); } });
+  tree.append(h('div', {class:'lex-all'},
+    h('button', {type:'button', class:'btn sm', 'data-lex':'expand', onmousedown:keep, onclick:()=>{ all(full, true); redraw(); }}, '+ Розгорнути все'),
+    h('button', {type:'button', class:'btn sm', 'data-lex':'collapse', onmousedown:keep, onclick:()=>{ all(full, false); redraw(); }}, '− Згорнути все')));
+  const row = n => {
+    if (!n.c) return h('div', {class:'lex-n', role:'treeitem', 'aria-selected':n.on ? 'true' : 'false'}, h('div', {class:'lex-r'},
+      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, (n.on ? '☑ ' : '☐ ') + n.t)));
+    const open = lfOpen.has(n.id), count = lfCount(n), flip = ()=>{ open ? lfOpen.delete(n.id) : lfOpen.add(n.id); redraw(); };
+    return h('div', {class:'lex-n', role:'treeitem', 'aria-expanded':open ? 'true' : 'false'}, h('div', {class:'lex-r'},
+      h('button', {type:'button', class:'lex-tw', 'aria-label':(open ? 'Згорнути ' : 'Розгорнути ') + n.t, onmousedown:keep, onclick:flip}, lexBox(open)),
+      h('button', {type:'button', class:'lex-t br', onmousedown:keep, onclick:flip}, n.t, count ? h('span', {class:'lf-n'}, ' · ' + count) : '')),
+      open ? h('div', {class:'lex-c', role:'group'}, ...n.c.map(row)) : null);
+  };
+  tree.append(...full.map(row));
+}
+/* позначки в дереві — за формою: змінили у формі — дерево оновлюється */
+{ let t = 0; const sync = e => { if (!lexFull || !lexRedraw || !(e.target && e.target.closest && e.target.closest('#panels, #tabs, #gtabs'))) return; clearTimeout(t); t = setTimeout(()=>{ if (lexRedraw) lexRedraw(); }, 60); };
+  document.addEventListener('click', sync); document.addEventListener('change', sync); }
 </script>
 
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>

@@ -2621,6 +2621,21 @@ ok('Ноутбук: верхній рядок може переноситись'
     ok('Пошук: кнопка скарг зі згорнутого списку розкривається', w.eval("F('skarhy.c').wrapEl.classList.contains('si-open')") || !w.eval("F('skarhy.c').wrapEl.querySelector('.cg')"), w.eval("JSON.stringify([searchItems().filter(x=>x.t==='задишку у спокої').map(x=>x.k+'/'+x.s), F('skarhy.c').wrapEl.className, F('skarhy.c').chips.length, TABS[active].id])")); }
   const find=q=>w.eval(`searchItems().filter(x=>((x.t||'')+' '+(x.s||'')+' '+x.k).toLowerCase().includes('${q}')).length`);
   ok('Пошук: ЕКГ, резервна копія, лікарняний, варіанти кнопок', find('екг')>0 && find('резервна копія')>0 && find('лікарняний')>0 && find('задишк')>0, [find('екг'),find('резервна копія'),find('лікарняний'),find('задишк')].join()); }
+// 0.9.3.222: повне дерево з «+ / −»
+{ w.eval("lexClose(); switchDoc('ohl'); clearAll(true); oneSecSet(false); goTab('dyh'); lexTree=[]; lexOpen(null)");
+  const P=()=>doc.getElementById('lexPanel'), B=(t)=>[...P().querySelectorAll('.lex-t')].find(b=>b.textContent.replace(/^[☐☑] /,'').replace(/ · \d+$/,'')===t);
+  P().querySelector('[data-lex="full"]').click();
+  ok('Повне дерево: етапи на верхньому рівні', ['Анамнез','Огляд','Висновок'].every(t=>!!B(t)), [...P().querySelectorAll('.lex-t.br')].map(b=>b.textContent).slice(0,8).join('|'));
+  ok('Повне дерево: поточний розділ розкритий, значки «+ / −»', !!B('Органи дихання') && [...P().querySelectorAll('.lex-box')].some(e=>e.textContent==='+') && [...P().querySelectorAll('.lex-box')].some(e=>e.textContent==='−'));
+  P().querySelector('[data-lex="expand"]').click(); const n=P().querySelectorAll('.lf-v').length;
+  ok('Повне дерево: «Розгорнути все» показує всі варіанти', n>300, n);
+  w.__lf=w.eval("(()=>{ const f=SECTIONS.find(s=>s.id==='skarhy').fields.find(f=>f.id==='c'); return O(f.opts[0]).t; })()");
+  const chip=()=>w.eval("F('skarhy.c').chips[0].getAttribute('aria-pressed')"), leaf=()=>[...P().querySelectorAll('.lf-v')].find(b=>b.textContent.slice(2)===w.eval('g(__lf)'));
+  leaf().click(); ok('Повне дерево: клік по варіанту натискає кнопку у формі й ставить позначку', chip()==='true' && leaf().textContent.startsWith('☑') && /Скарги/.test(out()), chip());
+  leaf().click(); ok('Повне дерево: другий клік знімає', chip()==='false' && leaf().textContent.startsWith('☐'));
+  P().querySelector('[data-lex="collapse"]').click(); ok('Повне дерево: «Згорнути все»', P().querySelectorAll('.lf-v').length===0);
+  P().querySelector('[data-lex="all"]').click(); ok('Дерево: «Загальне» працює як раніше', !!P().querySelector('[data-lex="edit"]') && !P().querySelector('[data-lex="edit"]').hidden);
+  w.eval("lexClose(); lexFull=false; clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
