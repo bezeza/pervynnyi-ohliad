@@ -2445,6 +2445,13 @@ ok('Ноутбук: верхній рядок може переноситись'
   const t=v=>w.eval(`(()=>{ sex='f'; const x=F('vitae.vx'); x.el.value=${JSON.stringify(v)}; F('vitae.preg').el.value=''; const r=isPregnant(); x.el.value=''; return r; })()`);
   ok('Вагітність із тексту анамнезу; заперечення не рахується', t('Вагітність 20 тижнів.')===true && t('Пацієнтка вагітна.')===true && t('Не вагітна.')===false && t('Вагітність заперечує.')===false);
   w.eval('clearAll()'); }
+// 0.9.3.211: аудит конструктора
+{ const k=Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")); ok('Аудит: дерево фраз пишеться в папку даних', k.includes('po.lexicon'));
+  w.eval("switchDoc('ohl'); clearAll(true)"); w.eval("F('skarhy.cx').el.value='АТ # мм'"); let n=0; const p0=w.print; w.print=()=>n++; w.eval('lexPrintArm=0'); w.eval("printDocs(['ohl'])"); const first=n; w.print=p0; w.eval("F('skarhy.cx').el.value=''; lexPrintArm=0");
+  ok('Аудит: друк кількох документів зупиняється на «#»', first===0, first);
+  const t=v=>w.eval(`(()=>{ sex='f'; const x=F('vitae.vx'); x.el.value=${JSON.stringify(v)}; F('vitae.preg').el.value=''; const r=isPregnant(); x.el.value=''; return r; })()`);
+  ok('Аудит: акушерський анамнез не є поточною вагітністю', ['Вагітність 2, пологи 1','Вагітність 1 (2019 р.), пологи','Була вагітна двічі','Не вагітна'].every(v=>t(v)===false) && ['Вагітність 20 тижнів','Вагітність 12-13 тиж.','Вагітна, 12 тиж.'].every(v=>t(v)===true));
+  w.eval('clearAll()'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

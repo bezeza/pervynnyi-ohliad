@@ -22,7 +22,8 @@ function isPregnant(){
   if (sex !== 'f') return false;
   const f = F('vitae.preg'); if (f && f.el.value !== '') return true;
   const x = F('vitae.vx'); const t = x && x.el ? x.el.value : '';
-  return /(^|[^а-яіїєґ’'])вагітна(?![а-яіїєґ])|вагітність\s*,?\s*\d/i.test(t) && !/не\s+вагітна/i.test(t);
+  // лише поточна вагітність: «вагітна» (не «була / не вагітна») або «вагітність … N тиж.»; «вагітність 2, пологи 1» — це анамнез
+  return /(^|[^а-яіїєґ’'])(?<!не\s)(?<!була\s)вагітна(?![а-яіїєґ])|вагітність\s*,?\s*\d+(\s*[-–+]\s*\d+)?\s*тиж/i.test(t);
 }
 const inC = (list, c) => list.filter(d=>DCLS[c].includes(d));
 function rxWarnings(){
