@@ -228,6 +228,7 @@
   "735-preset-findings-gate.js",
     "736-json-fill.js",
     "737-modal-focus.js",
-    "738-lexicon.js"
+    "738-lexicon.js",
+    "739-first-run.js"
  ]
 }

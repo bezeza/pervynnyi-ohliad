@@ -2406,19 +2406,30 @@ ok('Ноутбук: верхній рядок може переноситись'
   const P=()=>doc.getElementById('lexPanel'), B=t=>[...P().querySelectorAll('button')].find(b=>b.textContent===t), put=(btn,text)=>{ P().querySelector('.lex-new').value=text; P().querySelector('[data-lex="'+btn+'"]').click(); };
   ok('Лексикон: спочатку порожній', w.eval('lexTree.length')===0 && P().textContent.includes('Дерево порожнє'));
   P().querySelector('[data-lex="edit"]').click(); put('add','Щитоподібна залоза'); put('child','Права частка: # мм, об’єм # см³'); put('child','<img src=x onerror=alert(1)>');
-  P().querySelector('[data-lex="edit"]').click(); P().querySelector('.lex-tw').click(); const leaf=[...P().querySelectorAll('.lex-t')];
+  P().querySelector('[data-lex="edit"]').click(); const leaf=[...P().querySelectorAll('.lex-t')];
   ok('Лексикон: дерево з підгілками, HTML лишається текстом', leaf.length===3 && !P().querySelector('img') && JSON.parse(w.localStorage.getItem('po.lexicon'))[0].c.length===2, leaf.length);
   leaf[1].click(); const sel=()=>ta.value.slice(ta.selectionStart,ta.selectionEnd)+'@'+ta.selectionStart;
   const s1=sel(); const tab=()=>{ const e=new w.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}); ta.dispatchEvent(e); return e.defaultPrevented; };
   ta.setRangeText('12',ta.selectionStart,ta.selectionEnd,'end'); const t1=tab(), s2=sel(); ta.setRangeText('7',ta.selectionStart,ta.selectionEnd,'end'); const t2=tab();
   ok('Лексикон: вставка і Tab по пропусках #', s1.startsWith('#@') && t1 && s2.startsWith('#@') && !t2 && ta.value==='Права частка: 12 мм, об’єм 7 см³', JSON.stringify([s1,t1,s2,t2,ta.value]));
-  B(';').click(); leaf[1].click(); ok('Лексикон: знаки без зайвого пробілу, друга фраза через пробіл', ta.value.includes('см³; Права частка: # мм'), ta.value);
+  ta.setSelectionRange(ta.value.length,ta.value.length); B(';').click(); leaf[1].click(); ok('Лексикон: знаки без зайвого пробілу, друга фраза через пробіл', ta.value.includes('см³; Права частка: # мм'), ta.value);
   w.eval('update()'); const pb=doc.getElementById('printBtn'); let printed=0; const h=()=>printed++; pb.addEventListener('click',h); const op=pb.onclick; pb.onclick=null; pb.click(); const first=printed; pb.click(); pb.removeEventListener('click',h); pb.onclick=op;
   ok('Лексикон: незаповнений пропуск зупиняє перший друк', doc.getElementById('out').textContent.includes('#') ? first===0 && printed===1 : false, [first,printed].join());
   ok('Лексикон: чужий файл відхиляється, свій додається', w.eval("lexImport('{\"a\":1}')")===-1 && w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'Нирки',c:[{t:'без змін'},{bad:1}]}]}))`)===2);
   P().querySelector('[data-lex="edit"]').click(); const n0=w.eval('lexTree.length'); [...P().querySelectorAll('.lex-t')].pop().click(); B('Вирізати').click(); const n1=w.eval('lexTree.length'); B('Вставити копію').click();
   ok('Лексикон: вирізати і вставити повертає гілку', n1===n0-1 && w.eval('lexTree.length')===n0, [n0,n1].join());
   P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
+// 0.9.3.207: вікно першого запуску
+{ w.localStorage.removeItem('po.setup'); const keep=w.showDirectoryPicker; w.showDirectoryPicker=async()=>{ throw new Error('скасовано'); }; const dir0=w.eval('FS.dir'); w.eval('FS.dir=null');
+  ok('Перший запуск: потрібен, коли папку не обрано', w.eval('setupNeeded()')===true);
+  w.eval('setupOpen()'); const D=()=>doc.getElementById('setupDlg');
+  ok('Перший запуск: два кроки й кнопка папки', !!D() && D().querySelectorAll('h4').length===2 && !!D().querySelector('[data-do="folder"]') && D().querySelector('[data-do="close"]').textContent==='Пізніше');
+  let asked=0; const ev=new w.Event('beforeinstallprompt',{cancelable:true}); ev.prompt=async()=>{ asked++; }; w.dispatchEvent(ev); const ib=D().querySelector('[data-do="install"]');
+  if (w.location.protocol!=='file:') { ib.click(); ok('Перший запуск: «Встановити» викликає браузерний запит', asked===1 && ev.defaultPrevented); }
+  else ok('Перший запуск: у файлі кнопки встановлення немає', !ib);
+  D().querySelector('[data-do="close"]').click();
+  ok('Перший запуск: «Пізніше» закриває й більше не показує', !D() && w.localStorage.getItem('po.setup')==='1' && w.eval('setupNeeded()')===false);
+  w.showDirectoryPicker=keep; w.__d=dir0; w.eval('FS.dir=__d'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
