@@ -230,6 +230,8 @@
     "737-modal-focus.js",
     "738-lexicon.js",
     "739-first-run.js",
-    "740-referral-sheet.js"
+    "740-referral-sheet.js",
+    "741-supplement.js",
+    "742-text-choices.js"
  ]
 }

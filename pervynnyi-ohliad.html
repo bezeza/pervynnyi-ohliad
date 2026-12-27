@@ -2770,6 +2770,9 @@ body.pop-ext .tn-card{display:none!important}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
+/* 0.9.3.214 · доповнити шаблоном; варіанти в тексті */
+.tpl-add{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
+.ch-list{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:6px}.ch-row{display:flex;gap:8px;align-items:center}.ch-opt{flex:1;text-align:left;white-space:normal}
 /* 0.9.3.212 · лист обстежень із галочками */
 .rf-pick{max-height:45vh;overflow:auto;columns:2 240px;margin:6px 0}
 .rf-opt{display:block;break-inside:avoid;padding:3px 0}
@@ -2797,7 +2800,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.213 від 27.12.2026">v0.9.3.213 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.214 від 27.12.2026">v0.9.3.214 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5021,8 +5024,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.213', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.214', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.214', '27.12.2026', 'Нове: варіанти прямо в тексті — «[2 тижнів /// 1 місяця]», подвійний клік обирає один або кілька. «За хворобою» → «Доповнити»: шаблон заповнює лише порожні поля.'],
   ['0.9.3.213', '27.12.2026', 'Лексичний конструктор: у кожного текстового поля своє дерево фраз (і «Загальне» поруч); більше кнопок знаків, «і», «або»; перехід до попереднього й наступного пропуску «#».'],
   ['0.9.3.212', '27.12.2026', 'Нове: «Лист обстежень» із квадратиками для галочок (бічна панель «Інструменти» або Ctrl+K). Спершу ваші найчастіші обстеження; по чотири А6 або два А5 на аркуші; можна вказати, на коли обстеження, — спільну дату або окрему біля кожного.'],
   ['0.9.3.211', '27.12.2026', 'Виправлено: дерево фраз тепер пишеться в папку даних; незаповнене «#» зупиняє й друк кількох документів; «вагітність 2, пологи 1» в анамнезі не вважається поточною вагітністю; панель фраз не стискає форму на ноутбуці.'],
@@ -25646,7 +25650,8 @@ document.addEventListener('keydown', e=>{
    Клік по фразі вставляє її в поле, де стояв курсор. «#» — пропуск: Tab веде до наступного; незаповнений пропуск
    зупиняє перше натискання «Друк». Вузол: {t: текст, c: [підгілки]}. */
 const LEX_KEY = 'po.lexicon', LEX_MAX = 5000, LEX_DEPTH = 6;
-const LEX_GAP = /#(?!\d)/;
+const LEX_CHOICE = /\[[^\[\]]*\/\/\/[^\[\]]*\]/;   // «[а /// б]» — варіанти на вибір (742-text-choices.js)
+const LEX_GAP = new RegExp('#(?!\\d)|' + LEX_CHOICE.source);
 let lexLast = null, lexSel = null, lexEdit = false, lexClip = null;
 /* своє дерево поля: вузол верхнього рівня з f:'розділ.поле'. lexKey — чиє дерево відкрите (null — загальне) */
 let lexKey = null, lexRedraw = null;
@@ -25711,7 +25716,7 @@ function lexSelectGap(el, from){
   re.lastIndex = from; let m = re.exec(v);
   if (!m){ re.lastIndex = 0; m = re.exec(v); }
   if (!m) return false;
-  el.focus(); el.setSelectionRange(m.index, m.index + 1); return true;
+  el.focus(); el.setSelectionRange(m.index, m.index + m[0].length); return true;
 }
 function lexInsert(text){
   const el = lexLast;
@@ -25738,10 +25743,10 @@ function lexGap(dir){
   const el = lexLast; if (!el || !el.isConnected){ toast('Спершу поставте курсор у текстове поле форми'); return false; }
   if (dir > 0){ if (lexSelectGap(el, el.selectionEnd || 0)) return true; }
   else {
-    const at = [...el.value.matchAll(new RegExp(LEX_GAP.source, 'g'))].map(m=>m.index);
-    if (at.length){ const i = at.filter(x=>x < (el.selectionStart || 0)).pop(), j = i === undefined ? at[at.length - 1] : i; el.focus(); el.setSelectionRange(j, j + 1); return true; }
+    const at = [...el.value.matchAll(new RegExp(LEX_GAP.source, 'g'))];
+    if (at.length){ const m = at.filter(x=>x.index < (el.selectionStart || 0)).pop() || at[at.length - 1]; el.focus(); el.setSelectionRange(m.index, m.index + m[0].length); return true; }
   }
-  toast('Незаповнених пропусків «#» у полі немає'); return false;
+  toast('Незаповнених пропусків «#» чи варіантів у полі немає'); return false;
 }
 document.addEventListener('keydown', e=>{
   const t = e.target;
@@ -25759,7 +25764,7 @@ function lexPrintOk(){
   const gap = LEX_GAP.test(itext(document.getElementById('out'))) || [...document.querySelectorAll('#panels textarea')].some(e=>LEX_GAP.test(e.value));
   if (!gap || Date.now() < lexPrintArm) return true;
   lexPrintArm = Date.now() + 8000;
-  toast('У тексті лишились незаповнені пропуски «#». Заповніть їх або натисніть «Друк» ще раз.', 6000);
+  toast('У тексті лишились незаповнені пропуски «#» або варіанти «[… /// …]». Заповніть їх або натисніть «Друк» ще раз.', 6000);
   return false;
 }
 document.addEventListener('click', e=>{
@@ -26069,6 +26074,93 @@ try{ rfNav(); }catch(e){}
     if (list && !list.querySelector('.as-refl')) list.append(h('button', {type:'button', class:'btn as-refl', onclick:()=>{ sh.remove(); document.body.style.overflow = ''; rfOpen(); }}, '☑ Лист обстежень'));
   }catch(e){}
   return r; }; }
+/* ===== 0.9.3.214 · «Доповнити шаблоном»: заповнює лише порожні поля =====
+   Увімкнено — шаблон хвороби нічого не замінює: заповнене (вами чи попереднім шаблоном) лишається, тож огляд можна
+   скласти з кількох шаблонів. Діагноз, ускладнення й код МКХ тримаються разом. Не запам'ятовується: типово вимкнено. */
+let TPL_ADD = false;
+function supSave(){
+  const out = [], dxKeep = ['osn','mkh','uskl'].some(k=>{ const f = F('dx.' + k); return f && f.el.value.trim(); });
+  SECTIONS.forEach(s=>s.fields.forEach(f=>{
+    if (f.type === 'sel'){ if (f.el.value !== '' && !f.autoSet && !(f.def !== undefined && String(f.el.value) === String(f.def))){ const v = f.el.value; out.push(()=>{ f.el.value = v; mark(f.el, f); }); } }
+    else if (f.type === 'multi'){
+      if (!f.chips.some(c=>c.getAttribute('aria-pressed') === 'true')) return;
+      const all = [...f.chips, ...Object.values(f.detMap || {})];
+      const st = all.map(c=>[c, c.getAttribute('aria-pressed'), Object.assign({}, c.dataset)]);
+      out.push(()=>{ st.forEach(([c, p, d])=>{ c.setAttribute('aria-pressed', p); ['ord','auto','off','tpl'].forEach(k=>{ if (d[k] === undefined) delete c.dataset[k]; else c.dataset[k] = d[k]; }); }); refreshChips(f); refreshDet(f); });
+    }
+    else if (f.type === 'text' || f.type === 'line'){
+      const dx = s.id === 'dx' && ['osn','mkh','uskl'].includes(f.id);
+      if (f.el && (dx ? dxKeep : f.el.value.trim())){ const v = f.el.value; out.push(()=>{ f.el.value = v; }); }
+    }
+  }));
+  return () => out.forEach(put=>put());
+}
+{ const x0 = applyPreset;
+  applyPreset = function(p0){
+    if (!TPL_ADD || RESTORING || DOC !== 'ohl') return x0.apply(this, arguments);
+    const put = supSave(), rx0 = JSON.parse(JSON.stringify(RX)), rxa0 = RX_AUTO, rxv0 = RX_VAR, key0 = curKey;
+    const ag = AGATE, busy = ST_BUSY; AGATE = false; ST_BUSY = true;   // без вікна «Що взяти»: тут нічого не замінюється
+    let r;
+    try{ r = x0.apply(this, arguments); } finally { AGATE = ag; ST_BUSY = busy; }
+    put(); guardNeuro(p0); put();
+    if (rx0.length){ RX.length = 0; rx0.forEach(x=>RX.push(x)); RX_AUTO = rxa0; RX_VAR = rxv0; try{ rxVarRedraw(); renderRx(); }catch(e){} }
+    if (key0){ curKey = key0; if (HV.cards) HV.cards.forEach((c, k)=>c.setAttribute('aria-pressed', PRESETS[k].key === key0 ? 'true' : 'false')); }
+    try{ drawAuto(); }catch(e){} update();
+    toast('Доповнено з «' + p0.name + '»: заповнено лише порожні поля.', 3500);
+    return r;
+  };
+}
+{ const box = h('input', {type:'checkbox', id:'tplAdd'});
+  box.addEventListener('change', ()=>{ TPL_ADD = box.checked; });
+  const row = h('label', {class:'tpl-add', for:'tplAdd'}, box, ' Доповнити: заповнити лише порожні поля (можна скласти огляд із кількох шаблонів)');
+  const at = HV.panel && HV.panel.querySelector('.hvsearch');
+  if (at) at.after(row); else if (HV.panel) HV.panel.prepend(row);
+}
+/* ===== 0.9.3.214 · варіанти прямо в тексті: [2 тижнів /// 1 місяця] =====
+   Подвійний клік у дужках (або Enter на вибраних дужках) відкриває список; один варіант — натиском, кілька — галочками.
+   Незаповнені варіанти рахуються як пропуски: Tab переходить між ними, перед друком є попередження. */
+function chAt(el, pos){
+  for (const m of el.value.matchAll(new RegExp(LEX_CHOICE.source, 'g'))){
+    if (pos >= m.index && pos <= m.index + m[0].length){
+      const opts = m[0].slice(1, -1).split('///').map(x=>x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      return opts.length ? {start:m.index, end:m.index + m[0].length, raw:m[0], opts} : null;
+    }
+  }
+  return null;
+}
+function chOpen(el, c){
+  const old = document.getElementById('chDlg'); if (old) old.remove();
+  const close = () => { dlg.remove(); el.focus(); };
+  const put = list => {
+    if (el.value.slice(c.start, c.end) !== c.raw){ toast('Текст уже змінився — оберіть варіант ще раз'); close(); return; }
+    const v = list.join(', ');
+    el.value = el.value.slice(0, c.start) + v + el.value.slice(c.end);
+    close(); el.setSelectionRange(c.start + v.length, c.start + v.length);
+    el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true}));
+  };
+  const marks = c.opts.map(o=>h('input', {type:'checkbox', 'aria-label':'Кілька: ' + o}));
+  const dlg = h('div', {id:'chDlg', class:'navsheet packsheet', role:'dialog', 'aria-modal':'true', 'aria-label':'Оберіть варіант'},
+    h('div', {class:'nvbox'},
+      h('div', {class:'nshead'}, h('b', {}, 'Оберіть варіант'), h('button', {type:'button', class:'btn', onclick:close}, 'Скасувати')),
+      h('div', {class:'ch-list'}, ...c.opts.map((o, i)=>h('div', {class:'ch-row'}, marks[i], h('button', {type:'button', class:'btn ch-opt', onclick:e=>{ if (e.shiftKey){ marks[i].checked = !marks[i].checked; return; } put([o]); }}, o)))),
+      h('p', {class:'chips-hint'}, 'Натисніть варіант. Щоб узяти кілька — позначте їх галочками (або Shift+клік).'),
+      h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', 'data-ch':'many', onclick:()=>{ const sel = c.opts.filter((o, i)=>marks[i].checked); if (!sel.length){ toast('Позначте хоча б один варіант'); return; } put(sel); }}, 'Вставити позначені'))));
+  dlg.addEventListener('keydown', e=>{ if (e.key === 'Escape') close(); });
+  document.body.append(dlg);
+  const f = dlg.querySelector('.ch-opt'); if (f) f.focus();
+}
+function chTry(el, e){
+  if (!el || !mpIsField(el) || !el.closest('#panels')) return;
+  const c = chAt(el, el.selectionStart); if (!c) return;
+  e.preventDefault(); lexLast = el; chOpen(el, c);
+}
+document.addEventListener('dblclick', e=>chTry(e.target, e), true);
+document.addEventListener('keydown', e=>{
+  const t = e.target;
+  if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !t || !mpIsField(t)) return;
+  const c = chAt(t, t.selectionStart);
+  if (c && t.selectionStart === c.start && t.selectionEnd === c.end) chTry(t, e);
+}, true);
 </script>
 
 </body>
