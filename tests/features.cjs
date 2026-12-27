@@ -2400,7 +2400,7 @@ ok('Ноутбук: компактні правила для низького ш
 ok('Ноутбук: верхній рядок може переноситись', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.docbar{flex-wrap:wrap;align-items:center;')&&s.textContent.includes('.docbar .seg{flex:1 1 440px')));
 // 0.9.3.206: лексичний конструктор
 { w.eval('lexClose()'); w.eval('clearAll(true)'); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]');
-  const ta=w.eval("SECTIONS.flatMap(s=>s.fields).find(f=>f.type==='text'&&f.wrapEl&&!f.wrapEl.hidden&&f.el).el");
+  const ta=w.eval("SECTIONS.flatMap(s=>s.fields).find(f=>f.type==='text'&&f.wrapEl&&f.el&&!f.el.closest('[hidden]')).el");
   ok('Лексикон: кнопка «Фрази» під текстовим полем', !!ta.parentElement.closest('.f').querySelector('.lex-btn'));
   ta.value=''; ta.focus(); ta.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true})); w.eval('lexLast=document.activeElement'); w.eval('lexOpen()');
   const P=()=>doc.getElementById('lexPanel'), B=t=>[...P().querySelectorAll('button')].find(b=>b.textContent===t), put=(btn,text)=>{ P().querySelector('.lex-new').value=text; P().querySelector('[data-lex="'+btn+'"]').click(); };
@@ -2418,7 +2418,12 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Лексикон: чужий файл відхиляється, свій додається', w.eval("lexImport('{\"a\":1}')")===-1 && w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'Нирки',c:[{t:'без змін'},{bad:1}]}]}))`)===2);
   P().querySelector('[data-lex="edit"]').click(); const n0=w.eval('lexTree.length'); [...P().querySelectorAll('.lex-t')].pop().click(); B('Вирізати').click(); const n1=w.eval('lexTree.length'); B('Вставити копію').click();
   ok('Лексикон: вирізати і вставити повертає гілку', n1===n0-1 && w.eval('lexTree.length')===n0, [n0,n1].join());
-  P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
+  P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); 
+  { w.eval('lexTree=[]'); const n=w.eval('lexAddTemplates()'); const t=w.eval('JSON.stringify(lexTree)'), j=JSON.parse(t);
+    ok('Лексикон: гілки за спеціальностями з заготовок', n===6 && j.map(x=>x.t).includes('Неврологія') && j[0].c.some(p=>p.c.some(s=>s.t==='Скарги')) && w.eval('lexAddTemplates()')===0 && !/undefined|\[object/.test(t), n);
+    ok('Лексикон: ширина панелі обмежена й запам’ятовується', w.eval('lexSetWidth(50,true)')===220 && w.localStorage.getItem('po.lexwidth')==='220' && doc.documentElement.style.getPropertyValue('--lex-w')==='220px');
+    w.localStorage.removeItem('po.lexwidth'); doc.documentElement.style.removeProperty('--lex-w'); }
+  w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
