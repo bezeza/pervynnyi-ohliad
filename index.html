@@ -2825,7 +2825,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.217 від 27.12.2026">v0.9.3.217 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.218 від 27.12.2026">v0.9.3.218 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5049,8 +5049,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.217', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.218', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.218', '27.12.2026', 'Виправлено: під замком запису «Норма всюди», шаблони, скасування й вставка з ШІ не змінюють форму; довгі пункти листа обстежень більше не обрізаються на друку. «Нова госпіталізація» переносить лист уточнених діагнозів.'],
   ['0.9.3.217', '27.12.2026', 'Нове: «Мої бланки» (Інструменти або Ctrl+K) — власні бланки з назвою й до восьми полів, із деревом фраз для кожного поля та друком.'],
   ['0.9.3.216', '27.12.2026', 'Нове: «Заблокувати запис» (Інструменти або Ctrl+K) — запис пацієнта не змінюється й не видаляється, доки ви його не розблокуєте. Друк і копіювання працюють.'],
   ['0.9.3.215', '27.12.2026', 'Нове: «Лист уточнених діагнозів» пацієнта (кнопка в розділі «Діагноз» або Ctrl+K): дати встановлення й зняття, МКХ-10, лікар, друк.'],
@@ -24866,7 +24867,7 @@ function caseDialog(){
       h('div', {class:'ph'}, h('h2', {id:'caseT'}, 'Справа: хронологія'), h('button', {type:'button', class:'btn', onclick:close}, 'Закрити ✕')),
       link, body,
       h('div', {class:'acts2'},
-        h('button', {type:'button', class:'btn case-new', onclick:()=>{ if (caseNewAdmission()) close(); }, title:'Новий запис тієї ж людини: переноситься лише ПІБ, дата народження й стать'}, '＋ Нова госпіталізація'),
+        h('button', {type:'button', class:'btn case-new', onclick:()=>{ if (caseNewAdmission()) close(); }, title:'Новий запис тієї ж людини: переносяться ПІБ, дата народження, стать і лист уточнених діагнозів'}, '＋ Нова госпіталізація'),
         h('button', {type:'button', class:'btn', onclick:()=>{ close(); bfDialog(); }}, '📝 Дописати історію'),
         h('button', {type:'button', class:'btn case-epi', onclick:()=>{ close(); caseEpicrisis(); }, title:'Перейти до епікриза й заповнити порожні поля зі справи'}, '📄 Епікриз зі справи'),
         h('button', {type:'button', class:'btn', onclick:()=>{ close(); packDialog(); }}, '🖨 Друк історії'))));
@@ -24928,14 +24929,16 @@ function caseNewAdmission(){
   const name = patientName(), dob = mv('dob'), sx = sex;
   caseEnsurePerson(); savePatient(true);
   const max = [CASE.n, ...caseSiblings().map(x=>x.n)].reduce((a, b)=>Math.max(a, b), 0), person = CASE.person;
+  const dxList = (vdxInput() || {}).value || '';   // лист уточнених діагнозів ведеться на людину — переходить у новий запис
   PID = null; DIARIES = []; clearAll(); renderDiaries();
+  if (dxList && vdxInput()) vdxInput().value = dxList;
   CASE.person = person; CASE.n = max + 1;
   const set = (id, v) => { const e = document.getElementById(id); if (e && v){ e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); } };
   set('meta_pib', name); set('meta_dob', dob);
   sex = sx; document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.sex === sex ? 'true' : 'false'));
   try{ refreshLabels(); calcAge(); }catch(e){}
   update(); savePatient(true); renderPatients();
-  toast(`Нова госпіталізація №${CASE.n}: ${name}. Перенесено лише ПІБ, дату народження й стать`, 5000);
+  toast(`Нова госпіталізація №${CASE.n}: ${name}. Перенесено ПІБ, дату народження, стать${dxList ? ' і лист уточнених діагнозів' : ''}`, 5000);
   return true;
 }
 /* ===== 0.9.3.153 — вибір динаміки на кожен день у «Дописати історію» (задача 17, п. 4 рішень лікаря) =====
@@ -25748,6 +25751,7 @@ function lexSelectGap(el, from){
   el.focus(); el.setSelectionRange(m.index, m.index + m[0].length); return true;
 }
 function lexInsert(text){
+  if (lexLast && lexLast.readOnly){ toast('Запис заблоковано'); return false; }
   const el = lexLast;
   if (!el || !el.isConnected || el.closest('[hidden]')){ toast('Спершу поставте курсор у текстове поле форми'); return false; }
   let a = el.selectionStart, b = el.selectionEnd;
@@ -26006,6 +26010,8 @@ setupTimer = setInterval(()=>{
    Пункти — лише з «Плану обстеження» програми (і те, що лікар додав сам). Частота рахується з планів збережених
    пацієнтів за 90 днів. Це не форма МОЗ. Вибраний список — localStorage, ключ po.reflist. */
 const RF_FMT = {a6:{t:'А6 — чотири на аркуші', n:4, max:22, blank:2}, a5:{t:'А5 — два на аркуші', n:2, max:40, blank:4}};
+/* скільки рядків займе пункт: на аркуші в один рядок вміщається близько 55 знаків; довгий свій пункт рахується за кілька */
+const rfLines = (list, dates) => list.reduce((n, t)=>n + Math.max(1, Math.ceil((t.length + (dates[t] ? 13 : 0)) / 55)), 0);
 const rfAll = () => F('dx.plan').opts.map(o=>g(O(o).t));
 function rfCount(){
   const n = {}, f = F('dx.plan'), since = Date.now() - 90 * 864e5;
@@ -26077,9 +26083,9 @@ function rfOpen(){
       h('div', {class:'acts2'}, fmt,
         h('button', {type:'button', class:'btn primary', 'data-rf':'print', onclick:()=>{
           const list = [...new Set([...rfTop(999), ...sel])].filter(t=>sel.has(t));
-          const extra = pat.checked ? rfCurrent().filter(t=>!sel.has(t)).length : 0, max = RF_FMT[fmt.value].max;
-          if (!list.length && !extra){ toast('Оберіть хоча б одне обстеження'); return; }
-          if (list.length + extra > max){ toast(`На такий формат вміщається ${max} пунктів — зніміть зайві або оберіть А5`, 5000); return; }
+          const extra = pat.checked ? rfCurrent().filter(t=>!sel.has(t)) : [], max = RF_FMT[fmt.value].max;
+          if (!list.length && !extra.length){ toast('Оберіть хоча б одне обстеження'); return; }
+          if (rfLines([...list, ...extra], dates) > max){ toast(`На такий формат вміщається ${max} рядків — зніміть зайві, скоротіть довгі пункти або оберіть А5`, 5000); return; }
           dlg.remove(); rfPrint(list, fmt.value, pat.checked, when.value, dates); }}, 'Друкувати'),
         h('button', {type:'button', class:'more', onclick:()=>{ sel.clear(); rfTop(RF_FMT[fmt.value].max).forEach(t=>sel.add(t)); rfSave([...sel]); draw(); }}, 'Зібрати за частотою заново'))));
   dlg.addEventListener('keydown', e=>{ if (e.key === 'Escape') dlg.remove(); });
@@ -26179,7 +26185,7 @@ function chOpen(el, c){
   const f = dlg.querySelector('.ch-opt'); if (f) f.focus();
 }
 function chTry(el, e){
-  if (!el || !mpIsField(el) || !el.closest(LEX_AREA)) return;
+  if (!el || !mpIsField(el) || el.readOnly || !el.closest(LEX_AREA)) return;
   const c = chAt(el, el.selectionStart); if (!c) return;
   e.preventDefault(); lexLast = el; chOpen(el, c);
 }
@@ -26287,7 +26293,20 @@ function lkSet(on){
 }
 const lkToggle = () => { if (lkAt(PID)) toast('Запис уже заблоковано — кнопка «Розблокувати» вгорі форми'); else lkSet(true); };
 { const panels = document.getElementById('panels'); panels.before(lkBar); }
-{ const x0 = savePatient; savePatient = function(){ if (lkAt(PID)){ markSaved(true); return true; } return x0.apply(this, arguments); }; }
+/* дії поза формою, що переписали б її на екрані (а після розблокування зміни мовчки зникли б), під замком не виконуються */
+const lkStop = () => { if (!lkAt(PID)) return false; toast('Запис заблоковано — спершу розблокуйте його', 3000); return true; };
+const lkGuard = f => function(){ return lkStop() ? undefined : f.apply(this, arguments); };
+applyPreset = lkGuard(applyPreset); undoLast = lkGuard(undoLast); redoLast = lkGuard(redoLast); jfApply = lkGuard(jfApply);
+{ const n = document.getElementById('allNorm'); if (n) n.onclick = lkGuard(n.onclick); }
+{ const x0 = lexInsert; lexInsert = function(){ return lexLast && lexLast.closest('#panels') && lkStop() ? false : x0.apply(this, arguments); }; }
+/* журнали, призначення, результати: під замком не записуються — кажемо про це, а не мовчимо */
+{ const x0 = savePatient; let told = '';
+  savePatient = function(){
+    if (!lkAt(PID)) return x0.apply(this, arguments);
+    const was = loadStore()[PID].snap, sig = s => JSON.stringify([s.rx || [], s.res || [], s.diaries || []]), now = sig({rx:RX, res:RES, diaries:DIARIES});
+    if (now !== sig(was) && now !== told){ told = now; toast('Запис заблоковано — ця зміна не зберігається', 4000); }
+    markSaved(true); return true;
+  }; }
 { const x0 = delPatient; delPatient = function(id){ if (lkAt(id)){ toast('Запис заблоковано — спершу розблокуйте його'); return; } return x0.apply(this, arguments); }; }
 /* лист діагнозів відкривається й друкується, але під замком не змінюється — про це кажемо одразу */
 { const x0 = vdxSet; vdxSet = function(){ if (lkAt(PID)){ toast('Запис заблоковано — зміни в листі не зберігаються', 3500); return; } return x0.apply(this, arguments); }; }
@@ -26388,7 +26407,7 @@ function cbFill(id){
   const vals = cbVals()[b.id] || {};
   const areas = b.fields.map(f=>{
     const e = h('textarea', {rows:'3', 'data-cb':f.id, 'aria-label':f.label});
-    e.value = cbStr(vals[f.id], 20000); e.dataset.lexKey = 'cb.' + b.id + '.' + f.id;
+    e.value = cbStr(vals[f.id], 20000); e.readOnly = !!(typeof lkAt === 'function' && lkAt(PID)); e.dataset.lexKey = 'cb.' + b.id + '.' + f.id;
     const put = () => cbSetVal(b.id, f.id, e.value);
     e.addEventListener('input', put); e.addEventListener('change', put);
     return {f, e};
@@ -26403,8 +26422,9 @@ function cbFill(id){
   };
   cbShell(b.name,
     patientName() || PID ? null : h('p', {class:'chips-hint'}, 'Спершу впишіть ПІБ пацієнта — без нього текст не збережеться.'),
+    areas.some(a=>a.e.readOnly) ? h('p', {class:'chips-hint'}, '🔒 Запис заблоковано: бланк можна лише переглянути й надрукувати.') : null,
     ...areas.map(a=>h('div', {class:'cb-field'}, h('b', {}, a.f.label), a.e,
-      h('button', {type:'button', class:'more lex-btn', 'data-cb':'phr', onclick:()=>{ lexLast = a.e; a.e.focus(); const key = a.e.dataset.lexKey;
+      h('button', {type:'button', class:'more lex-btn', 'data-cb':'phr', onclick:()=>{ if (a.e.readOnly){ toast('Запис заблоковано'); return; } lexLast = a.e; a.e.focus(); const key = a.e.dataset.lexKey;
         if (!document.getElementById('lexPanel')) lexOpen(key); else { lexKey = key; lexSel = null; if (lexRedraw) lexRedraw(); } }}, '≡ Фрази'))),
     h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', 'data-cb':'print', onclick:print}, 'Друкувати'), h('button', {type:'button', class:'btn', onclick:cbOpen}, 'До списку бланків')));
 }

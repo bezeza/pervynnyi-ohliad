@@ -40,7 +40,20 @@ function lkSet(on){
 }
 const lkToggle = () => { if (lkAt(PID)) toast('Запис уже заблоковано — кнопка «Розблокувати» вгорі форми'); else lkSet(true); };
 { const panels = document.getElementById('panels'); panels.before(lkBar); }
-{ const x0 = savePatient; savePatient = function(){ if (lkAt(PID)){ markSaved(true); return true; } return x0.apply(this, arguments); }; }
+/* дії поза формою, що переписали б її на екрані (а після розблокування зміни мовчки зникли б), під замком не виконуються */
+const lkStop = () => { if (!lkAt(PID)) return false; toast('Запис заблоковано — спершу розблокуйте його', 3000); return true; };
+const lkGuard = f => function(){ return lkStop() ? undefined : f.apply(this, arguments); };
+applyPreset = lkGuard(applyPreset); undoLast = lkGuard(undoLast); redoLast = lkGuard(redoLast); jfApply = lkGuard(jfApply);
+{ const n = document.getElementById('allNorm'); if (n) n.onclick = lkGuard(n.onclick); }
+{ const x0 = lexInsert; lexInsert = function(){ return lexLast && lexLast.closest('#panels') && lkStop() ? false : x0.apply(this, arguments); }; }
+/* журнали, призначення, результати: під замком не записуються — кажемо про це, а не мовчимо */
+{ const x0 = savePatient; let told = '';
+  savePatient = function(){
+    if (!lkAt(PID)) return x0.apply(this, arguments);
+    const was = loadStore()[PID].snap, sig = s => JSON.stringify([s.rx || [], s.res || [], s.diaries || []]), now = sig({rx:RX, res:RES, diaries:DIARIES});
+    if (now !== sig(was) && now !== told){ told = now; toast('Запис заблоковано — ця зміна не зберігається', 4000); }
+    markSaved(true); return true;
+  }; }
 { const x0 = delPatient; delPatient = function(id){ if (lkAt(id)){ toast('Запис заблоковано — спершу розблокуйте його'); return; } return x0.apply(this, arguments); }; }
 /* лист діагнозів відкривається й друкується, але під замком не змінюється — про це кажемо одразу */
 { const x0 = vdxSet; vdxSet = function(){ if (lkAt(PID)){ toast('Запис заблоковано — зміни в листі не зберігаються', 3500); return; } return x0.apply(this, arguments); }; }

@@ -78,7 +78,7 @@ function caseDialog(){
       h('div', {class:'ph'}, h('h2', {id:'caseT'}, 'Справа: хронологія'), h('button', {type:'button', class:'btn', onclick:close}, 'Закрити ✕')),
       link, body,
       h('div', {class:'acts2'},
-        h('button', {type:'button', class:'btn case-new', onclick:()=>{ if (caseNewAdmission()) close(); }, title:'Новий запис тієї ж людини: переноситься лише ПІБ, дата народження й стать'}, '＋ Нова госпіталізація'),
+        h('button', {type:'button', class:'btn case-new', onclick:()=>{ if (caseNewAdmission()) close(); }, title:'Новий запис тієї ж людини: переносяться ПІБ, дата народження, стать і лист уточнених діагнозів'}, '＋ Нова госпіталізація'),
         h('button', {type:'button', class:'btn', onclick:()=>{ close(); bfDialog(); }}, '📝 Дописати історію'),
         h('button', {type:'button', class:'btn case-epi', onclick:()=>{ close(); caseEpicrisis(); }, title:'Перейти до епікриза й заповнити порожні поля зі справи'}, '📄 Епікриз зі справи'),
         h('button', {type:'button', class:'btn', onclick:()=>{ close(); packDialog(); }}, '🖨 Друк історії'))));

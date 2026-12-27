@@ -2,6 +2,8 @@
    Пункти — лише з «Плану обстеження» програми (і те, що лікар додав сам). Частота рахується з планів збережених
    пацієнтів за 90 днів. Це не форма МОЗ. Вибраний список — localStorage, ключ po.reflist. */
 const RF_FMT = {a6:{t:'А6 — чотири на аркуші', n:4, max:22, blank:2}, a5:{t:'А5 — два на аркуші', n:2, max:40, blank:4}};
+/* скільки рядків займе пункт: на аркуші в один рядок вміщається близько 55 знаків; довгий свій пункт рахується за кілька */
+const rfLines = (list, dates) => list.reduce((n, t)=>n + Math.max(1, Math.ceil((t.length + (dates[t] ? 13 : 0)) / 55)), 0);
 const rfAll = () => F('dx.plan').opts.map(o=>g(O(o).t));
 function rfCount(){
   const n = {}, f = F('dx.plan'), since = Date.now() - 90 * 864e5;
@@ -73,9 +75,9 @@ function rfOpen(){
       h('div', {class:'acts2'}, fmt,
         h('button', {type:'button', class:'btn primary', 'data-rf':'print', onclick:()=>{
           const list = [...new Set([...rfTop(999), ...sel])].filter(t=>sel.has(t));
-          const extra = pat.checked ? rfCurrent().filter(t=>!sel.has(t)).length : 0, max = RF_FMT[fmt.value].max;
-          if (!list.length && !extra){ toast('Оберіть хоча б одне обстеження'); return; }
-          if (list.length + extra > max){ toast(`На такий формат вміщається ${max} пунктів — зніміть зайві або оберіть А5`, 5000); return; }
+          const extra = pat.checked ? rfCurrent().filter(t=>!sel.has(t)) : [], max = RF_FMT[fmt.value].max;
+          if (!list.length && !extra.length){ toast('Оберіть хоча б одне обстеження'); return; }
+          if (rfLines([...list, ...extra], dates) > max){ toast(`На такий формат вміщається ${max} рядків — зніміть зайві, скоротіть довгі пункти або оберіть А5`, 5000); return; }
           dlg.remove(); rfPrint(list, fmt.value, pat.checked, when.value, dates); }}, 'Друкувати'),
         h('button', {type:'button', class:'more', onclick:()=>{ sel.clear(); rfTop(RF_FMT[fmt.value].max).forEach(t=>sel.add(t)); rfSave([...sel]); draw(); }}, 'Зібрати за частотою заново'))));
   dlg.addEventListener('keydown', e=>{ if (e.key === 'Escape') dlg.remove(); });
