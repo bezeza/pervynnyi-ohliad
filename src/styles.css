@@ -2816,3 +2816,4 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 .tv-warn[hidden]{display:none}
 
 .lf-tag{margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-1);color:var(--muted);font-weight:400}
+.lf-v.lf-new .lf-tag{border-color:#2e7d4f;color:#2e7d4f}.lf-v.lf-gone{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}

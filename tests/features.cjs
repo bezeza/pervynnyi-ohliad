@@ -2683,6 +2683,15 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Дерево: свої шаблони окремою гілкою', [...tv.querySelectorAll('.lf-v')].some(b=>/Мій набір для тесту/.test(b.textContent)));
   tv.querySelector('[data-tv="tpl"]').click(); ok('Дерево: «Зберегти як шаблон» веде в «Мої шаблони»', tv.hidden && w.eval("TABS[active]===TPL"));
   w.eval("PRESETS.splice(PRESETS.findIndex(p=>p.key==='__tv'),1); tvSet(false); goTab('dyh'); clearAll(true)"); }
+// 0.9.3.227: що змінилось проти минулого щоденника
+{ w.eval("switchDoc('shch'); clearAll(true); DIARIES.length=0; lfOpen.clear(); tvSet(false)");
+  const sec=w.eval("(()=>{ const s=SECTIONS.find(s=>DSEC.includes(s.id) && s.fields.some(f=>f.type==='sel' && !f.wrapEl.hidden && f.opts.length>1)); goTab(s.id); tvSet(true); return s.id; })()");
+  const tv=doc.getElementById('treeView'), all=()=>{ tv.querySelector('[data-tv="expand"]').click(); return [...tv.querySelectorAll('.lf-v')]; };
+  ok('Щоденник: без попередніх записів позначок немає', all().length>0 && !tv.querySelector('.lf-tag') && tv.querySelector('[data-tv="like"]').hidden);
+  const first=all()[0]; first.click(); w.eval("DIARIES.push({dt:'', rec:'', html:'<p>запис</p>', data:diaryFields()})"); w.eval('tvDraw()');
+  ok('Щоденник: те саме, що минулого разу, без позначки', !tv.querySelector('.lf-new') && !tv.querySelector('.lf-gone') && !tv.querySelector('[data-tv="like"]').hidden);
+  all()[1].click(); ok('Щоденник: нове й зняте позначені', !!tv.querySelector('.lf-new') && /нове/.test(tv.textContent), sec);
+  w.eval("DIARIES.length=0; tvSet(false); switchDoc('ohl'); clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
