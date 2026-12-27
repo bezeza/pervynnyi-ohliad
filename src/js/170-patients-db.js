@@ -159,6 +159,6 @@ function exportCurrent(){
 }
 function exportAll(){
   const st = loadStore(); if (!Object.keys(st).length){ toast('Збережених пацієнтів немає'); return; }
-  const d = new Date(); downloadJSON({type:'po-patients', items:st}, `patsienty_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`)
+  const d = new Date(); downloadJSON({type:'po-patients', items:st, defs:bkDefs()}, `patsienty_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`)
     .then(ok=>{ if (ok){ try{ localStorage.setItem('po.backup', String(Date.now())); }catch(e){} renderToday(); } });
 }

@@ -2582,6 +2582,22 @@ ok('Ноутбук: верхній рядок може переноситись'
   const c=w.eval("(()=>{ PID=null; clearAll(true); document.getElementById('meta_pib').value='Тестова Людина Повторна'; savePatient(true); const old=PID; vdxSet([{d:'2026-12-01',x:'',mkh:'J18.1',t:'тест',kind:'',doc:''}]); savePatient(true); const ok=caseNewAdmission(); const a=vdxGet(), saved=JSON.parse(loadStore()[PID].snap.f.dx_vlist||'[]'); return JSON.stringify([ok, PID!==old, a.length, a[0]&&a[0].mkh, saved.length]); })()");
   ok('Аудит: нова госпіталізація переносить лист уточнених діагнозів', c==='[true,true,1,"J18.1",1]', c);
   w.eval(`saveStore(${keep}); PID=null; CASE.person=''; CASE.n=0; clearAll(true); document.getElementById('meta_pib').value=''`); }
+// 0.9.3.219: фрази, бланки й список обстежень у резервній копії
+{ const keys=['po.lexicon','po.myblanks','po.reflist']; keys.forEach(k=>w.localStorage.removeItem(k));
+  const r=JSON.parse(w.eval(`(()=>{ const a=[]; lexTree=[{t:'Моя гілка',c:[{t:'фраза',c:[]}]}]; lexSave(); cbStore([{id:'bk1',name:'Мій',fields:[{id:'f1',label:'П'}]}]); rfSave(['ЗАК']);
+    const d=bkDefs(); a.push(Object.keys(d).length, bkNames(d));
+    lexTree=[{t:'Інша',c:[]}]; lexSave(); cbStore([{id:'bk2',name:'Другий',fields:[{id:'f1',label:'П'}]}]); rfSave(['ЗАС']);
+    bkApply(d,false); a.push(lexTree.map(x=>x.t).join(), cbList().map(x=>x.id).join(), rfSaved().join(), bkApply(d,false));
+    bkApply(d,true); a.push(lexTree.map(x=>x.t).join(), cbList().map(x=>x.id).join(), rfSaved().join());
+    a.push(bkApply({'po.lexicon':'{','po.myblanks':'[null,{"id":"<x>"}]'},true), cbList().length);
+    return JSON.stringify(a); })()`));
+  ok('Копія: визначення потрапляють у копію', r[0]===3 && r[1]==='дерево фраз, свої бланки, список обстежень', JSON.stringify(r));
+  ok('Копія: відновлення додає відсутнє й не чіпає наявне, повторно нічого не дублює', r[2]==='Інша,Моя гілка' && r[3]==='bk2,bk1' && r[4]==='ЗАС' && r[5]==='', JSON.stringify(r));
+  ok('Копія: повна заміна бере з копії; зіпсовані дані не ламають', r[6]==='Моя гілка' && r[7]==='bk1' && r[8]==='ЗАК' && r[10]===0, JSON.stringify(r));
+  w.eval("lexTree=[{t:'з копії',c:[]}]; lexSave()"); let out=null; const dj=w.downloadJSON; w.__dj=o=>{ out=o; return Promise.resolve(true); };
+  const keep=w.eval('JSON.stringify(loadStore())'); w.eval("saveStore({x:{name:'Т',updated:Date.now(),snap:{f:{},c:{}}}}); const d0=downloadJSON; downloadJSON=window.__dj; try{ exportAll(); } finally { downloadJSON=d0; }");
+  ok('Копія: «Зберегти всіх у файл» кладе дерево фраз', !!out && /з копії/.test(out.defs && out.defs['po.lexicon'] || ''), out && JSON.stringify(out.defs));
+  w.eval(`saveStore(${keep}); lexTree=[]`); keys.forEach(k=>w.localStorage.removeItem(k)); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

@@ -125,7 +125,7 @@ async function pinRewriteAll(key, oldKey){
 { const bp = bakPut; bakPut = async function(reason){
     if (!PINC.key) return bp.apply(this, arguments);
     const st = loadStore(), n = Object.keys(st).length; if (!n) return null; const db = await bakOpen(); if (!db) return null;
-    const at = Date.now(), rec = {at, ver:VERSION, reason, n, encData:await encObj({type:'po-patients', app:VERSION, at, items:st})};
+    const at = Date.now(), rec = {at, ver:VERSION, reason, n, encData:await encObj({type:'po-patients', app:VERSION, at, items:st, defs:bkDefs()})};
     await bakTx(db, 'readwrite', os=>os.put(rec, 'b' + at));
     const L = await bakList(); if (L.length > BAKN) await bakTx(db, 'readwrite', os=>{ L.slice(BAKN).forEach(b=>os.delete('b' + b.at)); });
     return rec; };
