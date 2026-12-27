@@ -2400,7 +2400,7 @@ ok('Ноутбук: компактні правила для низького ш
 ok('Ноутбук: верхній рядок може переноситись', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.docbar{flex-wrap:wrap;align-items:center;')&&s.textContent.includes('.docbar .seg{flex:1 1 440px')));
 // 0.9.3.206: лексичний конструктор
 { w.eval('lexClose()'); w.eval('clearAll(true)'); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]');
-  const ta=w.eval("SECTIONS.flatMap(s=>s.fields).find(f=>f.type==='text'&&f.wrapEl&&f.el&&!f.el.closest('[hidden]')).el");
+  w.eval("switchDoc('ohl')"); const ta=w.eval("F('skarhy.cx').el"); for(let e=ta;e;e=e.parentElement) e.hidden=false;
   ok('Лексикон: кнопка «Фрази» під текстовим полем', !!ta.parentElement.closest('.f').querySelector('.lex-btn'));
   ta.value=''; ta.focus(); ta.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true})); w.eval('lexLast=document.activeElement'); w.eval('lexOpen()');
   const P=()=>doc.getElementById('lexPanel'), B=t=>[...P().querySelectorAll('button')].find(b=>b.textContent===t), put=(btn,text)=>{ P().querySelector('.lex-new').value=text; P().querySelector('[data-lex="'+btn+'"]').click(); };
