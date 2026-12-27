@@ -32,7 +32,7 @@ function chOpen(el, c){
   const f = dlg.querySelector('.ch-opt'); if (f) f.focus();
 }
 function chTry(el, e){
-  if (!el || !mpIsField(el) || !el.closest('#panels')) return;
+  if (!el || !mpIsField(el) || !el.closest(LEX_AREA)) return;
   const c = chAt(el, el.selectionStart); if (!c) return;
   e.preventDefault(); lexLast = el; chOpen(el, c);
 }

@@ -2723,6 +2723,12 @@ body.pop-ext .tn-card{display:none!important}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
+/* 0.9.3.217 · мої бланки */
+body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(--lex-w,320px)}}
+.cb-item{display:flex;gap:8px;align-items:center;margin:0 0 6px}.cb-name{flex:1;text-align:left;white-space:normal}
+.cb-field{display:flex;flex-direction:column;gap:3px;margin:0 0 8px}.cb-field textarea{width:100%;box-sizing:border-box}
+#cbDlg input[type=text]{width:100%;box-sizing:border-box;margin:0 0 5px}
+@media print{#print .cb-text{white-space:pre-wrap;overflow-wrap:anywhere}#print .cb-sign{margin-top:18px;white-space:pre-wrap}}
 /* 0.9.3.216 · замок запису */
 .lk-bar{position:sticky;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 10px;background:var(--surface)}
 .lk-bar[hidden]{display:none}body.lk-on #panels{opacity:.65}

@@ -3,6 +3,7 @@
    Клік по фразі вставляє її в поле, де стояв курсор. «#» — пропуск: Tab веде до наступного; незаповнений пропуск
    зупиняє перше натискання «Друк». Вузол: {t: текст, c: [підгілки]}. */
 const LEX_KEY = 'po.lexicon', LEX_MAX = 5000, LEX_DEPTH = 6;
+const LEX_AREA = '#panels, #cbDlg';   // де працюють пропуски, варіанти й дерево фраз
 const LEX_CHOICE = /\[[^\[\]]*\/\/\/[^\[\]]*\]/;   // «[а /// б]» — варіанти на вибір (742-text-choices.js)
 const LEX_GAP = new RegExp('#(?!\\d)|' + LEX_CHOICE.source);
 let lexLast = null, lexSel = null, lexEdit = false, lexClip = null;
@@ -89,7 +90,7 @@ function lexInsert(text){
   if (LEX_GAP.test(text)) lexSelectGap(el, a);
   return true;
 }
-document.addEventListener('focusin', e=>{ const t = e.target; if (!t || !mpIsField(t) || !t.closest('#panels')) return; lexLast = t;
+document.addEventListener('focusin', e=>{ const t = e.target; if (!t || !mpIsField(t) || !t.closest(LEX_AREA)) return; lexLast = t;
   const k = lexKeyOf(t); if (lexKey && k && k !== lexKey){ lexKey = k; lexSel = null; if (lexRedraw) lexRedraw(); } }, true);
 /* попередній (-1) або наступний (1) пропуск у полі, де стояв курсор */
 function lexGap(dir){
@@ -103,12 +104,12 @@ function lexGap(dir){
 }
 document.addEventListener('keydown', e=>{
   const t = e.target;
-  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest('#panels') && LEX_GAP.test(t.value)){
+  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest(LEX_AREA) && LEX_GAP.test(t.value)){
     // щойно обраний або наступний пропуск; якщо курсор уже за останнім — звичайний Tab
     const re = new RegExp(LEX_GAP.source, 'g'); re.lastIndex = t.selectionEnd;
     if (re.test(t.value)){ e.preventDefault(); lexSelectGap(t, t.selectionEnd); }
   }
-  if (e.key === 'Tab' && e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest('#panels') && LEX_GAP.test(t.value.slice(0, t.selectionStart))){ e.preventDefault(); lexLast = t; lexGap(-1); }
+  if (e.key === 'Tab' && e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest(LEX_AREA) && LEX_GAP.test(t.value.slice(0, t.selectionStart))){ e.preventDefault(); lexLast = t; lexGap(-1); }
   if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyL'){ e.preventDefault(); lexOpen(lexKeyOf(e.target) || lexKeyOf(lexLast)); }
 }, true);
 /* незаповнений пропуск: перше «Друк» (кнопка, Ctrl+P, меню) зупиняється з поясненням; копіювання лише попереджає */
@@ -178,7 +179,7 @@ function lexClose(){ const p = document.getElementById('lexPanel'); if (p) p.rem
 function lexOpen(key){
   if (document.getElementById('lexPanel')){ lexClose(); return; }
   lexKey = key || null; lexSel = null;
-  const ae = document.activeElement; if (ae && mpIsField(ae) && ae.closest('#panels')) lexLast = ae;
+  const ae = document.activeElement; if (ae && mpIsField(ae) && ae.closest(LEX_AREA)) lexLast = ae;
   const keep = e => e.preventDefault();   // клік по кнопці панелі не забирає курсор із поля
   const tree = h('div', {class:'lex-tree', role:'tree'});
   const inp = h('textarea', {rows:2, class:'lex-new', 'aria-label':'Текст фрази', placeholder:'Текст гілки або фрази; # — пропуск', maxlength:'1000'});

@@ -234,6 +234,7 @@
     "741-supplement.js",
     "742-text-choices.js",
     "743-verified-dx.js",
-    "744-record-lock.js"
+    "744-record-lock.js",
+    "745-custom-blanks.js"
  ]
 }
