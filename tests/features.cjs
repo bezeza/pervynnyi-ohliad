@@ -2380,11 +2380,12 @@ ok('Ноутбук: компактні правила для низького ш
 // 0.9.3.201: фокус у модальних вікнах
 { w.eval('jfOpen()'); const m=doc.querySelector('.jf-ov'), tab=sh=>doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',shiftKey:sh,bubbles:true,cancelable:true}));
   const btns=[...m.querySelectorAll('button:not([disabled]),textarea')]; btns[btns.length-1].focus(); tab(false); const a=doc.activeElement===btns[0];
-  tab(true); const b=doc.activeElement===btns[btns.length-1]; doc.body.focus(); doc.activeElement.blur(); tab(false); const c=m.contains(doc.activeElement); m.remove();
+  tab(true); const b=doc.activeElement===btns[btns.length-1]; doc.body.focus(); doc.activeElement.blur(); tab(false); const c=m.contains(doc.activeElement); m.jfClose();
   ok('Вікно: Tab ходить по колу й не виходить назовні', a&&b&&c, [a,b,c].join());
-  w.eval("restoreFromObj({type:'po-patients',items:{}},'тест')"); const had=!!doc.querySelector('.packsheet')&&doc.querySelector('.packsheet').contains(doc.activeElement);
+  const before=[...doc.querySelectorAll('.packsheet')];
+  w.eval("restoreFromObj({type:'po-patients',items:{}},'тест')"); const mine=[...doc.querySelectorAll('.packsheet')].find(x=>!before.includes(x)); const had=!!mine&&mine.contains(doc.activeElement);
   doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
-  ok('Відновлення: фокус у вікні, Escape закриває', had&&!doc.querySelector('.packsheet'), String(had)); }
+  ok('Відновлення: фокус у вікні, Escape закриває', had&&!mine.isConnected, JSON.stringify([had,!!mine&&mine.isConnected,before.map(x=>x.className)])); }
 // 0.9.3.202: шапка друку кожного документа — без «undefined»
 { const bad=w.eval(`(()=>{ const bad=[], keep=DOC, m=MODE; for(const md of ['hosp','amb']){ MODE=md; for(const d of ALLDOCS.concat('f066')){ DOC=d; const H=formHeader(); if(/undefined|null|NaN/.test([].concat(H.left,H.right,H.card,H.pat).join(' '))) bad.push(md+':'+d+' '+H.card); } } DOC=keep; MODE=m; return bad.join(' | '); })()`);
   ok('Шапка друку: назва форми є в кожному документі', !bad, bad); }

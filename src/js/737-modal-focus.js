@@ -10,7 +10,7 @@ function modalFocusable(m){
 }
 document.addEventListener('keydown', e=>{
   const m = topModal(); if (!m) return;
-  if (e.key === 'Escape' && m.matches('.packsheet:not(.cmdk)') && !e.defaultPrevented){
+  if (e.key === 'Escape' && m.matches('.packsheet:not(.cmdk)')){
     const b = m.querySelector('.nshead button'); if (b){ e.preventDefault(); b.click(); } return;
   }
   if (e.key !== 'Tab') return;

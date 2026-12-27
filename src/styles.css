@@ -2697,3 +2697,7 @@ body.pop-ext .tn-card{display:none!important}
 :where(.ui-ios) .chip.q[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);border-style:solid;color:var(--on-accent)}
 /* дрібні кнопки на сенсорному екрані — не нижчі за 32 px */
 @media (pointer:coarse){ .chip.s,.stab,.btn.sm,.more{min-height:32px} }
+/* аудит, коло 7: контраст дрібних попереджень і позначок (було 2,4–4,1 : 1) */
+.badge.warn,.vmark.v-draft,.vmark.v-changed,.rxs-held{color:color-mix(in srgb,var(--flag) 76%,var(--ink))}
+.phst-ok{color:color-mix(in srgb,var(--ok) 76%,var(--ink))!important}
+.hosp-ind.warn{color:#a83c00}
