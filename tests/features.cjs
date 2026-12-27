@@ -2398,6 +2398,32 @@ ok('Ноутбук: компактні правила для низького ш
   ok('Пам’ятка: лише ліки, без NEWS2 і приміток для лікаря', t==='1) Кларитроміцин — 500 мг всередину 2 рази на день, 5 днів;\n2) Парацетамол — 500 мг всередину за потреби (при температурі понад 38,5 °C або болю; не частіше ніж раз на 6 годин; не більше 4 г на добу)', JSON.stringify(t)); }
 // 0.9.3.205: верхній рядок на ноутбуці переноситься, коли не вміщається (накладання перевірено в браузері)
 ok('Ноутбук: верхній рядок може переноситись', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.docbar{flex-wrap:wrap;align-items:center;')&&s.textContent.includes('.docbar .seg{flex:1 1 440px')));
+// 0.9.3.206: лексичний конструктор
+{ w.eval('lexClose()'); w.eval('clearAll(true)'); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]');
+  w.eval("switchDoc('ohl')"); const ta=w.eval("F('skarhy.cx').el"); for(let e=ta;e;e=e.parentElement) e.hidden=false;
+  ok('Лексикон: кнопка «Фрази» під текстовим полем', !!ta.parentElement.closest('.f').querySelector('.lex-btn'));
+  ta.value=''; ta.focus(); ta.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true})); w.eval('lexLast=document.activeElement'); w.eval('lexOpen()');
+  const P=()=>doc.getElementById('lexPanel'), B=t=>[...P().querySelectorAll('button')].find(b=>b.textContent===t), put=(btn,text)=>{ P().querySelector('.lex-new').value=text; P().querySelector('[data-lex="'+btn+'"]').click(); };
+  ok('Лексикон: спочатку порожній', w.eval('lexTree.length')===0 && P().textContent.includes('Дерево порожнє'));
+  P().querySelector('[data-lex="edit"]').click(); put('add','Щитоподібна залоза'); put('child','Права частка: # мм, об’єм # см³'); put('child','<img src=x onerror=alert(1)>');
+  P().querySelector('[data-lex="edit"]').click(); const leaf=[...P().querySelectorAll('.lex-t')];
+  ok('Лексикон: дерево з підгілками, HTML лишається текстом', leaf.length===3 && !P().querySelector('img') && JSON.parse(w.localStorage.getItem('po.lexicon'))[0].c.length===2, leaf.length);
+  leaf[1].click(); const sel=()=>ta.value.slice(ta.selectionStart,ta.selectionEnd)+'@'+ta.selectionStart;
+  const s1=sel(); const tab=()=>{ const e=new w.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}); ta.dispatchEvent(e); return e.defaultPrevented; };
+  ta.setRangeText('12',ta.selectionStart,ta.selectionEnd,'end'); const t1=tab(), s2=sel(); ta.setRangeText('7',ta.selectionStart,ta.selectionEnd,'end'); const t2=tab();
+  ok('Лексикон: вставка і Tab по пропусках #', s1.startsWith('#@') && t1 && s2.startsWith('#@') && !t2 && ta.value==='Права частка: 12 мм, об’єм 7 см³', JSON.stringify([s1,t1,s2,t2,ta.value]));
+  ta.setSelectionRange(ta.value.length,ta.value.length); B(';').click(); leaf[1].click(); ok('Лексикон: знаки без зайвого пробілу, друга фраза через пробіл', ta.value.includes('см³; Права частка: # мм'), ta.value);
+  w.eval('update()'); const pb=doc.getElementById('printBtn'); let printed=0; const h=()=>printed++; pb.addEventListener('click',h); const op=pb.onclick; pb.onclick=null; pb.click(); const first=printed; pb.click(); pb.removeEventListener('click',h); pb.onclick=op;
+  ok('Лексикон: незаповнений пропуск зупиняє перший друк', doc.getElementById('out').textContent.includes('#') ? first===0 && printed===1 : false, [first,printed].join());
+  ok('Лексикон: чужий файл відхиляється, свій додається', w.eval("lexImport('{\"a\":1}')")===-1 && w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'Нирки',c:[{t:'без змін'},{bad:1}]}]}))`)===2);
+  P().querySelector('[data-lex="edit"]').click(); const n0=w.eval('lexTree.length'); [...P().querySelectorAll('.lex-t')].pop().click(); B('Вирізати').click(); const n1=w.eval('lexTree.length'); B('Вставити копію').click();
+  ok('Лексикон: вирізати і вставити повертає гілку', n1===n0-1 && w.eval('lexTree.length')===n0, [n0,n1].join());
+  P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); 
+  { w.eval('lexTree=[]'); const n=w.eval('lexAddTemplates()'); const t=w.eval('JSON.stringify(lexTree)'), j=JSON.parse(t);
+    ok('Лексикон: гілки за спеціальностями з заготовок', n===6 && j.map(x=>x.t).includes('Неврологія') && j[0].c.some(p=>p.c.some(s=>s.t==='Скарги')) && w.eval('lexAddTemplates()')===0 && !/undefined|\[object/.test(t), n);
+    ok('Лексикон: ширина панелі обмежена й запам’ятовується', w.eval('lexSetWidth(50,true)')===220 && w.localStorage.getItem('po.lexwidth')==='220' && doc.documentElement.style.getPropertyValue('--lex-w')==='220px');
+    w.localStorage.removeItem('po.lexwidth'); doc.documentElement.style.removeProperty('--lex-w'); }
+  w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
 // 0.9.3.208: попередження про вік і вагітність
 { const run=(s,dob,preg,key)=>w.eval(`(()=>{ clearAll(); document.querySelector('#sexSeg [data-sex="${s}"]').click(); const m=document.getElementById('meta_dob'); m.value='${dob}'; m.dispatchEvent(new Event('input')); m.dispatchEvent(new Event('change')); applyPreset(PRESETS.find(p=>p.key==='${key}'), HV.cards[PRESETS.findIndex(p=>p.key==='${key}')]); const f=F('vitae.preg'); f.el.value='${preg}'; f.el.dispatchEvent(new Event('change')); update(); return rxWarnings().map(x=>x.t).join(' | '); })()`);
   const child=run('m','2020-05-05','','pneu'), adult=run('m','1980-05-05','','pneu');

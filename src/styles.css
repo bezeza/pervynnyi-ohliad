@@ -2701,3 +2701,21 @@ body.pop-ext .tn-card{display:none!important}
 .badge.warn,.vmark.v-draft,.vmark.v-changed,.rxs-held{color:color-mix(in srgb,var(--flag) 76%,var(--ink))}
 .phst-ok{color:color-mix(in srgb,var(--ok) 76%,var(--ink))!important}
 .hosp-ind.warn{color:#a83c00}
+/* 0.9.3.206 · лексичний конструктор */
+.lex{position:fixed;left:0;top:0;bottom:0;width:min(var(--lex-w,320px),calc(100vw - 40px));display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--ink);border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.18);padding:10px;box-sizing:border-box;z-index:60}
+@media (min-width:1100px){body.lex-on{padding-left:var(--lex-w,320px)}}
+.lex-grip{position:absolute;top:0;bottom:0;right:-3px;width:8px;cursor:col-resize;touch-action:none}.lex-grip:hover,.lex-grip:focus-visible{background:var(--accent);opacity:.35}
+.lex-h{display:flex;gap:6px;align-items:center}.lex-h b{margin-right:auto}
+.lex-tree{flex:1;overflow:auto;min-height:80px}
+.lex-c{margin-left:14px}
+.lex-r{display:flex;align-items:flex-start;gap:2px}
+.lex-tw,.lex-t,.lex-ins{border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-2);cursor:pointer;padding:5px 6px;border-radius:var(--r-xs)}
+.lex-tw{flex:0 0 22px;color:var(--muted)}
+.lex-t{flex:1;text-align:left;white-space:pre-wrap}.lex-t.br{font-weight:600}
+.lex-t:hover,.lex-ins:hover{background:var(--accent-soft)}
+.lex-t.sel{outline:2px solid var(--accent)}
+.lex-punct,.lex-tools{display:flex;flex-wrap:wrap;gap:4px}
+.lex-tools[hidden]{display:none}
+.lex-new{width:100%;box-sizing:border-box}
+.lex-btn{align-self:flex-start;margin-top:4px}
+@media print{.lex,.lex-btn{display:none!important}}
