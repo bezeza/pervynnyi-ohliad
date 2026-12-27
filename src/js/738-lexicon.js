@@ -259,7 +259,7 @@ function lexOpen(key){
   const where = h('div', {class:'lex-where'});
   function row(n){
     const kids = n.c.length > 0, open = lexOpenSet.has(n);
-    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? (open ? '▾' : '▸') : '·');
+    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? lexBox(open) : lexBox());
     const name = h('button', {type:'button', class:'lex-t' + (kids ? ' br' : '') + (lexSel === n && lexEdit ? ' sel' : ''), onmousedown:keep, onclick:()=>{
       if (lexEdit){ lexSel = n; inp.value = n.t; draw(); return; }
       if (kids){ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); } else lexInsert(g(n.t));
@@ -270,10 +270,12 @@ function lexOpen(key){
   function draw(){
     edit.setAttribute('aria-pressed', lexEdit ? 'true' : 'false');
     tools.hidden = !lexEdit;
-    tree.innerHTML = ''; where.innerHTML = '';
+    const top = tree.scrollTop; tree.innerHTML = ''; where.innerHTML = '';
     const fieldKey = lexKey || lexKeyOf(lexLast);
-    if (fieldKey) where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'own', 'aria-pressed':lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexKey = fieldKey; lexSel = null; draw(); }}, 'Дерево поля'),
-      h('button', {type:'button', class:'btn sm', 'data-lex':'all', 'aria-pressed':lexKey ? 'false' : 'true', onmousedown:keep, onclick:()=>{ lexKey = null; lexSel = null; draw(); }}, 'Загальне'));
+    if (fieldKey) where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'own', 'aria-pressed':!lexFull && lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexFull = false; lexKey = fieldKey; lexSel = null; draw(); }}, 'Дерево поля'));
+    where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'all', 'aria-pressed':!lexFull && !lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexFull = false; lexKey = null; lexSel = null; draw(); }}, 'Загальне'),
+      h('button', {type:'button', class:'btn sm', 'data-lex':'full', 'aria-pressed':lexFull ? 'true' : 'false', title:'Увесь огляд деревом: етап → розділ → пункт → варіант', onmousedown:keep, onclick:()=>{ lexFull = true; lexEdit = false; lexSel = null; draw(); }}, 'Повне'));
+    edit.hidden = punct.hidden = lexFull; if (lexFull){ tools.hidden = true; lexFullDraw(tree, draw, keep); tree.scrollTop = top; return; }
     if (lexKey){
       tree.append(h('div', {class:'lex-top'}, lexFieldTitle(lexKey)));
       if (!view().length){

@@ -2780,3 +2780,11 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
   body.grpview #tabs .tgrp.gt-off{display:none}
 }
 @media print{.gtabs{display:none!important}}
+
+/* дерево з «+ / −» і лініями */
+.lex-box{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid var(--muted);border-radius:2px;background:var(--surface);font:700 12px/1 var(--f-ui);color:var(--ink)}
+.lex-box.leaf{border:0;width:11px;height:0;border-top:1px dotted var(--muted);border-radius:0;background:none}
+.lex-tree .lex-c{margin-left:10px;padding-left:6px;border-left:1px dotted var(--muted)}
+.lex-all{display:flex;gap:4px;margin:2px 0 6px}
+.lex-t.lf-v.on{color:var(--accent);font-weight:600}
+.lf-n{color:var(--accent);font-weight:600}
