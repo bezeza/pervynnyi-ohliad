@@ -2373,9 +2373,9 @@ ok('MED-003: цефтріаксон при менінгіті — тривалі
 ok('Ноутбук: компактні правила для низького широкого екрана', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('@media (min-width:1300px) and (max-height:850px)')));
 // 0.9.3.200: аудит інтерфейсу
 { const keep=w.eval('JSON.stringify(RX)');
-  w.eval("RX=[{id:1,drug:'Режим палатний',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'2 р/д',days:3,note:''}]");
+  w.eval("RX=[{id:1,drug:'Натрію хлорид',dose:'',route:'',freq:'',days:'',note:''},{id:2,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'2 р/д',days:3,note:''}]");
   const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
-  ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Режим палатний;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
+  ok('Пам’ятка: без порожнього тире', t.split('\n')[0]==='1) Натрію хлорид;'&&t.includes('2) Парацетамол — 500 мг всередину 2 рази на день, 3 дні'), t);
   ok('Натиснута швидка кнопка має фон', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.chip.q[aria-pressed="true"]{background:var(--accent)'))); }
 // 0.9.3.201: фокус у модальних вікнах
 { w.eval('jfOpen()'); const m=doc.querySelector('.jf-ov'), tab=sh=>doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Tab',shiftKey:sh,bubbles:true,cancelable:true}));
