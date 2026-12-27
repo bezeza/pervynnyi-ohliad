@@ -2648,6 +2648,25 @@ ok('Ноутбук: верхній рядок може переноситись'
   w.eval("goTab('set')"); ok('Дерево-режим: налаштування відкриваються як завжди', tv.hidden && !doc.body.classList.contains('treeview'));
   w.eval("goTab('dyh'); searchItems().find(x=>x.k!=='Дія'&&x.k!=='Розділ'&&x.k!=='Хвороба').go()"); ok('Дерево-режим: перехід із пошуку веде у форму', tv.hidden && w.eval('tvOn')===false && w.eval("localStorage.getItem('po.view')")==='tree');
   w.eval("tvSet(false); clearAll(true)"); }
+// 0.9.3.224: дерево — цифри, свої варіанти, клавіатура, правка тексту
+{ w.eval("switchDoc('ohl'); clearAll(true); lexTree=[]; lfOpen.clear(); tvSet(false); goTab('dyh'); tvSet(true)");
+  const tv=doc.getElementById('treeView'), Br=t=>[...tv.querySelectorAll('.lex-t.br')].find(b=>b.textContent.replace(/ · \d+$/,'')===t), key=(el,k)=>el.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}));
+  Br('Цифри і свої слова').click(); const num=tv.querySelector('.tv-fields input[inputmode="decimal"]'); num.value='22'; num.dispatchEvent(new w.Event('input',{bubbles:true}));
+  ok('Дерево: цифри вписуються в дереві й потрапляють у текст', /22/.test(out()) && /22/.test(tv.querySelector('.tv-text').textContent), out().slice(-80));
+  Br('Перкусія').click(); tv.querySelector('[data-tv="own"]').click(); const own=tv.querySelector('.tv-own'); own.value='власна фраза перкусії'; key(own,'Enter');
+  const leaf=()=>[...tv.querySelectorAll('.lf-v')].find(b=>/власна фраза перкусії|переписана фраза/.test(b.textContent));
+  ok('Дерево: свій варіант лишається в гілці й зберігається', !!leaf() && /власна фраза перкусії/.test(w.eval("localStorage.getItem('po.lexicon')")));
+  leaf().click(); ok('Дерево: свій варіант потрапляє в текст', /власна фраза перкусії/i.test(out()) && leaf().textContent.startsWith('☑'));
+  leaf().click(); ok('Дерево: другий клік прибирає', !/власна фраза/i.test(out()));
+  tv.querySelector('[data-tv="ren"]').click(); const r=tv.querySelector('.tv-own'); r.value='переписана фраза'; key(r,'Enter'); ok('Дерево: свій варіант можна переписати', /переписана фраза/.test(leaf().textContent));
+  tv.querySelector('[data-tv="del"]').click(); tv.querySelector('[data-tv="del"]').click(); ok('Дерево: видалення — двома натисканнями', !leaf());
+  { const b=Br('Перкусія'); b.focus(); key(b,'ArrowLeft'); ok('Дерево: ← згортає гілку', Br('Перкусія').closest('.lex-n').getAttribute('aria-expanded')==='false');
+    key(doc.activeElement,'ArrowRight'); ok('Дерево: → розкриває, фокус лишається', Br('Перкусія').closest('.lex-n').getAttribute('aria-expanded')==='true' && doc.activeElement===Br('Перкусія'));
+    key(doc.activeElement,'ArrowDown'); ok('Дерево: ↓ переходить до наступного рядка', doc.activeElement.classList.contains('lf-v')); }
+  const tx=tv.querySelector('.tv-text'); tx.focus(); tx.insertAdjacentHTML('beforeend','<p>дописано вручну</p>'); tx.dispatchEvent(new w.Event('input',{bubbles:true}));
+  ok('Дерево: правка готового тексту йде в документ і про це сказано', /дописано вручну/.test(out()) && !tv.querySelector('.tv-warn').hidden);
+  tv.querySelector('[data-tv="regen"]').click(); ok('Дерево: «Оновити з форми» повертає', !/дописано вручну/.test(out()) && tv.querySelector('.tv-warn').hidden);
+  w.eval("tvSet(false); lexTree=[]; lexSave(); clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
