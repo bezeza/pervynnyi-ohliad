@@ -251,10 +251,10 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
    const ex=w.eval("(()=>{ show(TABS.findIndex(t=>t.id==='dyh')); const f=F('dyh.hr'); mark(f.el,f); const n=f.currentLabel && !f.currentLabel.hidden ? f.currentLabel : f.el.nextElementSibling.querySelector('[aria-pressed=true]'); return [f.el.title, n ? 1 : 0, n && n.textContent] })()");   // з 0.9.3.135 варіанти 1–6 хрипів — кнопки (повний текст), 7–10 — у .selfull.resp-current
    ok('Довгий вибраний варіант видно повністю під списком', !!ex[1] && /вологі дрібнопухирчасті хрипи/.test(ex[2]) && ex[0]===ex[2], JSON.stringify(ex)); }
    { const f=w.eval("F('ssc.shum')"); w.eval("(()=>{ const f=F('ssc.shum'); f.el.value='1'; f.el.dispatchEvent(new Event('change')); })()");
-     const m=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.textContent).join('|');
+     const m=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.lastElementChild.textContent).join('|');
      ok('Змінене в тексті підсвічено саме тими словами, що змінились', /Систолічний шум на верхівці/.test(m) && m.length<60, m);
      w.eval("(()=>{ const f=F('ssc.shum'); f.el.value='2'; f.el.dispatchEvent(new Event('change')); })()");
-     const m2=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.textContent).join('|');
+     const m2=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.lastElementChild.textContent).join('|');
      ok('Зміна частини фрази — підсвічено лише нову частину', m2==='над аортою.', m2); }
  // 0.9.3.9 бланк на весь аркуш А4, записи щоденника по місцях
  { doc.querySelector('[data-mode="hosp"]').click(); ap('pneu'); w.eval("BLANK=true; BLP.fill=true; BLP.all=false; BLP.dn=2; BLP.doff=0; switchDoc('ohl'); PAPER=true; renderPaper()");
@@ -2467,6 +2467,11 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Лист обстежень: А5 з пацієнтом і відміченим планом; без позначки — без ПІБ', two==='2,true,1,false', two);
   ok('Лист обстежень: дата обстеження друкується на кожній копії', [...P.querySelectorAll('.rf-when')].length===4 && [...P.querySelectorAll('.rf-when')].every(x=>x.textContent.includes('15.01.2027')), P.querySelector('.rf-when') && P.querySelector('.rf-when').textContent);
   ok('Лист обстежень: без дати рядок лишається порожнім', w.eval("rfSheet(rfTop(3),'a6',false).querySelector('.rf-when').textContent.trim()")==='Обстеження на');
+  { w.localStorage.removeItem('po.reflist'); w.eval('rfOpen()'); const rows=[...D().querySelectorAll('.rf-row')], nm=r=>r.querySelector('label').textContent.trim().replace(/ \(\d+\)$/,'');
+    const put=(n,v)=>{ const d=rows.find(r=>nm(r)===n).querySelector('.rf-own-date'); d.value=v; d.dispatchEvent(new w.Event('change')); };
+    put('ЕхоКГ','2026-12-17'); put('ЗАК','2026-12-12'); D().querySelector('[data-rf="print"]').click();
+    const li=[...P.querySelectorAll('.rf-card:first-child li')].filter(x=>x.querySelector('.rf-date')).map(x=>x.lastElementChild.textContent).join('|');
+    ok('Лист обстежень: окремі дати біля своїх обстежень (ЗАК 12.12, ЕхоКГ 17.12)', li==='ЗАК — 12.12.2026|ЕхоКГ — 17.12.2026', li); }
   ok('Лист обстежень: вибір пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.reflist'));
   w.print=p0; w.localStorage.removeItem('po.reflist'); w.eval("document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''; clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
