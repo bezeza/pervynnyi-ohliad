@@ -2396,6 +2396,8 @@ ok('Ноутбук: компактні правила для низького ш
     {id:4,drug:'Парацетамол',dose:'500 мг',route:'per os',freq:'за потреби',days:'',note:'при t > 38,5 °C або болю; не частіше ніж кожні 6 год, не більше 4 г/добу; доза за КК'}]`);
   const t=w.eval('pamMeds()'); w.eval(`RX=${keep}`);
   ok('Пам’ятка: лише ліки, без NEWS2 і приміток для лікаря', t==='1) Кларитроміцин — 500 мг всередину 2 рази на день, 5 днів;\n2) Парацетамол — 500 мг всередину за потреби (при температурі понад 38,5 °C або болю; не частіше ніж раз на 6 годин; не більше 4 г на добу)', JSON.stringify(t)); }
+// 0.9.3.205: верхній рядок на ноутбуці переноситься, коли не вміщається (накладання перевірено в браузері)
+ok('Ноутбук: верхній рядок може переноситись', [...doc.querySelectorAll('style')].some(s=>s.textContent.includes('.docbar{flex-wrap:wrap;align-items:center;')&&s.textContent.includes('.docbar .seg{flex:1 1 440px')));
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

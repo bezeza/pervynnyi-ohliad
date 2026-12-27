@@ -2683,8 +2683,8 @@ body.pop-ext .tn-card{display:none!important}
 .jf-err{color:var(--danger,#b3261e)}
 /* 0.9.3.199: ноутбук (низький широкий екран) — документи й дії в один рядок, компактна картка пацієнта в меню */
 @media (min-width:1300px) and (max-height:850px){
-  :root:not(.touch) .docbar{flex-wrap:nowrap;align-items:center;padding-top:6px;padding-bottom:6px}
-  :root:not(.touch) .docbar .seg{flex:1 1 auto;min-width:0}
+  :root:not(.touch) .docbar{flex-wrap:wrap;align-items:center;padding-top:6px;padding-bottom:6px}
+  :root:not(.touch) .docbar .seg{flex:1 1 440px;min-width:0;flex-wrap:wrap}   /* 0.9.3.205: не вміщається (відкрита панель «Текст») — переносимо, а не налізаємо */
   :root:not(.touch) .docbar .seg button{padding:6px 8px;white-space:nowrap;font-size:var(--fs-2)}
   :root:not(.touch) .docbar #docMore{flex:0 1 170px!important}
   :root:not(.touch) .docbar>.btn,:root:not(.touch) .docbar .mkdoc>.btn{font-size:var(--fs-2);white-space:nowrap}
