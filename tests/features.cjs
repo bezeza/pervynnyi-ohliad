@@ -251,10 +251,10 @@ const rx=()=>w.eval("RX.map(i=>i.drug).join(', ')");
    const ex=w.eval("(()=>{ show(TABS.findIndex(t=>t.id==='dyh')); const f=F('dyh.hr'); mark(f.el,f); const n=f.currentLabel && !f.currentLabel.hidden ? f.currentLabel : f.el.nextElementSibling.querySelector('[aria-pressed=true]'); return [f.el.title, n ? 1 : 0, n && n.textContent] })()");   // з 0.9.3.135 варіанти 1–6 хрипів — кнопки (повний текст), 7–10 — у .selfull.resp-current
    ok('Довгий вибраний варіант видно повністю під списком', !!ex[1] && /вологі дрібнопухирчасті хрипи/.test(ex[2]) && ex[0]===ex[2], JSON.stringify(ex)); }
    { const f=w.eval("F('ssc.shum')"); w.eval("(()=>{ const f=F('ssc.shum'); f.el.value='1'; f.el.dispatchEvent(new Event('change')); })()");
-     const m=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.lastElementChild.textContent).join('|');
+     const m=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.textContent).join('|');
      ok('Змінене в тексті підсвічено саме тими словами, що змінились', /Систолічний шум на верхівці/.test(m) && m.length<60, m);
      w.eval("(()=>{ const f=F('ssc.shum'); f.el.value='2'; f.el.dispatchEvent(new Event('change')); })()");
-     const m2=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.lastElementChild.textContent).join('|');
+     const m2=[...doc.querySelectorAll('#out mark.chg')].map(x=>x.textContent).join('|');
      ok('Зміна частини фрази — підсвічено лише нову частину', m2==='над аортою.', m2); }
  // 0.9.3.9 бланк на весь аркуш А4, записи щоденника по місцях
  { doc.querySelector('[data-mode="hosp"]').click(); ap('pneu'); w.eval("BLANK=true; BLP.fill=true; BLP.all=false; BLP.dn=2; BLP.doff=0; switchDoc('ohl'); PAPER=true; renderPaper()");
