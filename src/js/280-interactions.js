@@ -17,6 +17,13 @@ const DCLS = {
   macro:['Кларитроміцин','Азитроміцин'],
   sulf:['Ко-тримоксазол']
 };
+const PREG_AVOID = ['Аторвастатин','Розувастатин','Симвастатин','Доксициклін','Варфарин','Метотрексат','Вальпроєва кислота','Дапагліфлозин','Емпагліфлозин','Аміодарон','Лозартан','Кандесартан','Телмісартан','Еналаприл','Декскетопрофен','Мелоксикам','Німесулід','Ацетилсаліцилова кислота'];
+function isPregnant(){
+  if (sex !== 'f') return false;
+  const f = F('vitae.preg'); if (f && f.el.value !== '') return true;
+  const x = F('vitae.vx'); const t = x && x.el ? x.el.value : '';
+  return /(^|[^а-яіїєґ’'])вагітна(?![а-яіїєґ])|вагітність\s*,?\s*\d/i.test(t) && !/не\s+вагітна/i.test(t);
+}
 const inC = (list, c) => list.filter(d=>DCLS[c].includes(d));
 function rxWarnings(){
   const d = todayISO(), act = RXF().filter(it=>!it.stop || it.stop > d).map(it=>it.drug), W = [];
@@ -52,6 +59,14 @@ function rxWarnings(){
     hit(/макролід|кларитром|азитром/, 'macro', 'макроліди');
     hit(/сульфан|бісептол|ко-тримокс/, 'sulf', 'сульфаніламіди');
     act.forEach(dn=>{ const w = dn.toLowerCase().split(/[\/ ]/)[0]; if (w.length > 4 && al.includes(w.slice(0, 6)) && !W.some(x=>x.t.includes(dn))) W.push({c:'bad', t:`В анамнезі алергія на «${dn}»!`}); });
+  }
+  // вік і вагітність: лише попередження, дози та схеми не змінюються (перелік затверджує лікар)
+  const age = num(mv('age'));
+  if (act.length && age < 18) W.push({c:'bad', t:`Пацієнтові менше 18 років: дози в заготовках розраховані на дорослих — перевірте кожен препарат і дозу за віком і масою тіла.`});
+  if (isPregnant()){
+    const x = act.filter(n=>PREG_AVOID.includes(n) || inC([n], 'raas').length || inC([n], 'nsaid').length || inC([n], 'fq').length || inC([n], 'doac').length || inC([n], 'sulf').length || inC([n], 'ksp').length);
+    if (x.length) W.push({c:'bad', t:`Вагітність: ${x.join(', ')} — протипоказані або потребують окремого рішення.`});
+    if (act.length) W.push({c:'warn', t:'Вагітність: перелік попереджень неповний — перевірте кожен препарат за інструкцією.'});
   }
   return W;
 }
