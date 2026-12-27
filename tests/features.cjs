@@ -2608,6 +2608,19 @@ ok('Ноутбук: верхній рядок може переноситись'
     w.eval("lexTree=[{t:'Поле',f:'skarhy.cx',c:[{t:'моя фраза',c:[]}]}]"); w.eval("lexFill('skarhy.cx')"); const n1=w.eval('lexTotal()'); w.eval("lexFill('skarhy.cx')");
     ok('Дерево: доповнення не чіпає свої фрази й не дублює', w.eval("lexRootOf('skarhy.cx').c[0].t")==='моя фраза' && w.eval('lexTotal()')===n1 && w.eval("lexMissing('skarhy.cx').length")===0, n1); w.eval('lexTree=[]'); }
   ok('Фрази: є в пошуку Ctrl+K', w.eval("searchItems().some(x=>/лексичний конструктор/.test(x.t))")); }
+// 0.9.3.221: чотири вкладки і пошук
+{ w.eval("switchDoc('ohl'); oneSecSet(false); clearAll(true); goTab('zah')"); const bar=doc.getElementById('gtabs');
+  ok('Вкладки: чотири етапи над формою', [...bar.querySelectorAll('button')].map(b=>b.textContent).join('|')==='Пацієнт|Анамнез|Огляд|Висновок', bar.textContent);
+  const vis=()=>w.eval("TABS.filter(t=>!t.panel.hidden).map(t=>t.id).join()"); const tabBtn=n=>[...bar.querySelectorAll('button')].find(b=>b.textContent===n);
+  tabBtn('Огляд').click(); const exam=vis(); ok('Вкладки: «Огляд» — усі системи на одній сторінці, інших розділів немає', /zah/.test(exam) && /dyh/.test(exam) && /ssc/.test(exam) && !/skarhy|dx/.test(exam), exam);
+  ok('Вкладки: у змісті ліворуч лише поточний етап та інструменти', [...doc.querySelectorAll('#tabs .tgrp:not(.gt-off) .tgl')].map(e=>e.textContent).join()==='Огляд,Інструменти');
+  w.eval("goTab('morbi')"); ok('Вкладки: перехід до розділу відкриває його вкладку', /skarhy/.test(vis()) && !/dyh/.test(vis()) && tabBtn('Анамнез').getAttribute('aria-pressed')==='true', vis());
+  w.eval("goTab('set')"); ok('Вкладки: «Інструменти» — окремим екраном', vis()==='set', vis());
+  w.eval("oneSecSet(false); goTab('zah')"); ok('Вкладки: «По одному» повертає як було', vis()==='zah' && !doc.body.classList.contains('grpview') && !doc.querySelector('#tabs .gt-off'), vis());
+  { w.eval("switchDoc('ohl'); goTab('zah'); F('skarhy.c').wrapEl.classList.remove('si-open'); searchItems().find(x=>x.t==='задишку у спокої').go()"); await new Promise(r=>w.setTimeout(r,200));
+    ok('Пошук: кнопка скарг зі згорнутого списку розкривається', w.eval("F('skarhy.c').wrapEl.classList.contains('si-open')") || !w.eval("F('skarhy.c').wrapEl.querySelector('.cg')"), w.eval("JSON.stringify([searchItems().filter(x=>x.t==='задишку у спокої').map(x=>x.k+'/'+x.s), F('skarhy.c').wrapEl.className, F('skarhy.c').chips.length, TABS[active].id])")); }
+  const find=q=>w.eval(`searchItems().filter(x=>((x.t||'')+' '+(x.s||'')+' '+x.k).toLowerCase().includes('${q}')).length`);
+  ok('Пошук: ЕКГ, резервна копія, лікарняний, варіанти кнопок', find('екг')>0 && find('резервна копія')>0 && find('лікарняний')>0 && find('задишк')>0, [find('екг'),find('резервна копія'),find('лікарняний'),find('задишк')].join()); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
