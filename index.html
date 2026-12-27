@@ -5051,7 +5051,7 @@ function clearAll(forRestore){
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
 const VERSION = '0.9.3.218', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
-  ['0.9.3.218', '27.12.2026', 'Виправлено: під замком запису «Норма всюди», шаблони, скасування й вставка з ШІ не змінюють форму; довгі пункти листа обстежень більше не обрізаються на друку.'],
+  ['0.9.3.218', '27.12.2026', 'Виправлено: під замком запису «Норма всюди», шаблони, скасування й вставка з ШІ не змінюють форму; довгі пункти листа обстежень більше не обрізаються на друку. «Нова госпіталізація» переносить лист уточнених діагнозів.'],
   ['0.9.3.217', '27.12.2026', 'Нове: «Мої бланки» (Інструменти або Ctrl+K) — власні бланки з назвою й до восьми полів, із деревом фраз для кожного поля та друком.'],
   ['0.9.3.216', '27.12.2026', 'Нове: «Заблокувати запис» (Інструменти або Ctrl+K) — запис пацієнта не змінюється й не видаляється, доки ви його не розблокуєте. Друк і копіювання працюють.'],
   ['0.9.3.215', '27.12.2026', 'Нове: «Лист уточнених діагнозів» пацієнта (кнопка в розділі «Діагноз» або Ctrl+K): дати встановлення й зняття, МКХ-10, лікар, друк.'],
@@ -24867,7 +24867,7 @@ function caseDialog(){
       h('div', {class:'ph'}, h('h2', {id:'caseT'}, 'Справа: хронологія'), h('button', {type:'button', class:'btn', onclick:close}, 'Закрити ✕')),
       link, body,
       h('div', {class:'acts2'},
-        h('button', {type:'button', class:'btn case-new', onclick:()=>{ if (caseNewAdmission()) close(); }, title:'Новий запис тієї ж людини: переноситься лише ПІБ, дата народження й стать'}, '＋ Нова госпіталізація'),
+        h('button', {type:'button', class:'btn case-new', onclick:()=>{ if (caseNewAdmission()) close(); }, title:'Новий запис тієї ж людини: переносяться ПІБ, дата народження, стать і лист уточнених діагнозів'}, '＋ Нова госпіталізація'),
         h('button', {type:'button', class:'btn', onclick:()=>{ close(); bfDialog(); }}, '📝 Дописати історію'),
         h('button', {type:'button', class:'btn case-epi', onclick:()=>{ close(); caseEpicrisis(); }, title:'Перейти до епікриза й заповнити порожні поля зі справи'}, '📄 Епікриз зі справи'),
         h('button', {type:'button', class:'btn', onclick:()=>{ close(); packDialog(); }}, '🖨 Друк історії'))));
@@ -24929,14 +24929,16 @@ function caseNewAdmission(){
   const name = patientName(), dob = mv('dob'), sx = sex;
   caseEnsurePerson(); savePatient(true);
   const max = [CASE.n, ...caseSiblings().map(x=>x.n)].reduce((a, b)=>Math.max(a, b), 0), person = CASE.person;
+  const dxList = (vdxInput() || {}).value || '';   // лист уточнених діагнозів ведеться на людину — переходить у новий запис
   PID = null; DIARIES = []; clearAll(); renderDiaries();
+  if (dxList && vdxInput()) vdxInput().value = dxList;
   CASE.person = person; CASE.n = max + 1;
   const set = (id, v) => { const e = document.getElementById(id); if (e && v){ e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); } };
   set('meta_pib', name); set('meta_dob', dob);
   sex = sx; document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.sex === sex ? 'true' : 'false'));
   try{ refreshLabels(); calcAge(); }catch(e){}
   update(); savePatient(true); renderPatients();
-  toast(`Нова госпіталізація №${CASE.n}: ${name}. Перенесено лише ПІБ, дату народження й стать`, 5000);
+  toast(`Нова госпіталізація №${CASE.n}: ${name}. Перенесено ПІБ, дату народження, стать${dxList ? ' і лист уточнених діагнозів' : ''}`, 5000);
   return true;
 }
 /* ===== 0.9.3.153 — вибір динаміки на кожен день у «Дописати історію» (задача 17, п. 4 рішень лікаря) =====

@@ -2578,7 +2578,10 @@ ok('Ноутбук: верхній рядок може переноситись'
   w.eval("cbStore([{id:'b9',name:'Б',fields:[{id:'f1',label:'П'}]}]); cbFill('b9')"); ok('Аудит: під замком свій бланк лише для читання', doc.querySelector('#cbDlg textarea').readOnly===true);
   w.eval("cbClose(); lkSet(false); cbFill('b9')"); ok('Аудит: після розблокування бланк знову редагується', doc.querySelector('#cbDlg textarea').readOnly===false); w.eval('cbClose()');
   ok('Аудит: довгий пункт листа обстежень рахується за кілька рядків', w.eval("rfLines(['ЗАК','"+'д'.repeat(120)+"'], {})")===4);
-  w.localStorage.removeItem('po.myblanks'); w.eval(`saveStore(${keep}); PID=null; clearAll(true); document.getElementById('meta_pib').value=''`); }
+  w.localStorage.removeItem('po.myblanks');
+  const c=w.eval("(()=>{ PID=null; clearAll(true); document.getElementById('meta_pib').value='Тестова Людина Повторна'; savePatient(true); const old=PID; vdxSet([{d:'2026-12-01',x:'',mkh:'J18.1',t:'тест',kind:'',doc:''}]); savePatient(true); const ok=caseNewAdmission(); const a=vdxGet(), saved=JSON.parse(loadStore()[PID].snap.f.dx_vlist||'[]'); return JSON.stringify([ok, PID!==old, a.length, a[0]&&a[0].mkh, saved.length]); })()");
+  ok('Аудит: нова госпіталізація переносить лист уточнених діагнозів', c==='[true,true,1,"J18.1",1]', c);
+  w.eval(`saveStore(${keep}); PID=null; CASE.person=''; CASE.n=0; clearAll(true); document.getElementById('meta_pib').value=''`); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

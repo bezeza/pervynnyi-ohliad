@@ -45,13 +45,15 @@ function caseNewAdmission(){
   const name = patientName(), dob = mv('dob'), sx = sex;
   caseEnsurePerson(); savePatient(true);
   const max = [CASE.n, ...caseSiblings().map(x=>x.n)].reduce((a, b)=>Math.max(a, b), 0), person = CASE.person;
+  const dxList = (vdxInput() || {}).value || '';   // лист уточнених діагнозів ведеться на людину — переходить у новий запис
   PID = null; DIARIES = []; clearAll(); renderDiaries();
+  if (dxList && vdxInput()) vdxInput().value = dxList;
   CASE.person = person; CASE.n = max + 1;
   const set = (id, v) => { const e = document.getElementById(id); if (e && v){ e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); } };
   set('meta_pib', name); set('meta_dob', dob);
   sex = sx; document.querySelectorAll('#sexSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.sex === sex ? 'true' : 'false'));
   try{ refreshLabels(); calcAge(); }catch(e){}
   update(); savePatient(true); renderPatients();
-  toast(`Нова госпіталізація №${CASE.n}: ${name}. Перенесено лише ПІБ, дату народження й стать`, 5000);
+  toast(`Нова госпіталізація №${CASE.n}: ${name}. Перенесено ПІБ, дату народження, стать${dxList ? ' і лист уточнених діагнозів' : ''}`, 5000);
   return true;
 }
