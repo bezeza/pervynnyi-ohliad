@@ -2598,6 +2598,16 @@ ok('Ноутбук: верхній рядок може переноситись'
   const keep=w.eval('JSON.stringify(loadStore())'); w.eval("saveStore({x:{name:'Т',updated:Date.now(),snap:{f:{},c:{}}}}); const d0=downloadJSON; downloadJSON=window.__dj; try{ exportAll(); } finally { downloadJSON=d0; }");
   ok('Копія: «Зберегти всіх у файл» кладе дерево фраз', !!out && /з копії/.test(out.defs && out.defs['po.lexicon'] || ''), out && JSON.stringify(out.defs));
   w.eval(`saveStore(${keep}); lexTree=[]`); keys.forEach(k=>w.localStorage.removeItem(k)); }
+// 0.9.3.220: вхід у фрази на видноті
+{ w.eval("lexClose(); switchDoc('ohl'); clearAll(true); lexLast=null"); const b=doc.getElementById('lexTopBtn');
+  ok('Фрази: кнопка в шапці перед «Текст»', !!b && b.nextElementSibling===doc.getElementById('txtBtn') && /Фрази/.test(b.textContent));
+  b.click(); const open=!!doc.getElementById('lexPanel'); b.click(); ok('Фрази: кнопка відкриває й закриває панель', open && !doc.getElementById('lexPanel'));
+  w.eval('openActs()'); const as=doc.querySelector('.actsheet .as-lex'); ok('Фрази: є в меню дій на телефоні', !!as); if (as) as.click(); ok('Фрази: з меню дій панель відкривається', !!doc.getElementById('lexPanel')); w.eval('lexClose()');
+  { const titles=k=>w.eval(`lexFieldPhrases('${k}').map(n=>n.t).join('|')`), count=k=>w.eval(`lexFieldPhrases('${k}').reduce((a,n)=>a+n.c.length,0)`);
+    ok('Дерево: скарги, анамнез і огляд мають готові фрази', count('skarhy.cx')>100 && w.eval("lexFieldPhrases('skarhy.cx').length")>5 && count('vitae.dod')+count('morbi.dod')>0 && count('dyh.dod')>10, count('skarhy.cx')+' '+titles('skarhy.cx').slice(0,120));
+    w.eval("lexTree=[{t:'Поле',f:'skarhy.cx',c:[{t:'моя фраза',c:[]}]}]"); w.eval("lexFill('skarhy.cx')"); const n1=w.eval('lexTotal()'); w.eval("lexFill('skarhy.cx')");
+    ok('Дерево: доповнення не чіпає свої фрази й не дублює', w.eval("lexRootOf('skarhy.cx').c[0].t")==='моя фраза' && w.eval('lexTotal()')===n1 && w.eval("lexMissing('skarhy.cx').length")===0, n1); w.eval('lexTree=[]'); }
+  ok('Фрази: є в пошуку Ctrl+K', w.eval("searchItems().some(x=>/лексичний конструктор/.test(x.t))")); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
