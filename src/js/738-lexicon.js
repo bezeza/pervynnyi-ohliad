@@ -113,9 +113,13 @@ function lexOpen(){
     tb('Замінити текст', ()=>{ const s = need(); if (!s) return; const t = inp.value.trim(); if (!t){ toast('Впишіть новий текст'); return; } s.n.t = t.slice(0, 1000); inp.value = ''; changed(); }),
     tb('↑', ()=>move(-1), {'aria-label':'Вище'}), tb('↓', ()=>move(1), {'aria-label':'Нижче'}),
     tb('Копіювати', ()=>{ const s = need(); if (!s) return; lexClip = lexCopy(s.n); toast('Гілку скопійовано'); }),
+    tb('Вирізати', ()=>{ const s = need(); if (!s) return; lexClip = lexCopy(s.n); s.list.splice(s.i, 1); lexSel = null; changed(); toast('Гілку вирізано — «Вставити копію» поставить її на нове місце'); }),
     tb('Вставити копію', ()=>{ if (!lexClip){ toast('Спершу скопіюйте гілку'); return; } if (lexTotal() + lexSize(lexClip) > LEX_MAX){ toast('Забагато фраз'); return; } const s = lexSel && lexPath(lexSel) ? need() : null; if (s) s.list.splice(s.i + 1, 0, lexCopy(lexClip)); else lexTree.push(lexCopy(lexClip)); changed(); }),
     del,
     tb('Додати «Мої фрази»', ()=>{ const p = mpLoad(); if (!p.length){ toast('«Мої фрази» порожні'); return; } lexTree.push({t:'Мої фрази', c: p.map(x=>({t:x.text, c:[]}))}); changed(); }),
+    tb('Друк дерева', ()=>{ if (!lexTree.length){ toast('Дерево порожнє'); return; }
+      const ul = list => h('ul', {}, ...list.map(n=>h('li', {}, n.t, n.c.length ? ul(n.c) : null)));
+      printNode('Мій лексичний конструктор', ul(lexTree), true); }),
     tb('Експорт', ()=>downloadJSON({type:'po-lexicon', tree: lexTree}, 'moi-leksykon.json')),
     tb('Імпорт', ()=>file.click()), file);
   file.addEventListener('change', ()=>{ const f = file.files && file.files[0]; if (!f) return; const rd = new FileReader();

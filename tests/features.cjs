@@ -2416,7 +2416,9 @@ ok('Ноутбук: верхній рядок може переноситись'
   w.eval('update()'); const pb=doc.getElementById('printBtn'); let printed=0; const h=()=>printed++; pb.addEventListener('click',h); const op=pb.onclick; pb.onclick=null; pb.click(); const first=printed; pb.click(); pb.removeEventListener('click',h); pb.onclick=op;
   ok('Лексикон: незаповнений пропуск зупиняє перший друк', doc.getElementById('out').textContent.includes('#') ? first===0 && printed===1 : false, [first,printed].join());
   ok('Лексикон: чужий файл відхиляється, свій додається', w.eval("lexImport('{\"a\":1}')")===-1 && w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'Нирки',c:[{t:'без змін'},{bad:1}]}]}))`)===2);
-  P().querySelector('[data-lex="close"]').click(); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
+  P().querySelector('[data-lex="edit"]').click(); const n0=w.eval('lexTree.length'); [...P().querySelectorAll('.lex-t')].pop().click(); B('Вирізати').click(); const n1=w.eval('lexTree.length'); B('Вставити копію').click();
+  ok('Лексикон: вирізати і вставити повертає гілку', n1===n0-1 && w.eval('lexTree.length')===n0, [n0,n1].join());
+  P().querySelector('[data-lex="edit"]').click(); P().querySelector('[data-lex="close"]').click(); w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

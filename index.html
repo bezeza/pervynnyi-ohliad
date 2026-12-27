@@ -6034,12 +6034,12 @@ function printClone(node){
   c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
   return c;
 }
-function printNode(title, nodes){
+function printNode(title, nodes, noPat){
   if (printBlocked()) return;
   const P = $('#print'); P.innerHTML = '';
   const H = formHeader(), who = [mv('pib'), mv('dob') ? fmtD(mv('dob')) + ' р. н.' : ''].filter(Boolean).join(', ');
   P.append(h('div', {class:'pr-top'}, h('div', {}, ...H.left.slice(0,2).flatMap((l,k)=>k ? [h('br'), l] : [l])), h('div', {class:'r'}, fmtD(todayISO()))),
-    h('h2', {class:'pr-title'}, title), who && title !== 'Довідка' ? h('p', {class:'pr-pat'}, 'Пацієнт: ' + who) : '');
+    h('h2', {class:'pr-title'}, title), who && title !== 'Довідка' && !noPat ? h('p', {class:'pr-pat'}, 'Пацієнт: ' + who) : '');
   const b = h('div', {class:'pr-free'}); [].concat(nodes).filter(Boolean).forEach(n=>b.append(printClone(n))); P.append(b);
   window.print();
 }
@@ -25711,9 +25711,13 @@ function lexOpen(){
     tb('Замінити текст', ()=>{ const s = need(); if (!s) return; const t = inp.value.trim(); if (!t){ toast('Впишіть новий текст'); return; } s.n.t = t.slice(0, 1000); inp.value = ''; changed(); }),
     tb('↑', ()=>move(-1), {'aria-label':'Вище'}), tb('↓', ()=>move(1), {'aria-label':'Нижче'}),
     tb('Копіювати', ()=>{ const s = need(); if (!s) return; lexClip = lexCopy(s.n); toast('Гілку скопійовано'); }),
+    tb('Вирізати', ()=>{ const s = need(); if (!s) return; lexClip = lexCopy(s.n); s.list.splice(s.i, 1); lexSel = null; changed(); toast('Гілку вирізано — «Вставити копію» поставить її на нове місце'); }),
     tb('Вставити копію', ()=>{ if (!lexClip){ toast('Спершу скопіюйте гілку'); return; } if (lexTotal() + lexSize(lexClip) > LEX_MAX){ toast('Забагато фраз'); return; } const s = lexSel && lexPath(lexSel) ? need() : null; if (s) s.list.splice(s.i + 1, 0, lexCopy(lexClip)); else lexTree.push(lexCopy(lexClip)); changed(); }),
     del,
     tb('Додати «Мої фрази»', ()=>{ const p = mpLoad(); if (!p.length){ toast('«Мої фрази» порожні'); return; } lexTree.push({t:'Мої фрази', c: p.map(x=>({t:x.text, c:[]}))}); changed(); }),
+    tb('Друк дерева', ()=>{ if (!lexTree.length){ toast('Дерево порожнє'); return; }
+      const ul = list => h('ul', {}, ...list.map(n=>h('li', {}, n.t, n.c.length ? ul(n.c) : null)));
+      printNode('Мій лексичний конструктор', ul(lexTree), true); }),
     tb('Експорт', ()=>downloadJSON({type:'po-lexicon', tree: lexTree}, 'moi-leksykon.json')),
     tb('Імпорт', ()=>file.click()), file);
   file.addEventListener('change', ()=>{ const f = file.files && file.files[0]; if (!f) return; const rd = new FileReader();

@@ -15,12 +15,12 @@ function printClone(node){
   c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
   return c;
 }
-function printNode(title, nodes){
+function printNode(title, nodes, noPat){
   if (printBlocked()) return;
   const P = $('#print'); P.innerHTML = '';
   const H = formHeader(), who = [mv('pib'), mv('dob') ? fmtD(mv('dob')) + ' р. н.' : ''].filter(Boolean).join(', ');
   P.append(h('div', {class:'pr-top'}, h('div', {}, ...H.left.slice(0,2).flatMap((l,k)=>k ? [h('br'), l] : [l])), h('div', {class:'r'}, fmtD(todayISO()))),
-    h('h2', {class:'pr-title'}, title), who && title !== 'Довідка' ? h('p', {class:'pr-pat'}, 'Пацієнт: ' + who) : '');
+    h('h2', {class:'pr-title'}, title), who && title !== 'Довідка' && !noPat ? h('p', {class:'pr-pat'}, 'Пацієнт: ' + who) : '');
   const b = h('div', {class:'pr-free'}); [].concat(nodes).filter(Boolean).forEach(n=>b.append(printClone(n))); P.append(b);
   window.print();
 }
