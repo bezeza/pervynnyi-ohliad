@@ -2719,3 +2719,5 @@ body.pop-ext .tn-card{display:none!important}
 .lex-new{width:100%;box-sizing:border-box}
 .lex-btn{align-self:flex-start;margin-top:4px}
 @media print{.lex,.lex-btn{display:none!important}}
+/* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
+@media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }

@@ -69,7 +69,8 @@ document.addEventListener('keydown', e=>{
 /* незаповнений пропуск: перше «Друк» (кнопка, Ctrl+P, меню) зупиняється з поясненням; копіювання лише попереджає */
 let lexPrintArm = 0;
 function lexPrintOk(){
-  if (!LEX_GAP.test(itext(document.getElementById('out'))) || Date.now() < lexPrintArm) return true;
+  const gap = LEX_GAP.test(itext(document.getElementById('out'))) || [...document.querySelectorAll('#panels textarea')].some(e=>LEX_GAP.test(e.value));
+  if (!gap || Date.now() < lexPrintArm) return true;
   lexPrintArm = Date.now() + 8000;
   toast('У тексті лишились незаповнені пропуски «#». Заповніть їх або натисніть «Друк» ще раз.', 6000);
   return false;
@@ -79,6 +80,7 @@ document.addEventListener('click', e=>{
   if (b && !lexPrintOk()){ e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 { const p0 = doPrint; doPrint = function(){ if (!lexPrintOk()) return; return p0.apply(this, arguments); }; }
+{ const m0 = printDocs; printDocs = function(){ if (!lexPrintOk()) return; return m0.apply(this, arguments); }; }
 { const c0 = copy; copy = function(){ const r = c0.apply(this, arguments); if (LEX_GAP.test(itext(document.getElementById('out')))) setTimeout(()=>toast('У тексті лишились незаповнені пропуски «#»', 5000), 400); return r; }; }
 
 /* --- гілки за спеціальностями: лише тексти з наявних заготовок програми, нових фраз тут не пишуть --- */
