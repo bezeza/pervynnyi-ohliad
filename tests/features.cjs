@@ -2424,6 +2424,16 @@ ok('Ноутбук: верхній рядок може переноситись'
     ok('Лексикон: ширина панелі обмежена й запам’ятовується', w.eval('lexSetWidth(50,true)')===220 && w.localStorage.getItem('po.lexwidth')==='220' && doc.documentElement.style.getPropertyValue('--lex-w')==='220px');
     w.localStorage.removeItem('po.lexwidth'); doc.documentElement.style.removeProperty('--lex-w'); }
   w.localStorage.removeItem('po.lexicon'); w.eval('lexTree=[]; clearAll(true)'); }
+// 0.9.3.208: попередження про вік і вагітність
+{ const run=(s,dob,preg,key)=>w.eval(`(()=>{ clearAll(); document.querySelector('#sexSeg [data-sex="${s}"]').click(); const m=document.getElementById('meta_dob'); m.value='${dob}'; m.dispatchEvent(new Event('input')); m.dispatchEvent(new Event('change')); applyPreset(PRESETS.find(p=>p.key==='${key}'), HV.cards[PRESETS.findIndex(p=>p.key==='${key}')]); const f=F('vitae.preg'); f.el.value='${preg}'; f.el.dispatchEvent(new Event('change')); update(); return rxWarnings().map(x=>x.t).join(' | '); })()`);
+  const child=run('m','2020-05-05','','pneu'), adult=run('m','1980-05-05','','pneu');
+  ok('Дитина: попередження про дорослі дози', /менше 18 років/.test(child) && !/менше 18 років/.test(adult), child);
+  const pr=run('f','1998-05-05','0','gh'), no=run('f','1998-05-05','','gh'), man=run('m','1998-05-05','0','gh');
+  ok('Вагітність: раміприл і статин названі, без позначки й чоловікові — ні', /Вагітність:[^|]*Раміприл/.test(pr) && /Аторвастатин/.test(pr) && !/Вагітність/.test(no) && !/Вагітність/.test(man), pr);
+  ok('Вагітність: позначка не потрапляє в текст', (run('f','1998-05-05','0','gh'), !/Вагітна/.test(doc.getElementById('out').textContent)));
+  const t=v=>w.eval(`(()=>{ sex='f'; const x=F('vitae.vx'); x.el.value=${JSON.stringify(v)}; F('vitae.preg').el.value=''; const r=isPregnant(); x.el.value=''; return r; })()`);
+  ok('Вагітність із тексту анамнезу; заперечення не рахується', t('Вагітність 20 тижнів.')===true && t('Пацієнтка вагітна.')===true && t('Не вагітна.')===false && t('Вагітність заперечує.')===false);
+  w.eval('clearAll()'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
