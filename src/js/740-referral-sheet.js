@@ -1,7 +1,7 @@
 /* ===== 0.9.3.212 · «Лист обстежень»: квадратики для галочок, найчастіші обстеження лікаря =====
    Пункти — лише з «Плану обстеження» програми (і те, що лікар додав сам). Частота рахується з планів збережених
    пацієнтів за 90 днів. Це не форма МОЗ. Вибраний список — localStorage, ключ po.reflist. */
-const RF_FMT = {a6:{t:'А6 — чотири на аркуші', n:4, max:22, blank:2}, a5:{t:'А5 — два на аркуші', n:2, max:40, blank:5}};
+const RF_FMT = {a6:{t:'А6 — чотири на аркуші', n:4, max:22, blank:2}, a5:{t:'А5 — два на аркуші', n:2, max:40, blank:4}};
 const rfAll = () => F('dx.plan').opts.map(o=>g(O(o).t));
 function rfCount(){
   const n = {}, f = F('dx.plan'), since = Date.now() - 90 * 864e5;
@@ -20,7 +20,7 @@ function rfTop(max){
 const rfCurrent = () => { const f = F('dx.plan'); return f.chips.map((c, i)=>c.getAttribute('aria-pressed') === 'true' ? g(O(f.opts[i]).t) : '').filter(Boolean); };
 function rfSaved(){ try{ const a = JSON.parse(localStorage.getItem('po.reflist') || 'null'); return Array.isArray(a) ? a.filter(x=>typeof x === 'string').map(x=>x.slice(0, 120)).slice(0, 60) : null; }catch(e){ return null; } }
 function rfSave(list){ try{ localStorage.setItem('po.reflist', JSON.stringify(list)); }catch(e){} }
-function rfSheet(list, fmt, patient){
+function rfSheet(list, fmt, patient, when){
   const F_ = RF_FMT[fmt], marked = patient ? new Set(rfCurrent()) : new Set();
   const all = patient ? [...list, ...[...marked].filter(t=>!list.includes(t))] : list;
   const line = (label, v) => h('div', {class:'rf-line'}, label + ' ', h('span', {class:'rf-fill'}, v || ''));
@@ -28,13 +28,14 @@ function rfSheet(list, fmt, patient){
     h('div', {class:'rf-org'}, mv('zoz') || ''),
     h('b', {class:'rf-title'}, 'Лист обстежень'),
     line('Пацієнт', patient ? mv('pib') : ''),
-    h('div', {class:'rf-two'}, line('Дата', patient ? fmtD(todayISO()) : ''), line('Лікар', mv('doc'))),
+    h('div', {class:'rf-two'}, line('Виписано', patient ? fmtD(todayISO()) : ''), line('Лікар', mv('doc'))),
+    h('div', {class:'rf-when'}, line('Обстеження на', when ? fmtD(when) : '')),
     h('ul', {class:'rf-list'}, ...all.map(t=>h('li', {}, h('span', {class:'rf-box'}, marked.has(t) ? '✓' : ''), h('span', {}, t)))),
     ...Array.from({length:F_.blank}, ()=>h('div', {class:'rf-line rf-empty'}, h('span', {class:'rf-box'}), h('span', {class:'rf-fill'}))));
   return h('div', {class:'refl refl-' + fmt}, ...Array.from({length:F_.n}, one));
 }
-function rfPrint(list, fmt, patient){
-  const P = document.getElementById('print'); P.innerHTML = ''; P.append(rfSheet(list, fmt, patient));
+function rfPrint(list, fmt, patient, when){
+  const P = document.getElementById('print'); P.innerHTML = ''; P.append(rfSheet(list, fmt, patient, when));
   window.print();
 }
 function rfOpen(){
@@ -43,6 +44,7 @@ function rfOpen(){
   const box = h('div', {class:'rf-pick'}), cnt = h('p', {class:'chips-hint', 'data-rf':'count'});
   const fmt = h('select', {'aria-label':'Формат'}, ...Object.entries(RF_FMT).map(([k, v])=>h('option', {value:k}, v.t)));
   const pat = h('input', {type:'checkbox'}); pat.checked = !!mv('pib');
+  const when = h('input', {type:'date', 'data-rf':'when', min:todayISO()});   // дата лише для цього друку, не запам’ятовується
   const own = h('input', {type:'text', maxlength:'120', placeholder:'Свій пункт', 'aria-label':'Свій пункт'});
   const count = () => { cnt.textContent = `Обрано ${sel.size} з ${RF_FMT[fmt.value].max} можливих.`; };
   const draw = () => {
@@ -62,6 +64,7 @@ function rfOpen(){
       h('p', {class:'chips-hint'}, 'Спершу ті, що ви призначаєте найчастіше (у дужках — скільки пацієнтів за 90 днів). Вибір запам’ятовується.'),
       box, h('div', {class:'rf-add'}, own, h('button', {type:'button', class:'btn', onclick:addOwn}, 'Додати')),
       h('label', {class:'rf-opt'}, pat, ' Вписати поточного пацієнта і відмітити його план обстеження'),
+      h('label', {class:'rf-opt'}, 'На коли обстеження (можна не вказувати) ', when),
       cnt,
       h('div', {class:'acts2'}, fmt,
         h('button', {type:'button', class:'btn primary', 'data-rf':'print', onclick:()=>{
@@ -69,7 +72,7 @@ function rfOpen(){
           const extra = pat.checked ? rfCurrent().filter(t=>!sel.has(t)).length : 0, max = RF_FMT[fmt.value].max;
           if (!list.length && !extra){ toast('Оберіть хоча б одне обстеження'); return; }
           if (list.length + extra > max){ toast(`На такий формат вміщається ${max} пунктів — зніміть зайві або оберіть А5`, 5000); return; }
-          dlg.remove(); rfPrint(list, fmt.value, pat.checked); }}, 'Друкувати'),
+          dlg.remove(); rfPrint(list, fmt.value, pat.checked, when.value); }}, 'Друкувати'),
         h('button', {type:'button', class:'more', onclick:()=>{ sel.clear(); rfTop(RF_FMT[fmt.value].max).forEach(t=>sel.add(t)); rfSave([...sel]); draw(); }}, 'Зібрати за частотою заново'))));
   dlg.addEventListener('keydown', e=>{ if (e.key === 'Escape') dlg.remove(); });
   document.body.append(dlg); draw();

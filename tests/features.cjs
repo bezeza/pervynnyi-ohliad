@@ -2460,11 +2460,13 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Лист обстежень: вікно з вибором і лімітом', !!D() && D().querySelectorAll('.rf-pick input:checked').length===22 && D().textContent.includes('Обрано 22 з 22'));
   D().querySelector('.rf-add input').value='<b>Свій аналіз</b>'; [...D().querySelectorAll('.rf-add button')][0].click(); D().querySelector('[data-rf="print"]').click();
   ok('Лист обстежень: понад ліміт не друкує', n===0 && !!D());
-  [...D().querySelectorAll('.rf-pick input:checked')][0].click(); D().querySelector('[data-rf="print"]').click(); const P=doc.getElementById('print');
+  [...D().querySelectorAll('.rf-pick input:checked')][0].click(); D().querySelector('[data-rf="when"]').value='2027-01-15'; D().querySelector('[data-rf="print"]').click(); const P=doc.getElementById('print');
   ok('Лист обстежень: чотири копії, квадратики, HTML лишається текстом', n===1 && P.querySelectorAll('.rf-card').length===4 && P.querySelectorAll('.rf-card:first-child li .rf-box').length===22 && !P.querySelector('b:not(.rf-title)'), n);
   w.eval("document.getElementById('meta_pib').value='Тестова Людина Петрівна'; setSel=0"); w.eval("pick(F('dx.plan'), [O(F('dx.plan').opts[0]).t])");
   const two=w.eval("(()=>{ const s=rfSheet(rfTop(3),'a5',true); return [s.querySelectorAll('.rf-card').length, s.querySelector('.rf-card').textContent.includes('Тестова Людина'), [...s.querySelector('.rf-card').querySelectorAll('li .rf-box')].filter(x=>x.textContent==='✓').length, rfSheet(rfTop(3),'a6',false).textContent.includes('Тестова')].join(); })()");
   ok('Лист обстежень: А5 з пацієнтом і відміченим планом; без позначки — без ПІБ', two==='2,true,1,false', two);
+  ok('Лист обстежень: дата обстеження друкується на кожній копії', [...P.querySelectorAll('.rf-when')].length===4 && [...P.querySelectorAll('.rf-when')].every(x=>x.textContent.includes('15.01.2027')), P.querySelector('.rf-when') && P.querySelector('.rf-when').textContent);
+  ok('Лист обстежень: без дати рядок лишається порожнім', w.eval("rfSheet(rfTop(3),'a6',false).querySelector('.rf-when').textContent.trim()")==='Обстеження на');
   ok('Лист обстежень: вибір пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.reflist'));
   w.print=p0; w.localStorage.removeItem('po.reflist'); w.eval("document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''; clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));

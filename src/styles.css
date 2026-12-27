@@ -2734,6 +2734,7 @@ body.pop-ext .tn-card{display:none!important}
   #print .rf-title{display:block;text-align:center;font-size:10.5pt;margin:1mm 0}
   #print .rf-line{display:flex;align-items:flex-end;gap:2mm;min-height:4.4mm}
   #print .rf-two{display:flex;gap:4mm}#print .rf-two>*{flex:1}
+  #print .rf-when{font-weight:700}
   #print .rf-fill{flex:1;border-bottom:1px solid #000;min-height:3.4mm}
   #print .rf-list{list-style:none;margin:1.5mm 0 0;padding:0}
   #print .refl-a5 .rf-list{columns:2;column-gap:6mm}
