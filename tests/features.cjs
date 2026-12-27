@@ -2475,6 +2475,29 @@ ok('Ноутбук: верхній рядок може переноситись'
     ok('Лист обстежень: біля обстеження з датою стоїть галочка', [...P.querySelectorAll('.rf-card:first-child li')].filter(x=>x.querySelector('.rf-date')).every(x=>x.querySelector('.rf-box').textContent==='✓')); }
   ok('Лист обстежень: вибір пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.reflist'));
   w.print=p0; w.localStorage.removeItem('po.reflist'); w.eval("document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''; clearAll(true)"); }
+// 0.9.3.213: своє дерево для кожного поля
+{ w.eval('lexClose(); lexTree=[]'); w.localStorage.removeItem('po.lexicon'); w.eval("switchDoc('ohl'); clearAll(true)");
+  const el=k=>{ const x=w.eval(`F('${k}').el`); for(let e=x;e;e=e.parentElement) e.hidden=false; return x; };
+  const a=el('skarhy.cx'), b=el('dyh.dod'), P=()=>doc.getElementById('lexPanel'), leaves=()=>[...P().querySelectorAll('.lex-t')].map(x=>x.textContent);
+  const btn=a.closest('.f').querySelector('.lex-btn'); btn.click();
+  ok('Дерево поля: верхня гілка називається за полем', !!P() && /Скарги/.test(P().querySelector('.lex-top').textContent) && w.eval('lexTree.length')===0);
+  P().querySelector('[data-lex="edit"]').click(); P().querySelector('.lex-new').value='моя скарга #'; P().querySelector('[data-lex="add"]').click(); P().querySelector('[data-lex="edit"]').click();
+  b.focus(); b.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true}));
+  ok('Дерево поля: в іншому полі — своє, фрази не змішуються', /дихання/i.test(P().querySelector('.lex-top').textContent) && leaves().length===0 && !!P().querySelector('[data-lex="fill"]'), P().querySelector('.lex-top').textContent+' '+leaves().length);
+  P().querySelector('[data-lex="fill"]').click(); const nb=leaves().length;
+  a.focus(); a.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true}));
+  ok('Дерево поля: заготовки для поля й повернення до свого', nb>0 && leaves().join()==='моя скарга #' && JSON.parse(w.localStorage.getItem('po.lexicon')).map(x=>x.f).sort().join()==='dyh.dod,skarhy.cx', nb+' '+leaves().join());
+  P().querySelector('[data-lex="all"]').click(); ok('Дерево поля: «Загальне» не показує дерева полів', leaves().length===0);
+  P().querySelector('[data-lex="own"]').click(); a.value='АТ # / # мм'; a.setSelectionRange(a.value.length,a.value.length);
+  P().querySelector('[data-lex="prev"]').click(); const p1=a.selectionStart; P().querySelector('[data-lex="prev"]').click(); const p2=a.selectionStart; P().querySelector('[data-lex="next"]').click(); const p3=a.selectionStart;
+  ok('Пропуски: назад і вперед', p1===7 && p2===3 && p3===7, [p1,p2,p3].join());
+  const punct=t=>[...P().querySelectorAll('.lex-punct button')].find(x=>x.textContent===t);
+  a.value='шум'; a.setSelectionRange(3,3); ['і','(','або',')','/','-'].forEach(t=>punct(t).click());
+  ok('Знаки: пробіли там, де треба', a.value==='шум і (або)/-', a.value);
+  a.value='тон'; a.setSelectionRange(3,3); punct('"').click(); punct('і').click(); punct('"').click();
+  ok('Знаки: лапки впритул до слова всередині', a.value==='тон "і"', a.value);
+  ok('Дерево поля: імпорт доповнює дерево того самого поля', w.eval(`lexImport(JSON.stringify({type:'po-lexicon',tree:[{t:'x',f:'skarhy.cx',c:[{t:'з файлу'}]}]}))`)>0 && w.eval("lexTree.filter(n=>n.f==='skarhy.cx').length")===1);
+  w.eval('lexClose(); lexTree=[]; lexKey=null'); w.localStorage.removeItem('po.lexicon'); w.eval('clearAll(true)'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
