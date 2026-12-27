@@ -2748,6 +2748,22 @@ body.pop-ext .tn-card{display:none!important}
 .badge.warn,.vmark.v-draft,.vmark.v-changed,.rxs-held{color:color-mix(in srgb,var(--flag) 76%,var(--ink))}
 .phst-ok{color:color-mix(in srgb,var(--ok) 76%,var(--ink))!important}
 .hosp-ind.warn{color:#a83c00}
+/* 0.9.3.206 · лексичний конструктор */
+.lex{position:fixed;right:8px;top:56px;bottom:56px;width:min(340px,calc(100vw - 16px));display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-m,10px);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px;z-index:60}
+.lex-h{display:flex;gap:6px;align-items:center}.lex-h b{margin-right:auto}
+.lex-tree{flex:1;overflow:auto;min-height:80px}
+.lex-c{margin-left:14px}
+.lex-r{display:flex;align-items:flex-start;gap:2px}
+.lex-tw,.lex-t,.lex-ins{border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-2);cursor:pointer;padding:5px 6px;border-radius:var(--r-xs)}
+.lex-tw{flex:0 0 22px;color:var(--muted)}
+.lex-t{flex:1;text-align:left;white-space:pre-wrap}.lex-t.br{font-weight:600}
+.lex-t:hover,.lex-ins:hover{background:var(--accent-soft)}
+.lex-t.sel{outline:2px solid var(--accent)}
+.lex-punct,.lex-tools{display:flex;flex-wrap:wrap;gap:4px}
+.lex-tools[hidden]{display:none}
+.lex-new{width:100%;box-sizing:border-box}
+.lex-btn{align-self:flex-start;margin-top:4px}
+@media print{.lex,.lex-btn{display:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2758,7 +2774,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.205 від 27.12.2026">v0.9.3.205 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.206 від 27.12.2026">v0.9.3.206 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -4981,8 +4997,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.205', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.206', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.206', '27.12.2026', 'Нове: лексичний конструктор. Кнопка «≡ Фрази» під текстовим полем (або Alt+Shift+L) відкриває ваше дерево фраз: клік вставляє фразу, «#» — пропуск, Tab веде до наступного. Дерево спочатку порожнє, його наповнюєте ви; є експорт та імпорт.'],
   ['0.9.3.205', '27.12.2026', 'Виправлено: на ноутбуці з відкритою панеллю «Текст» кнопки верхнього рядка налізали одна на одну.'],
   ['0.9.3.204', '27.12.2026', 'Пам’ятка пацієнту: лише ліки (без режиму, дієти, процедур і NEWS2); з приміток — тільки про безпечний прийом, простими словами.'],
   ['0.9.3.203', '26.12.2026', 'Читабельність: попередження й позначки («за показаннями», «чернетка», відкладені призначення) стали контрастнішими, особливо в темній темі.'],
@@ -25579,6 +25596,166 @@ document.addEventListener('keydown', e=>{
     e.preventDefault(); items[e.shiftKey ? items.length - 1 : 0].focus();
   }
 });
+/* ===== 0.9.3.206 · «Лексичний конструктор»: власне дерево фраз лікаря з пропусками «#» =====
+   Дерево спочатку порожнє: медичних фраз програма не вигадує. Сховище — localStorage, ключ po.lexicon.
+   Клік по фразі вставляє її в поле, де стояв курсор. «#» — пропуск: Tab веде до наступного; незаповнений пропуск
+   зупиняє перше натискання «Друк». Вузол: {t: текст, c: [підгілки]}. */
+const LEX_KEY = 'po.lexicon', LEX_MAX = 2000, LEX_DEPTH = 6;
+const LEX_GAP = /#(?!\d)/;
+let lexLast = null, lexSel = null, lexEdit = false, lexClip = null;
+const lexOpenSet = new WeakSet();
+
+function lexClean(list, depth, count){
+  const out = [];
+  if (!Array.isArray(list) || depth > LEX_DEPTH) return out;
+  for (const x of list){
+    if (!x || typeof x.t !== 'string' || count.n >= LEX_MAX) continue;
+    const t = x.t.trim().slice(0, 1000); if (!t) continue;
+    count.n++; out.push({t, c: lexClean(x.c, depth + 1, count)});
+  }
+  return out;
+}
+let lexTree = (()=>{ try{ return lexClean(JSON.parse(localStorage.getItem(LEX_KEY) || '[]'), 1, {n:0}); }catch(e){ return []; } })();
+function lexSave(){
+  try{ localStorage.setItem(LEX_KEY, JSON.stringify(lexTree)); return true; }
+  catch(e){ toast('Не вдалося зберегти фрази: сховище браузера переповнене або заборонене', 4000); return false; }
+}
+function lexPath(node, list = lexTree, path = []){
+  for (let i = 0; i < list.length; i++){
+    const n = list[i];
+    if (n === node) return [...path, {list, i, n}];
+    const r = lexPath(node, n.c, [...path, {list, i, n}]); if (r) return r;
+  }
+  return null;
+}
+const lexSize = n => 1 + n.c.reduce((a, x)=>a + lexSize(x), 0);
+const lexTotal = () => lexTree.reduce((a, x)=>a + lexSize(x), 0);
+const lexCopy = n => ({t: n.t, c: n.c.map(lexCopy)});
+
+/* --- вставка і пропуски --- */
+function lexSelectGap(el, from){
+  const v = el.value, re = new RegExp(LEX_GAP.source, 'g');
+  re.lastIndex = from; let m = re.exec(v);
+  if (!m){ re.lastIndex = 0; m = re.exec(v); }
+  if (!m) return false;
+  el.focus(); el.setSelectionRange(m.index, m.index + 1); return true;
+}
+function lexInsert(text){
+  const el = lexLast;
+  if (!el || !el.isConnected || el.closest('[hidden]')){ toast('Спершу поставте курсор у текстове поле форми'); return false; }
+  let a = el.selectionStart, b = el.selectionEnd;
+  if (a == null){ a = b = el.value.length; }
+  const before = el.value.slice(0, a);
+  if (/^[.,:;]/.test(text)){ a = before.replace(/\s+$/, '').length; }
+  else if (before && !/[\s(\/\n]$/.test(before)) text = ' ' + text;
+  el.setRangeText(text, a, b, 'end');
+  el.dispatchEvent(new Event('input', {bubbles:true}));
+  el.focus();
+  if (LEX_GAP.test(text)) lexSelectGap(el, a);
+  return true;
+}
+document.addEventListener('focusin', e=>{ const t = e.target; if (t && mpIsField(t) && t.closest('#panels')) lexLast = t; }, true);
+document.addEventListener('keydown', e=>{
+  const t = e.target;
+  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest('#panels') && LEX_GAP.test(t.value)){
+    // щойно обраний або наступний пропуск; якщо курсор уже за останнім — звичайний Tab
+    const re = new RegExp(LEX_GAP.source, 'g'); re.lastIndex = t.selectionEnd;
+    if (re.test(t.value)){ e.preventDefault(); lexSelectGap(t, t.selectionEnd); }
+  }
+  if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyL'){ e.preventDefault(); lexOpen(); }
+}, true);
+/* незаповнений пропуск: перше «Друк» (кнопка, Ctrl+P, меню) зупиняється з поясненням; копіювання лише попереджає */
+let lexPrintArm = 0;
+function lexPrintOk(){
+  if (!LEX_GAP.test(itext(document.getElementById('out'))) || Date.now() < lexPrintArm) return true;
+  lexPrintArm = Date.now() + 8000;
+  toast('У тексті лишились незаповнені пропуски «#». Заповніть їх або натисніть «Друк» ще раз.', 6000);
+  return false;
+}
+document.addEventListener('click', e=>{
+  const b = e.target && e.target.closest && e.target.closest('#printBtn, #v2printBtn');
+  if (b && !lexPrintOk()){ e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+{ const p0 = doPrint; doPrint = function(){ if (!lexPrintOk()) return; return p0.apply(this, arguments); }; }
+{ const c0 = copy; copy = function(){ const r = c0.apply(this, arguments); if (LEX_GAP.test(itext(document.getElementById('out')))) setTimeout(()=>toast('У тексті лишились незаповнені пропуски «#»', 5000), 400); return r; }; }
+
+/* --- панель --- */
+function lexClose(){ const p = document.getElementById('lexPanel'); if (p) p.remove(); }
+function lexOpen(){
+  if (document.getElementById('lexPanel')){ lexClose(); return; }
+  const ae = document.activeElement; if (ae && mpIsField(ae) && ae.closest('#panels')) lexLast = ae;
+  const keep = e => e.preventDefault();   // клік по кнопці панелі не забирає курсор із поля
+  const tree = h('div', {class:'lex-tree', role:'tree'});
+  const inp = h('textarea', {rows:2, class:'lex-new', 'aria-label':'Текст фрази', placeholder:'Текст гілки або фрази; # — пропуск', maxlength:'1000'});
+  const tools = h('div', {class:'lex-tools', hidden:''});
+  const file = h('input', {type:'file', accept:'application/json,.json', hidden:''});
+  const need = () => { if (!lexSel || !lexPath(lexSel)){ toast('Спершу виберіть гілку'); return null; } return lexPath(lexSel).pop(); };
+  const changed = () => { lexSave(); draw(); };
+  const add = (child) => {
+    const t = inp.value.trim(); if (!t){ toast('Впишіть текст фрази'); inp.focus(); return; }
+    if (lexTotal() >= LEX_MAX){ toast('Забагато фраз — видаліть зайві'); return; }
+    const node = {t: t.slice(0, 1000), c: []};
+    if (child){ const s = need(); if (!s) return; if (lexPath(lexSel).length >= LEX_DEPTH){ toast('Глибше гілку не вкласти'); return; } s.n.c.push(node); lexOpenSet.add(s.n); }
+    else lexTree.push(node);
+    inp.value = ''; if (!child) lexSel = node; changed();
+  };
+  const move = d => { const s = need(); if (!s) return; const j = s.i + d; if (j < 0 || j >= s.list.length) return; [s.list[s.i], s.list[j]] = [s.list[j], s.list[s.i]]; changed(); };
+  const tb = (label, fn, extra) => h('button', Object.assign({type:'button', class:'btn sm', onclick:fn}, extra || {}), label);
+  const del = tb('Видалити', ()=>{
+    const s = need(); if (!s) return;
+    if (del.dataset.arm !== '1'){ del.dataset.arm = '1'; del.textContent = lexSize(s.n) > 1 ? 'Видалити з підгілками (' + lexSize(s.n) + ')?' : 'Точно видалити?'; setTimeout(()=>{ delete del.dataset.arm; del.textContent = 'Видалити'; }, 4000); return; }
+    delete del.dataset.arm; del.textContent = 'Видалити'; s.list.splice(s.i, 1); lexSel = null; changed();
+  });
+  tools.append(inp,
+    tb('+ Гілка', ()=>add(false), {'data-lex':'add'}), tb('+ Підгілка', ()=>add(true), {'data-lex':'child'}),
+    tb('Замінити текст', ()=>{ const s = need(); if (!s) return; const t = inp.value.trim(); if (!t){ toast('Впишіть новий текст'); return; } s.n.t = t.slice(0, 1000); inp.value = ''; changed(); }),
+    tb('↑', ()=>move(-1), {'aria-label':'Вище'}), tb('↓', ()=>move(1), {'aria-label':'Нижче'}),
+    tb('Копіювати', ()=>{ const s = need(); if (!s) return; lexClip = lexCopy(s.n); toast('Гілку скопійовано'); }),
+    tb('Вставити копію', ()=>{ if (!lexClip){ toast('Спершу скопіюйте гілку'); return; } if (lexTotal() + lexSize(lexClip) > LEX_MAX){ toast('Забагато фраз'); return; } const s = lexSel && lexPath(lexSel) ? need() : null; if (s) s.list.splice(s.i + 1, 0, lexCopy(lexClip)); else lexTree.push(lexCopy(lexClip)); changed(); }),
+    del,
+    tb('Додати «Мої фрази»', ()=>{ const p = mpLoad(); if (!p.length){ toast('«Мої фрази» порожні'); return; } lexTree.push({t:'Мої фрази', c: p.map(x=>({t:x.text, c:[]}))}); changed(); }),
+    tb('Експорт', ()=>downloadJSON({type:'po-lexicon', tree: lexTree}, 'moi-leksykon.json')),
+    tb('Імпорт', ()=>file.click()), file);
+  file.addEventListener('change', ()=>{ const f = file.files && file.files[0]; if (!f) return; const rd = new FileReader();
+    rd.onload = () => { const n = lexImport(rd.result); if (n < 0) toast('Це не файл лексичного конструктора'); else { toast('Додано гілок і фраз: ' + n); draw(); } };
+    rd.readAsText(f); file.value = ''; });
+  const edit = h('button', {type:'button', class:'btn sm', 'data-lex':'edit', 'aria-pressed':'false', onclick:()=>{ lexEdit = !lexEdit; draw(); }}, 'Редагувати');
+  const punct = h('div', {class:'lex-punct'}, ...[['.', '.'], [',', ','], [':', ':'], [';', ';'], ['¶', '\n']].map(([l, v])=>h('button', {type:'button', class:'btn sm', 'aria-label': v === '\n' ? 'Новий рядок' : 'Знак ' + v, onmousedown:keep, onclick:()=>lexInsert(v)}, l)));
+  function row(n){
+    const kids = n.c.length > 0, open = lexOpenSet.has(n);
+    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? (open ? '▾' : '▸') : '·');
+    const name = h('button', {type:'button', class:'lex-t' + (kids ? ' br' : '') + (lexSel === n && lexEdit ? ' sel' : ''), onmousedown:keep, onclick:()=>{
+      if (lexEdit){ lexSel = n; inp.value = n.t; draw(); return; }
+      if (kids){ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); } else lexInsert(n.t);
+    }}, n.t);
+    const ins = kids && !lexEdit ? h('button', {type:'button', class:'lex-ins', title:'Вставити назву гілки як текст', onmousedown:keep, onclick:()=>lexInsert(n.t)}, '⤶') : null;
+    return h('div', {class:'lex-n', role:'treeitem'}, h('div', {class:'lex-r'}, tw, name, ins), kids && open ? h('div', {class:'lex-c', role:'group'}, ...n.c.map(row)) : null);
+  }
+  function draw(){
+    edit.setAttribute('aria-pressed', lexEdit ? 'true' : 'false');
+    tools.hidden = !lexEdit;
+    tree.innerHTML = '';
+    if (!lexTree.length) tree.append(h('p', {class:'chips-hint'}, 'Дерево порожнє. Натисніть «Редагувати», впишіть назву (наприклад, орган чи тип огляду), «+ Гілка», далі «+ Підгілка» з фразами.'));
+    else tree.append(...lexTree.map(row));
+  }
+  const panel = h('aside', {id:'lexPanel', class:'lex', 'aria-label':'Лексичний конструктор'},
+    h('div', {class:'lex-h'}, h('b', {}, 'Фрази'), edit, h('button', {type:'button', class:'btn sm', 'data-lex':'close', onclick:lexClose}, 'Закрити ✕')),
+    tree, punct, tools);
+  panel.addEventListener('keydown', e=>{ if (e.key === 'Escape'){ lexClose(); if (lexLast) lexLast.focus(); } });
+  document.body.append(panel);
+  draw();
+}
+function lexImport(text){
+  let o; try{ o = JSON.parse(text); }catch(e){ return -1; }
+  if (!o || o.type !== 'po-lexicon' || !Array.isArray(o.tree)) return -1;
+  const count = {n: lexTotal()}, start = count.n, add = lexClean(o.tree, 1, count);
+  lexTree.push(...add); lexSave(); return count.n - start;
+}
+/* кнопка «Фрази» під кожним великим текстовим полем */
+SECTIONS.forEach(s=>s.fields.forEach(f=>{
+  if (f.type !== 'text' || !f.wrapEl || !f.el) return;
+  f.wrapEl.append(h('button', {type:'button', class:'more lex-btn', title:'Лексичний конструктор (Alt+Shift+L)', onclick:()=>{ lexLast = f.el; f.el.focus(); if (!document.getElementById('lexPanel')) lexOpen(); }}, '≡ Фрази'));
+}));
 </script>
 
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
