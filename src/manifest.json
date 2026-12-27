@@ -238,6 +238,7 @@
     "745-custom-blanks.js",
     "746-backup-defs.js",
     "747-group-tabs.js",
-    "748-lex-full.js"
+    "748-lex-full.js",
+    "749-tree-mode.js"
  ]
 }

@@ -2636,6 +2636,18 @@ ok('Ноутбук: верхній рядок може переноситись'
   P().querySelector('[data-lex="collapse"]').click(); ok('Повне дерево: «Згорнути все»', P().querySelectorAll('.lf-v').length===0);
   P().querySelector('[data-lex="all"]').click(); ok('Дерево: «Загальне» працює як раніше', !!P().querySelector('[data-lex="edit"]') && !P().querySelector('[data-lex="edit"]').hidden);
   w.eval("lexClose(); lexFull=false; clearAll(true)"); }
+// 0.9.3.223: два способи заповнювати
+{ w.eval("lexClose(); switchDoc('ohl'); clearAll(true); tvSet(false); goTab('dyh')"); const seg=doc.getElementById('tvSeg'), tv=doc.getElementById('treeView');
+  ok('Дерево-режим: перемикач «Пунктики | Дерево», за замовчуванням пунктики', [...seg.querySelectorAll('button')].map(b=>b.textContent).join('|')==='Пунктики|Дерево' && tv.hidden);
+  seg.querySelectorAll('button')[1].click(); const B=()=>[...tv.querySelectorAll('.lex-t.br')].map(b=>b.textContent.replace(/ · \d+$/,''));
+  ok('Дерево-режим: дерево замість форми, поточний розділ розкритий', !tv.hidden && doc.body.classList.contains('treeview') && B().includes('Органи дихання') && B().includes('Перкусія'));
+  const find=doc.getElementById('tvFind'), type=v=>{ find.value=v; find.dispatchEvent(new w.Event('input',{bubbles:true})); }, V=()=>[...tv.querySelectorAll('.lf-v')];
+  type('коробков'); ok('Дерево-режим: пошук лишає тільки потрібні гілки', V().length>0 && V().every(b=>/коробков/i.test(b.textContent)), V().map(b=>b.textContent).join('|'));
+  V()[0].click(); ok('Дерево-режим: вибір видно в готовому тексті', /коробков/i.test(tv.querySelector('.tv-text').textContent) && /коробков/i.test(out()));
+  type('щщщ'); ok('Дерево-режим: порожній пошук пояснено', /Нічого не знайдено/.test(tv.textContent)); type('');
+  w.eval("goTab('set')"); ok('Дерево-режим: налаштування відкриваються як завжди', tv.hidden && !doc.body.classList.contains('treeview'));
+  w.eval("goTab('dyh'); searchItems().find(x=>x.k!=='Дія'&&x.k!=='Розділ'&&x.k!=='Хвороба').go()"); ok('Дерево-режим: перехід із пошуку веде у форму', tv.hidden && w.eval('tvOn')===false && w.eval("localStorage.getItem('po.view')")==='tree');
+  w.eval("tvSet(false); clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
