@@ -2549,6 +2549,26 @@ ok('Ноутбук: верхній рядок може переноситись'
   const off=()=>bar().querySelector('[data-lk="off"]'); off().click(); ok('Замок: один натиск ще не знімає', panels.hasAttribute('inert')); off().click();
   ok('Замок: другий натиск знімає, запис той самий', !panels.hasAttribute('inert') && bar().hidden && !w.eval(`loadStore()['${id}'].locked`) && w.eval("F('skarhy.cx').el.value")==='перший запис');
   w.eval(`saveStore(${keep}); PID=null; clearAll(true); document.getElementById('meta_pib').value=''`); }
+// 0.9.3.217: власні бланки
+{ w.localStorage.removeItem('po.myblanks'); w.eval("lexClose(); lexTree=[]; switchDoc('ohl'); PID=null; clearAll(true)"); const D=()=>doc.getElementById('cbDlg'), q=s=>D().querySelector(s);
+  ok('Бланки: кнопка в «Інструментах»', !!doc.getElementById('tab_cb')); w.eval('cbOpen()'); q('[data-cb="new"]').click();
+  ok('Бланки: новий бланк має шість базових полів і два порожні', [...D().querySelectorAll('[data-cb="label"]')].map(x=>x.value).join('|')==='Скарги|Анамнез хвороби|Анамнез життя|Об’єктивний статус|Діагноз|Рекомендації||');
+  q('[data-cb="save"]').click(); ok('Бланки: без назви не зберігає', w.eval('cbList().length')===0);
+  q('[data-cb="title"]').value='Пульмонолог <b>'; const L=D().querySelectorAll('[data-cb="label"]'); L[1].value=''; L[6].value='SpO2'; q('[data-cb="save"]').click();
+  const b=JSON.parse(w.eval('JSON.stringify(cbList()[0])'));
+  ok('Бланки: збережено назву й поля, порожній рядок пропущено, номери полів стабільні', b.fields.map(f=>f.id).join()==='f1,f3,f4,f5,f6,f7' && b.fields[5].label==='SpO2' && D().querySelectorAll('textarea').length===6 && !D().querySelector('.nshead b b'));
+  w.eval("document.getElementById('meta_pib').value='Тестова Людина Бланкова'");
+  const type=(f,v)=>{ const e=q(`textarea[data-cb="${f}"]`); e.value=v; e.dispatchEvent(new w.Event('input',{bubbles:true})); return e; };
+  type('f1','кашель'); const e7=type('f7','[96 /// 98] %');
+  ok('Бланки: текст іде в збереження пацієнта і повертається', w.eval(`(()=>{ const S=snap(); clearAll(true); const empty=!cbVals()['${b.id}']; restore(S); return empty && cbVals()['${b.id}'].f1==='кашель'; })()`));
+  w.eval(`cbFill('${b.id}')`); const t7=q('textarea[data-cb="f7"]'); t7.focus(); t7.setSelectionRange(3,3); t7.dispatchEvent(new w.MouseEvent('dblclick',{bubbles:true,cancelable:true}));
+  ok('Бланки: варіанти в тексті працюють', !!doc.getElementById('chDlg')); doc.querySelectorAll('#chDlg .ch-opt')[1].click(); ok('Бланки: обраний варіант зберігся', t7.value==='98 %' && w.eval(`cbVals()['${b.id}'].f7`)==='98 %', t7.value);
+  q('[data-cb="phr"]').click(); const P=()=>doc.getElementById('lexPanel');
+  ok('Бланки: у поля своє дерево фраз із його назвою', !!P() && P().querySelector('.lex-top').textContent==='Пульмонолог <b> — Скарги', P() && P().textContent.slice(0,80));
+  let n=0; const p0=w.print; w.print=()=>n++; q('[data-cb="print"]').click(); const pr=doc.getElementById('print');
+  ok('Бланки: друк лише заповнених полів, панель закрита', n===1 && pr.querySelectorAll('.cb-print').length===2 && pr.textContent.includes('Пульмонолог <b>') && !D() && !P(), pr.querySelectorAll('.cb-print').length);
+  ok('Бланки: опис пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.myblanks'));
+  w.print=p0; w.localStorage.removeItem('po.myblanks'); w.eval("lexTree=[]; PID=null; clearAll(true); document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''"); w.localStorage.removeItem('po.lexicon'); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

@@ -2770,6 +2770,12 @@ body.pop-ext .tn-card{display:none!important}
 @media print{.lex,.lex-btn{display:none!important}}
 /* 0.9.3.211: на ноутбуці панель фраз займає місце бічного меню, щоб форма не стискалась */
 @media (min-width:1100px) and (max-width:1699px){ body.lex-on #sidecol{display:none!important} body.lex-on section.form{grid-template-columns:minmax(0,1fr)!important} }
+/* 0.9.3.217 · мої бланки */
+body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(--lex-w,320px)}}
+.cb-item{display:flex;gap:8px;align-items:center;margin:0 0 6px}.cb-name{flex:1;text-align:left;white-space:normal}
+.cb-field{display:flex;flex-direction:column;gap:3px;margin:0 0 8px}.cb-field textarea{width:100%;box-sizing:border-box}
+#cbDlg input[type=text]{width:100%;box-sizing:border-box;margin:0 0 5px}
+@media print{#print .cb-text{white-space:pre-wrap;overflow-wrap:anywhere}#print .cb-sign{margin-top:18px;white-space:pre-wrap}}
 /* 0.9.3.216 · замок запису */
 .lk-bar{position:sticky;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 10px;background:var(--surface)}
 .lk-bar[hidden]{display:none}body.lk-on #panels{opacity:.65}
@@ -2814,7 +2820,7 @@ body.pop-ext .tn-card{display:none!important}
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.216 від 27.12.2026">v0.9.3.216 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.217 від 27.12.2026">v0.9.3.217 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5038,8 +5044,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.216', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.217', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.217', '27.12.2026', 'Нове: «Мої бланки» (Інструменти або Ctrl+K) — власні бланки з назвою й до восьми полів, із деревом фраз для кожного поля та друком.'],
   ['0.9.3.216', '27.12.2026', 'Нове: «Заблокувати запис» (Інструменти або Ctrl+K) — запис пацієнта не змінюється й не видаляється, доки ви його не розблокуєте. Друк і копіювання працюють.'],
   ['0.9.3.215', '27.12.2026', 'Нове: «Лист уточнених діагнозів» пацієнта (кнопка в розділі «Діагноз» або Ctrl+K): дати встановлення й зняття, МКХ-10, лікар, друк.'],
   ['0.9.3.214', '27.12.2026', 'Нове: варіанти прямо в тексті — «[2 тижнів /// 1 місяця]», подвійний клік обирає один або кілька. «За хворобою» → «Доповнити»: шаблон заповнює лише порожні поля.'],
@@ -6483,7 +6490,7 @@ async function fsReadJSON(dir, name){ try{ const fh = await dir.getFileHandle(na
 const FS_BTN_KEYS = ['btns', 'opts', 'ovr', 'hid'];
 const FS_FILES = (tpl, btn) => [
   ['Мої шаблони.json', 'po-my-templates', 'Свої шаблони хвороб, щоденників, схем лікування й аналізів', tpl, []],
-  ['Мої кнопки і фрази.json', 'po-my-buttons', 'Свої кнопки, додані й змінені формулювання (✎), сховані варіанти, пакети фраз, скорочення, вимоги до ШІ, «Мої фрази», дерево фраз, власні формулювання динаміки', btn, ['po.packs', 'po.abbr', 'po.aireq', 'po.myphrases', 'po.lexicon', 'po.reflist', 'po.dynPhrases', 'po.dynUse']],
+  ['Мої кнопки і фрази.json', 'po-my-buttons', 'Свої кнопки, додані й змінені формулювання (✎), сховані варіанти, пакети фраз, скорочення, вимоги до ШІ, «Мої фрази», дерево фраз, власні формулювання динаміки', btn, ['po.packs', 'po.abbr', 'po.aireq', 'po.myphrases', 'po.lexicon', 'po.reflist', 'po.myblanks', 'po.dynPhrases', 'po.dynUse']],
   ['Налаштування.json', 'po-settings', 'Лікар, відділення, заклад, профіль, папір і бланк, вигляд', null, FS_SET_KEYS],
   ['Перевірка вмісту.json', 'po-verify', 'Позначки «перевірено» для шаблонів, схем, критеріїв, норм і шкал', null, ['po.verify', 'po.vwho']]];
 function fsCustom(){ try{ return JSON.parse(localStorage.getItem('po.custom') || '{}') || {}; }catch(e){ return {}; } }
@@ -25666,6 +25673,7 @@ document.addEventListener('keydown', e=>{
    Клік по фразі вставляє її в поле, де стояв курсор. «#» — пропуск: Tab веде до наступного; незаповнений пропуск
    зупиняє перше натискання «Друк». Вузол: {t: текст, c: [підгілки]}. */
 const LEX_KEY = 'po.lexicon', LEX_MAX = 5000, LEX_DEPTH = 6;
+const LEX_AREA = '#panels, #cbDlg';   // де працюють пропуски, варіанти й дерево фраз
 const LEX_CHOICE = /\[[^\[\]]*\/\/\/[^\[\]]*\]/;   // «[а /// б]» — варіанти на вибір (742-text-choices.js)
 const LEX_GAP = new RegExp('#(?!\\d)|' + LEX_CHOICE.source);
 let lexLast = null, lexSel = null, lexEdit = false, lexClip = null;
@@ -25752,7 +25760,7 @@ function lexInsert(text){
   if (LEX_GAP.test(text)) lexSelectGap(el, a);
   return true;
 }
-document.addEventListener('focusin', e=>{ const t = e.target; if (!t || !mpIsField(t) || !t.closest('#panels')) return; lexLast = t;
+document.addEventListener('focusin', e=>{ const t = e.target; if (!t || !mpIsField(t) || !t.closest(LEX_AREA)) return; lexLast = t;
   const k = lexKeyOf(t); if (lexKey && k && k !== lexKey){ lexKey = k; lexSel = null; if (lexRedraw) lexRedraw(); } }, true);
 /* попередній (-1) або наступний (1) пропуск у полі, де стояв курсор */
 function lexGap(dir){
@@ -25766,12 +25774,12 @@ function lexGap(dir){
 }
 document.addEventListener('keydown', e=>{
   const t = e.target;
-  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest('#panels') && LEX_GAP.test(t.value)){
+  if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest(LEX_AREA) && LEX_GAP.test(t.value)){
     // щойно обраний або наступний пропуск; якщо курсор уже за останнім — звичайний Tab
     const re = new RegExp(LEX_GAP.source, 'g'); re.lastIndex = t.selectionEnd;
     if (re.test(t.value)){ e.preventDefault(); lexSelectGap(t, t.selectionEnd); }
   }
-  if (e.key === 'Tab' && e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest('#panels') && LEX_GAP.test(t.value.slice(0, t.selectionStart))){ e.preventDefault(); lexLast = t; lexGap(-1); }
+  if (e.key === 'Tab' && e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && t && mpIsField(t) && t.closest(LEX_AREA) && LEX_GAP.test(t.value.slice(0, t.selectionStart))){ e.preventDefault(); lexLast = t; lexGap(-1); }
   if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyL'){ e.preventDefault(); lexOpen(lexKeyOf(e.target) || lexKeyOf(lexLast)); }
 }, true);
 /* незаповнений пропуск: перше «Друк» (кнопка, Ctrl+P, меню) зупиняється з поясненням; копіювання лише попереджає */
@@ -25841,7 +25849,7 @@ function lexClose(){ const p = document.getElementById('lexPanel'); if (p) p.rem
 function lexOpen(key){
   if (document.getElementById('lexPanel')){ lexClose(); return; }
   lexKey = key || null; lexSel = null;
-  const ae = document.activeElement; if (ae && mpIsField(ae) && ae.closest('#panels')) lexLast = ae;
+  const ae = document.activeElement; if (ae && mpIsField(ae) && ae.closest(LEX_AREA)) lexLast = ae;
   const keep = e => e.preventDefault();   // клік по кнопці панелі не забирає курсор із поля
   const tree = h('div', {class:'lex-tree', role:'tree'});
   const inp = h('textarea', {rows:2, class:'lex-new', 'aria-label':'Текст фрази', placeholder:'Текст гілки або фрази; # — пропуск', maxlength:'1000'});
@@ -26166,7 +26174,7 @@ function chOpen(el, c){
   const f = dlg.querySelector('.ch-opt'); if (f) f.focus();
 }
 function chTry(el, e){
-  if (!el || !mpIsField(el) || !el.closest('#panels')) return;
+  if (!el || !mpIsField(el) || !el.closest(LEX_AREA)) return;
   const c = chAt(el, el.selectionStart); if (!c) return;
   e.preventDefault(); lexLast = el; chOpen(el, c);
 }
@@ -26298,6 +26306,125 @@ function lkNav(){
   }catch(e){}
   return r; }; }
 lkApply();
+/* ===== 0.9.3.217 · «Мої бланки»: власні бланки з полями (до 8) =====
+   Опис бланка — localStorage po.myblanks (і папка даних). Тексти пацієнта — приховане поле #cb_vals (JSON), тож
+   зберігаються з ним. У кожного поля своє дерево фраз; працюють пропуски «#» і варіанти «[а /// б]». */
+const CB_MAX = 30, CB_FIELDS = 8;
+const CB_BASE = ['Скарги', 'Анамнез хвороби', 'Анамнез життя', 'Об’єктивний статус', 'Діагноз', 'Рекомендації'];
+const cbStr = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
+function cbList(){
+  try{ const a = JSON.parse(localStorage.getItem('po.myblanks') || '[]');
+    return (Array.isArray(a) ? a : []).filter(b=>b && /^[a-z0-9]{1,20}$/.test(b.id) && Array.isArray(b.fields)).slice(0, CB_MAX)
+      .map(b=>({id:b.id, name:cbStr(b.name, 80) || 'Бланк', fields:b.fields.filter(f=>f && /^f[1-8]$/.test(f.id) && typeof f.label === 'string').slice(0, CB_FIELDS).map(f=>({id:f.id, label:f.label.slice(0, 60)}))}));
+  }catch(e){ return []; }
+}
+function cbStore(a){ try{ localStorage.setItem('po.myblanks', JSON.stringify(a)); if (typeof fsSchedule === 'function') fsSchedule(false); return true; }catch(e){ toast('Не вдалося зберегти бланк: сховище переповнене', 5000); return false; } }
+const cbInput = () => document.getElementById('cb_vals');
+function cbVals(){ try{ const o = JSON.parse(cbInput().value || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
+function cbSetVal(blank, field, text){
+  if (typeof lkAt === 'function' && lkAt(PID)){ toast('Запис заблоковано — бланк не зберігається', 3500); return; }
+  const o = cbVals(), b = o[blank] && typeof o[blank] === 'object' ? o[blank] : {};
+  if (text) b[field] = text; else delete b[field];
+  if (Object.keys(b).length) o[blank] = b; else delete o[blank];
+  cbInput().value = Object.keys(o).length ? JSON.stringify(o) : ''; autosave();
+}
+{ const x0 = lexFieldTitle; lexFieldTitle = function(key){
+  if (!key.startsWith('cb.')) return x0.apply(this, arguments);
+  const [, id, fid] = key.split('.'), b = cbList().find(x=>x.id === id), f = b && b.fields.find(x=>x.id === fid);
+  return b && f ? b.name + ' — ' + f.label : 'Мій бланк';
+}; }
+const cbClose = () => { const d = document.getElementById('cbDlg'); if (d) d.remove(); if (lexKey && lexKey.startsWith('cb.')) lexClose(); };
+function cbShell(title, ...body){
+  const old = document.getElementById('cbDlg'); if (old) old.remove();
+  const dlg = h('div', {id:'cbDlg', class:'navsheet packsheet', role:'dialog', 'aria-label':title},
+    h('div', {class:'nvbox'}, h('div', {class:'nshead'}, h('b', {}, title), h('button', {type:'button', class:'btn', 'data-cb':'close', onclick:cbClose}, 'Закрити')), ...body));
+  dlg.addEventListener('keydown', e=>{ if (e.key === 'Escape') cbClose(); });
+  document.body.append(dlg); return dlg;
+}
+/* список бланків */
+function cbOpen(){
+  const L = cbList();
+  cbShell('Мої бланки',
+    L.length ? h('div', {class:'cb-list'}, ...L.map(b=>h('div', {class:'cb-item'},
+      h('button', {type:'button', class:'btn cb-name', 'data-cb':'fill', onclick:()=>cbFill(b.id)}, b.name),
+      h('button', {type:'button', class:'more', 'data-cb':'edit', onclick:()=>cbEdit(b.id)}, 'Налаштувати'))))
+    : h('p', {class:'chips-hint'}, 'Бланків ще немає. Створіть свій: назва й до восьми полів.'),
+    h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', 'data-cb':'new', onclick:()=>cbEdit(null)}, '＋ Новий бланк')));
+}
+/* конструктор: назва й поля. Номер рядка — незмінний ідентифікатор поля, тож перейменування не губить фрази й тексти */
+function cbEdit(id){
+  const L = cbList(), b = L.find(x=>x.id === id);
+  if (!b && L.length >= CB_MAX){ toast('Більше ' + CB_MAX + ' бланків не створити'); return; }
+  const name = h('input', {type:'text', maxlength:'80', placeholder:'Наприклад: Консультація пульмонолога', 'aria-label':'Назва бланка', 'data-cb':'title'});
+  name.value = b ? b.name : '';
+  const rows = Array.from({length:CB_FIELDS}, (_, i)=>{
+    const e = h('input', {type:'text', maxlength:'60', 'aria-label':'Поле ' + (i + 1), 'data-cb':'label'});
+    const f = b && b.fields.find(x=>x.id === 'f' + (i + 1)); e.value = b ? (f ? f.label : '') : (CB_BASE[i] || ''); return e; });
+  const save = () => {
+    const nm = name.value.trim(), fields = rows.map((e, i)=>({id:'f' + (i + 1), label:e.value.trim()})).filter(f=>f.label);
+    if (!nm){ toast('Введіть назву бланка'); name.focus(); return; }
+    if (!fields.length){ toast('Потрібне хоча б одне поле'); return; }
+    const all = cbList(), rec = {id:b ? b.id : 'b' + Date.now().toString(36), name:nm, fields};
+    const i = all.findIndex(x=>x.id === rec.id); if (i < 0) all.push(rec); else all[i] = rec;
+    if (cbStore(all)) cbFill(rec.id);
+  };
+  const del = b ? h('button', {type:'button', class:'more', 'data-cb':'del', onclick:()=>{ if (!del.dataset.arm){ del.dataset.arm = '1'; del.textContent = 'Точно видалити бланк?'; setTimeout(()=>{ delete del.dataset.arm; del.textContent = 'Видалити бланк'; }, 3000); return; } cbStore(cbList().filter(x=>x.id !== b.id)); cbOpen(); }}, 'Видалити бланк') : null;
+  cbShell(b ? 'Налаштувати бланк' : 'Новий бланк',
+    h('label', {class:'cb-field'}, 'Назва бланка', name),
+    h('p', {class:'chips-hint'}, 'Поля бланка (до восьми). Порожні рядки не враховуються.'),
+    ...rows,
+    h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', 'data-cb':'save', onclick:save}, 'Зберегти бланк'), h('button', {type:'button', class:'btn', onclick:cbOpen}, 'Скасувати'), del));
+  name.focus();
+}
+/* заповнення для поточного пацієнта */
+let cbArm = 0;
+function cbFill(id){
+  const b = cbList().find(x=>x.id === id); if (!b){ cbOpen(); return; }
+  const vals = cbVals()[b.id] || {};
+  const areas = b.fields.map(f=>{
+    const e = h('textarea', {rows:'3', 'data-cb':f.id, 'aria-label':f.label});
+    e.value = cbStr(vals[f.id], 20000); e.dataset.lexKey = 'cb.' + b.id + '.' + f.id;
+    const put = () => cbSetVal(b.id, f.id, e.value);
+    e.addEventListener('input', put); e.addEventListener('change', put);
+    return {f, e};
+  });
+  const print = () => {
+    const filled = areas.filter(a=>a.e.value.trim());
+    if (!filled.length){ toast('Бланк порожній'); return; }
+    if (filled.some(a=>LEX_GAP.test(a.e.value)) && Date.now() > cbArm){ cbArm = Date.now() + 8000; toast('Лишились незаповнені «#» або варіанти «[… /// …]». Заповніть їх або натисніть «Друкувати» ще раз.', 6000); return; }
+    const nodes = [...filled.map(a=>h('div', {class:'cb-print'}, h('h3', {}, a.f.label), h('div', {class:'cb-text'}, g(a.e.value.trim())))),
+      h('p', {class:'cb-sign'}, 'Лікар: ' + (mv('doc') || '________________') + '    Підпис: ____________')];
+    cbClose(); printNode(b.name, nodes);
+  };
+  cbShell(b.name,
+    patientName() || PID ? null : h('p', {class:'chips-hint'}, 'Спершу впишіть ПІБ пацієнта — без нього текст не збережеться.'),
+    ...areas.map(a=>h('div', {class:'cb-field'}, h('b', {}, a.f.label), a.e,
+      h('button', {type:'button', class:'more lex-btn', 'data-cb':'phr', onclick:()=>{ lexLast = a.e; a.e.focus(); const key = a.e.dataset.lexKey;
+        if (!document.getElementById('lexPanel')) lexOpen(key); else { lexKey = key; lexSel = null; if (lexRedraw) lexRedraw(); } }}, '≡ Фрази'))),
+    h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', 'data-cb':'print', onclick:print}, 'Друкувати'), h('button', {type:'button', class:'btn', onclick:cbOpen}, 'До списку бланків')));
+}
+/* значення пацієнта й входи */
+{ const t = TABS.find(x=>x.id === 'dx'); if (t && t.panel) t.panel.append(h('input', {type:'hidden', id:'cb_vals', value:''})); }
+{ const x0 = clearAll; clearAll = function(){ const e = cbInput(); if (e) e.value = ''; return x0.apply(this, arguments); }; }
+{ const x0 = restore; restore = function(){ const d = document.getElementById('cbDlg'); if (d) cbClose(); return x0.apply(this, arguments); }; }
+function cbNav(){
+  const box = document.getElementById('tabs'); if (!box) return;
+  const gr = [...box.querySelectorAll('.tgrp')].find(x=>{ const l = x.querySelector('.tgl'); return l && l.textContent === 'Інструменти'; });
+  let b = document.getElementById('tab_cb');
+  if (!gr){ if (b) b.remove(); return; }
+  if (!b) b = h('button', {type:'button', class:'tab-act', role:'tab', 'aria-selected':'false', id:'tab_cb', 'data-ic':'📝', title:'Власні бланки: свої поля, друк', onclick:()=>cbOpen()}, '📝 Мої бланки');
+  if (b.parentElement !== gr){ const lab = gr.querySelector('.tgl'); if (lab) lab.after(b); else gr.prepend(b); }
+}
+{ const x0 = layoutTabs; layoutTabs = function(){ const r = x0.apply(this, arguments); try{ cbNav(); }catch(e){} return r; }; }
+try{ cbNav(); }catch(e){}
+{ const x0 = searchItems; searchItems = function(){ const L = x0.apply(this, arguments);
+  L.push({k:'Дія', t:'Мої бланки', s:'конструктор бланків консультація свій бланк', go:()=>cbOpen()});
+  cbList().forEach(b=>L.push({k:'Бланк', t:b.name, s:'мій бланк', go:()=>cbFill(b.id)})); return L; }; }
+{ const x0 = openActs; openActs = function(){ const r = x0.apply(this, arguments);
+  try{ const sh = document.querySelector('.actsheet'), list = sh && sh.querySelectorAll('.as-list')[0];
+    if (list && !list.querySelector('.as-cb')) list.append(h('button', {type:'button', class:'btn as-cb', onclick:()=>{ sh.remove(); document.body.style.overflow = ''; cbOpen(); }}, '📝 Мої бланки'));
+  }catch(e){}
+  return r; }; }
 </script>
 
 </body>
