@@ -229,6 +229,7 @@
     "736-json-fill.js",
     "737-modal-focus.js",
     "738-lexicon.js",
-    "739-first-run.js"
+    "739-first-run.js",
+    "740-referral-sheet.js"
  ]
 }

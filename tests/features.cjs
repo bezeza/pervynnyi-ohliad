@@ -2452,6 +2452,21 @@ ok('Ноутбук: верхній рядок може переноситись'
   const t=v=>w.eval(`(()=>{ sex='f'; const x=F('vitae.vx'); x.el.value=${JSON.stringify(v)}; F('vitae.preg').el.value=''; const r=isPregnant(); x.el.value=''; return r; })()`);
   ok('Аудит: акушерський анамнез не є поточною вагітністю', ['Вагітність 2, пологи 1','Вагітність 1 (2019 р.), пологи','Була вагітна двічі','Не вагітна'].every(v=>t(v)===false) && ['Вагітність 20 тижнів','Вагітність 12-13 тиж.','Вагітна, 12 тиж.'].every(v=>t(v)===true));
   w.eval('clearAll()'); }
+// 0.9.3.212: лист обстежень із галочками
+{ const keep=w.localStorage.getItem('po.patients'); w.localStorage.removeItem('po.reflist'); w.eval("switchDoc('ohl'); clearAll(true)");
+  const r=JSON.parse(w.eval(`(()=>{ const f=F('dx.plan'), all=rfAll(), id=i=>f.chips[i].id, L=loadStore; const st={a:{updated:Date.now(),snap:{c:{[id(5)]:{p:1},[id(7)]:{p:1}}}},b:{updated:Date.now(),snap:{c:{[id(7)]:{p:1}}}},old:{updated:Date.now()-200*864e5,snap:{c:{[id(9)]:{p:1}}}}}; loadStore=()=>st; const o={top:rfTop(3), want:[all[7],all[5],all[0]]}; loadStore=L; return JSON.stringify(o); })()`));
+  ok('Лист обстежень: спершу найчастіші за 90 днів', JSON.stringify(r.top)===JSON.stringify(r.want), JSON.stringify(r));
+  let n=0; const p0=w.print; w.print=()=>n++; w.eval('rfOpen()'); const D=()=>doc.getElementById('rfDlg');
+  ok('Лист обстежень: вікно з вибором і лімітом', !!D() && D().querySelectorAll('.rf-pick input:checked').length===22 && D().textContent.includes('Обрано 22 з 22'));
+  D().querySelector('.rf-add input').value='<b>Свій аналіз</b>'; [...D().querySelectorAll('.rf-add button')][0].click(); D().querySelector('[data-rf="print"]').click();
+  ok('Лист обстежень: понад ліміт не друкує', n===0 && !!D());
+  [...D().querySelectorAll('.rf-pick input:checked')][0].click(); D().querySelector('[data-rf="print"]').click(); const P=doc.getElementById('print');
+  ok('Лист обстежень: чотири копії, квадратики, HTML лишається текстом', n===1 && P.querySelectorAll('.rf-card').length===4 && P.querySelectorAll('.rf-card:first-child li .rf-box').length===22 && !P.querySelector('b:not(.rf-title)'), n);
+  w.eval("document.getElementById('meta_pib').value='Тестова Людина Петрівна'; setSel=0"); w.eval("pick(F('dx.plan'), [O(F('dx.plan').opts[0]).t])");
+  const two=w.eval("(()=>{ const s=rfSheet(rfTop(3),'a5',true); return [s.querySelectorAll('.rf-card').length, s.querySelector('.rf-card').textContent.includes('Тестова Людина'), [...s.querySelector('.rf-card').querySelectorAll('li .rf-box')].filter(x=>x.textContent==='✓').length, rfSheet(rfTop(3),'a6',false).textContent.includes('Тестова')].join(); })()");
+  ok('Лист обстежень: А5 з пацієнтом і відміченим планом; без позначки — без ПІБ', two==='2,true,1,false', two);
+  ok('Лист обстежень: вибір пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.reflist'));
+  w.print=p0; w.localStorage.removeItem('po.reflist'); w.eval("document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''; clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
