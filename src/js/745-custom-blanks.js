@@ -75,7 +75,7 @@ function cbFill(id){
   const vals = cbVals()[b.id] || {};
   const areas = b.fields.map(f=>{
     const e = h('textarea', {rows:'3', 'data-cb':f.id, 'aria-label':f.label});
-    e.value = cbStr(vals[f.id], 20000); e.dataset.lexKey = 'cb.' + b.id + '.' + f.id;
+    e.value = cbStr(vals[f.id], 20000); e.readOnly = !!(typeof lkAt === 'function' && lkAt(PID)); e.dataset.lexKey = 'cb.' + b.id + '.' + f.id;
     const put = () => cbSetVal(b.id, f.id, e.value);
     e.addEventListener('input', put); e.addEventListener('change', put);
     return {f, e};
@@ -90,8 +90,9 @@ function cbFill(id){
   };
   cbShell(b.name,
     patientName() || PID ? null : h('p', {class:'chips-hint'}, 'Спершу впишіть ПІБ пацієнта — без нього текст не збережеться.'),
+    areas.some(a=>a.e.readOnly) ? h('p', {class:'chips-hint'}, '🔒 Запис заблоковано: бланк можна лише переглянути й надрукувати.') : null,
     ...areas.map(a=>h('div', {class:'cb-field'}, h('b', {}, a.f.label), a.e,
-      h('button', {type:'button', class:'more lex-btn', 'data-cb':'phr', onclick:()=>{ lexLast = a.e; a.e.focus(); const key = a.e.dataset.lexKey;
+      h('button', {type:'button', class:'more lex-btn', 'data-cb':'phr', onclick:()=>{ if (a.e.readOnly){ toast('Запис заблоковано'); return; } lexLast = a.e; a.e.focus(); const key = a.e.dataset.lexKey;
         if (!document.getElementById('lexPanel')) lexOpen(key); else { lexKey = key; lexSel = null; if (lexRedraw) lexRedraw(); } }}, '≡ Фрази'))),
     h('div', {class:'acts2'}, h('button', {type:'button', class:'btn primary', 'data-cb':'print', onclick:print}, 'Друкувати'), h('button', {type:'button', class:'btn', onclick:cbOpen}, 'До списку бланків')));
 }

@@ -2569,6 +2569,16 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Бланки: друк лише заповнених полів, панель закрита', n===1 && pr.querySelectorAll('.cb-print').length===2 && pr.textContent.includes('Пульмонолог <b>') && !D() && !P(), pr.querySelectorAll('.cb-print').length);
   ok('Бланки: опис пишеться в папку даних', Array.from(w.eval("FS_FILES({}, {}).find(x=>x[0]==='Мої кнопки і фрази.json')[4]")).includes('po.myblanks'));
   w.print=p0; w.localStorage.removeItem('po.myblanks'); w.eval("lexTree=[]; PID=null; clearAll(true); document.getElementById('meta_pib').value=''; document.getElementById('print').innerHTML=''"); w.localStorage.removeItem('po.lexicon'); }
+// 0.9.3.218: аудит нового
+{ w.eval("switchDoc('ohl'); PID=null; clearAll(true)"); const keep=w.eval('JSON.stringify(loadStore())');
+  w.eval("document.getElementById('meta_pib').value='Тестова Людина Аудит'; applyPreset(PRESETS[0], HV.cards[0]); document.querySelector('.stsheet')&&document.querySelector('.stsheet').remove(); lkSet(true)");
+  const sig=()=>w.eval("JSON.stringify([F('dx.osn').el.value, Object.entries(snap().c).map(x=>x[0]+x[1].p).sort(), Object.entries(snap().f).filter(x=>x[0]!=='meta_dt')])"), a=sig();
+  w.eval("applyPreset(PRESETS[2], HV.cards[2])"); doc.getElementById('allNorm').click(); w.eval('undoLast()');
+  ok('Аудит: під замком шаблон, «Норма всюди» й «Скасувати» не чіпають форму', sig()===a && !doc.querySelector('.stsheet'));
+  w.eval("cbStore([{id:'b9',name:'Б',fields:[{id:'f1',label:'П'}]}]); cbFill('b9')"); ok('Аудит: під замком свій бланк лише для читання', doc.querySelector('#cbDlg textarea').readOnly===true);
+  w.eval("cbClose(); lkSet(false); cbFill('b9')"); ok('Аудит: після розблокування бланк знову редагується', doc.querySelector('#cbDlg textarea').readOnly===false); w.eval('cbClose()');
+  ok('Аудит: довгий пункт листа обстежень рахується за кілька рядків', w.eval("rfLines(['ЗАК','"+'д'.repeat(120)+"'], {})")===4);
+  w.localStorage.removeItem('po.myblanks'); w.eval(`saveStore(${keep}); PID=null; clearAll(true); document.getElementById('meta_pib').value=''`); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

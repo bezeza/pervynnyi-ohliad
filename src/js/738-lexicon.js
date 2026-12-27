@@ -73,6 +73,7 @@ function lexSelectGap(el, from){
   el.focus(); el.setSelectionRange(m.index, m.index + m[0].length); return true;
 }
 function lexInsert(text){
+  if (lexLast && lexLast.readOnly){ toast('Запис заблоковано'); return false; }
   const el = lexLast;
   if (!el || !el.isConnected || el.closest('[hidden]')){ toast('Спершу поставте курсор у текстове поле форми'); return false; }
   let a = el.selectionStart, b = el.selectionEnd;
