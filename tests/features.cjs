@@ -2675,6 +2675,14 @@ ok('Ноутбук: верхній рядок може переноситись'
   ok('Часті: зʼявляються після двох відміток', !!Br('Часті')); Br('Часті').click();
   ok('Часті: пункт підписаний розділом і відмічений так само', !!V(/Органи дихання: .*коробковий/) && V(/Органи дихання: .*коробковий/).textContent.startsWith('☑'));
   w.eval("tvSet(false); localStorage.removeItem('po.freq'); clearAll(true)"); }
+// 0.9.3.226: свої шаблони з дерева
+{ w.eval("switchDoc('ohl'); clearAll(true); lfOpen.clear(); tvSet(false); goTab('dyh'); tvSet(true)");
+  const tv=doc.getElementById('treeView'), Br=t=>[...tv.querySelectorAll('.lex-t.br')].find(b=>b.textContent.replace(/ · \d+$/,'')===t);
+  w.eval("PRESETS.push({key:'__tv', name:'Мій набір для тесту', custom:true, group:'my', skarhy:[], set:{}})");
+  w.eval("tvDraw()"); Br('Мої шаблони').click();
+  ok('Дерево: свої шаблони окремою гілкою', [...tv.querySelectorAll('.lf-v')].some(b=>/Мій набір для тесту/.test(b.textContent)));
+  tv.querySelector('[data-tv="tpl"]').click(); ok('Дерево: «Зберегти як шаблон» веде в «Мої шаблони»', tv.hidden && w.eval("TABS[active]===TPL"));
+  w.eval("PRESETS.splice(PRESETS.findIndex(p=>p.key==='__tv'),1); tvSet(false); goTab('dyh'); clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
