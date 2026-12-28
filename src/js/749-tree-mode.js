@@ -1,7 +1,7 @@
 /* ===== 0.9.3.223 · «Пунктики | Дерево»: два способи заповнювати той самий огляд =====
    «Дерево» займає місце форми: ліворуч етап → розділ → пункт → варіант із пошуком, праворуч готовий текст.
    Варіант натискає ту саму кнопку, що й у формі. Цифри, власні слова й свої варіанти — теж у дереві. */
-let tvOn = false, tvQuery = '';
+let tvOn = false, tvQuery = '', tvLastSec = '';
 try{ tvOn = localStorage.getItem('po.view') === 'tree'; }catch(e){}
 try{ if (typeof FS_SET_KEYS !== 'undefined' && !FS_SET_KEYS.includes('po.view')) FS_SET_KEYS.push('po.view'); }catch(e){}
 const TV_SEG = h('div', {class:'tvseg vseg', id:'tvSeg', role:'group', 'aria-label':'Як заповнювати'});
@@ -20,6 +20,8 @@ function tvAll(list, on){ list.forEach(n=>{ if (n.c){ on ? lfOpen.add(n.id) : lf
 function tvFilter(list, words, path){
   return list.map(n=>{ const p = path + ' ' + tvNorm(n.t);
     if (words.every(w=>p.includes(w))) return n;
+    if (n.typed){ const hit = n.typed.filter(f=>words.every(w=>tvNorm(p + ' ' + (f.label || '') + ' ' + tvCtrls(f).map(c=>c.getAttribute('aria-label') || '').join(' ')).includes(w)));
+      return hit.length ? Object.assign({}, n, {typed:hit}) : null; }
     if (!n.c) return null;
     const c = tvFilter(n.c, words, p); return c.length ? Object.assign({}, n, {c}) : null; }).filter(Boolean);
 }
@@ -75,7 +77,7 @@ function tvTree(){
 function tvField(f){
   return h('div', {class:'tv-field'}, h('span', {class:'tv-lab'}, String(f.label || '').replace(/\s*\(.*?\)\s*$/, '')), ...tvCtrls(f).map((src, k)=>{
     const p = src.cloneNode(false); p.removeAttribute('id'); p.removeAttribute('style'); p.value = src.value;
-    p.setAttribute('aria-label', src.getAttribute('aria-label') || f.label || ''); p.dataset.src = f.label + k;
+    p.setAttribute('aria-label', src.getAttribute('aria-label') || f.label || ''); p.dataset.src = f.label + k; p.readOnly = !!lkAt(PID) || src.readOnly;
     ['input', 'change'].forEach(ev=>p.addEventListener(ev, ()=>{ if (lkStop()){ p.value = src.value; return; } src.value = p.value; src.dispatchEvent(new Event(ev, {bubbles:true})); if (ev === 'input') tvShowText(); }));
     return p; }));
 }
@@ -93,7 +95,9 @@ tvText.before(tvWarn);
 function tvShowText(force){
   const locked = !!lkAt(PID);
   tvText.setAttribute('contenteditable', locked ? 'false' : 'true');
-  if (force || document.activeElement !== tvText) tvText.innerHTML = document.getElementById('out').innerHTML;
+  const out = document.getElementById('out');
+  if (force || document.activeElement !== tvText) tvText.innerHTML = out.innerHTML;
+  tvText.classList.toggle('empty', !itext(out).trim());
   tvWarn.hidden = !dirty;
 }
 tvText.addEventListener('input', ()=>{ const out = document.getElementById('out'); out.innerHTML = tvText.innerHTML; out.dispatchEvent(new Event('input', {bubbles:true})); tvWarn.hidden = !dirty; });
@@ -134,6 +138,8 @@ function tvDraw(){
 }
 function tvReveal(){
   const sec = TABS[active]; if (!sec) return;
+  if (tvQuery && tvLastSec !== sec.id){ tvQuery = ''; tvFind.value = ''; }   /* перейшли в інший розділ — старий пошук не ховає його */
+  tvLastSec = sec.id;
   tvTree().forEach(s=>s.c.forEach(n=>{ if (n.id === sec.id){ lfOpen.add(s.id); lfOpen.add(n.id); } }));
   tvDraw();
   const b = [...tvList.querySelectorAll('.lex-t.br')].find(x=>x.textContent.replace(/ · \d+$/, '') === sec.title);
@@ -147,6 +153,14 @@ function tvSet(on, keep){
 { const x0 = show; show = function(){ const r = x0.apply(this, arguments); try{ if (tvOn) tvReveal(); else tvDraw(); }catch(e){ poErr(e, 'дерево: розділ'); } return r; }; }
 { let t = 0; const sync = e => { if (!tvOn || !(e.target && e.target.closest && e.target.closest('#panels, .docbar, #ptbar'))) return; clearTimeout(t); t = setTimeout(tvDraw, 60); };
   document.addEventListener('click', sync); document.addEventListener('change', sync); }
+/* новий пацієнт, інший запис, шаблон, «Норма», скасування — усе закінчується update(): дерево йде слідом за формою */
+{ let t = 0; onUpdate('749-tree', ()=>{
+  if (!tvOn && !(lexFull && lexRedraw)) return;
+  clearTimeout(t); t = setTimeout(()=>{ try{ if (tvOn && !tvList.querySelector('.tv-own')) tvDraw(); if (lexFull && lexRedraw) lexRedraw(); }catch(e){ poErr(e, 'дерево: оновлення'); } }, 60); }); }
+/* свої варіанти видно й у «Повному» дереві бічної панелі */
+{ const x0 = lexFullTree; lexFullTree = function(){
+  return x0.apply(this, arguments).map(stage=>Object.assign({}, stage, {c:stage.c.map(n=>{ const sec = SECTIONS.find(s=>s.id === n.id);
+    return Object.assign({}, n, {c:n.c.map(f=>{ const x = tvOwn(sec, f); return Object.assign({}, x, {c:x.c.map(l=>l.words ? Object.assign({}, l, {tools:null}) : l)}); })}); })})); }; }
 /* перехід до конкретного поля (пошук Ctrl+K, «Перевірка») веде у форму */
 { const x0 = goTab; goTab = function(id, fld){ if (fld && tvOn) tvSet(false, false); return x0.apply(this, arguments); }; }
 { const x0 = searchItems; searchItems = function(){ return x0.apply(this, arguments).map(it=>it.k === 'Дія' || it.k === 'Розділ' || it.k === 'Хвороба' ? it : Object.assign({}, it, {go:()=>{ if (tvOn) tvSet(false, false); it.go(); }})); }; }

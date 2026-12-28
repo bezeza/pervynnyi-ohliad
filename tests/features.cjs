@@ -2709,6 +2709,24 @@ ok('Ноутбук: верхній рядок може переноситись'
   const v=tv.querySelector('.lf-v.on'); ok('Вигляд дерева: квадратик окремим значком, текст пункту без змін', !!v.querySelector('.lf-mark') && v.textContent.startsWith('☑ '));
   ok('Вигляд дерева: лічильник на гілці', !!tv.querySelector('.lf-n') && / · \d+$/.test(tv.querySelector('.lf-n').textContent));
   w.eval("tvSet(false); clearAll(true)"); }
+// 0.9.3.231: аудит дерева
+{ const sleep=ms=>new Promise(r=>w.setTimeout(r,ms));
+  w.eval("switchDoc('ohl'); newPatient(); lfOpen.clear(); tvSet(false); goTab('dyh'); tvSet(true)"); const tv=doc.getElementById('treeView');
+  const on=()=>[...tv.querySelectorAll('.lf-v.on')].filter(b=>/коробковий/.test(b.textContent)).length;
+  ok('Аудит: порожній «Готовий текст» пояснено', tv.querySelector('.tv-text').classList.contains('empty') || !!w.eval("itext(document.getElementById('out')).trim()"));
+  ok('Аудит: обовʼязкове значення не рахується як вибір', !tv.querySelector('.lf-n'), [...tv.querySelectorAll('.lf-n')].map(x=>x.closest('.lex-t').textContent).join());
+  tv.querySelector('[data-tv="expand"]').click(); [...tv.querySelectorAll('.lf-v')].find(b=>/коробковий/.test(b.textContent)).click(); await sleep(150);
+  w.eval('newPatient()'); await sleep(200); w.eval("goTab('dyh')"); await sleep(100);
+  ok('Аудит: після «Новий пацієнт» дерево без старих відміток', on()===0 && !/коробковий/.test(tv.querySelector('.tv-text').textContent), on());
+  w.eval("F('dyh.ausc'); undefined"); w.eval("(()=>{ const f=SECTIONS.find(s=>s.id==='dyh').fields.find(f=>f.type==='sel' && f.opts.some(o=>/коробковий/.test(O(o).l||O(o).t))); f.el.value=String(f.opts.findIndex(o=>/коробковий/.test(O(o).l||O(o).t))); update(); })()"); await sleep(200);
+  ok('Аудит: зміна у формі зсередини програми видна в дереві', on()===1 && /коробковий/i.test(tv.querySelector('.tv-text').textContent), on());
+  const find=doc.getElementById('tvFind'), type=v=>{ find.value=v; find.dispatchEvent(new w.Event('input',{bubbles:true})); };
+  type('сатурац'); ok('Аудит: пошук знаходить поля з цифрами', !!tv.querySelector('.tv-fields input'), tv.querySelector('.tv-list').textContent.slice(0,80));
+  w.eval("goTab('ssc')"); ok('Аудит: інший розділ — старий пошук очищено', find.value==='');
+  w.eval("goTab('dyh'); const f=document.getElementById('meta_pib'); f.value='Тестовий Тест Тестович'; f.dispatchEvent(new Event('input',{bubbles:true})); savePatient(true); lkSet(true); tvDraw()");
+  tv.querySelector('[data-tv="expand"]').click(); const inp=[...tv.querySelectorAll('.tv-fields input, .tv-fields textarea')];
+  ok('Аудит: заблокований запис — поля в дереві лише для читання', inp.length>0 && inp.every(x=>x.readOnly), inp.filter(x=>!x.readOnly).length);
+  w.eval("lkSet(false); tvSet(false); newPatient()"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
