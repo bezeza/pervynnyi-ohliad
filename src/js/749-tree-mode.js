@@ -32,9 +32,17 @@ const tvCtrls = f => [...f.wrapEl.querySelectorAll('textarea, input:not([type=se
 /* поле «своїми словами» розділу — туди лягають власні варіанти */
 const tvWords = sec => { const L = sec.fields.filter(f=>f.type === 'text' && f.el && tvSeen(f)); return L.find(f=>f.id === 'dod') || L[0] || null; };
 const tvRe = t => new RegExp('(^|[,.;\\n]\\s*)' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s*($|[,.;\\n]))');
+/* зняти фразу разом із її розділовим знаком, не чіпаючи решти набраного лікарем */
+function tvCut(v, m){
+  const at = m.index + m[1].length, sep = v.slice(at + m[0].length - m[1].length).match(/^[ \t]*[,.;]?[ \t]*/)[0];
+  let left = v.slice(0, at), rest = v.slice(at + m[0].length - m[1].length + sep.length);
+  if (rest[0] === '\n' && (!left || left.endsWith('\n'))) rest = rest.slice(1);
+  if (!rest || (!sep.trim() && rest[0] === '\n')) left = left.replace(rest ? /[ \t,;]+$/ : /[\s,;]+$/, '');
+  return left + rest;
+}
 function tvToggle(f, t){
-  const v = f.el.value, re = tvRe(t);
-  f.el.value = re.test(v) ? v.replace(re, '$1').replace(/([,;])\s*(?=[,;.])/g, '').replace(/^[\s,;]+|[\s,;]+$/g, '')
+  const v = f.el.value, m = tvRe(t).exec(v);
+  f.el.value = m ? tvCut(v, m)
     : v.trim() ? v.replace(/[\s,]+$/, '') + (/[.!?;:]\s*$/.test(v) ? ' ' : ', ') + t : t;
   f.el.dispatchEvent(new Event('input', {bubbles:true}));
 }

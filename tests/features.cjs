@@ -2727,6 +2727,14 @@ ok('Ноутбук: верхній рядок може переноситись'
   tv.querySelector('[data-tv="expand"]').click(); const inp=[...tv.querySelectorAll('.tv-fields input, .tv-fields textarea')];
   ok('Аудит: заблокований запис — поля в дереві лише для читання', inp.length>0 && inp.every(x=>x.readOnly), inp.filter(x=>!x.readOnly).length);
   w.eval("lkSet(false); tvSet(false); newPatient()"); }
+// 0.9.3.232: другий аудит дерева
+{ const cases=[['кашель вночі. власна. ще щось','кашель вночі. ще щось'],['власна, далі','далі'],['перше, власна','перше'],['кашель вночі. власна','кашель вночі.'],['а, власна; б','а, б'],['рядок один\nвласна\nрядок три','рядок один\nрядок три'],['перший, власна\nдругий','перший\nдругий'],['власна',''],['т.д., власна, ще','т.д., ще']];
+  w.eval("switchDoc('ohl'); newPatient()"); const bad=[];
+  cases.forEach(([a,b])=>{ w.__a=a; const r=w.eval("(()=>{ const f=F('dyh.dod'); f.el.value=__a; tvToggle(f,'власна'); return f.el.value; })()"); if(r!==b) bad.push(JSON.stringify([a,r])); });
+  ok('Аудит 2: свій варіант знімається без зайвих знаків', !bad.length, bad.join(' '));
+  const css=[...doc.querySelectorAll('style')].map(s=>s.textContent).join('').replace(/\n\s*/g,'');
+  ok('Аудит 2: на телефоні праву колонку сховано', /\.tv \.tv-right\{display:none\}/.test(css));
+  w.eval("newPatient()"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

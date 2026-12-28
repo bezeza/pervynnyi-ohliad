@@ -2911,12 +2911,19 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 .lex-tree .tv-typed{display:inline-block;margin:2px 0 6px 34px}
 .tv-bar input{flex:1 1 100%}
 .tv-text.empty::before{content:'Відмітьте що-небудь у дереві — тут зʼявиться текст.';color:var(--muted);font-weight:400}
+
+/* телефон: текст уже є в смузі внизу й у вкладці «Текст»; кнопки — під палець */
+@media screen and (max-width:899px){
+  .tv .tv-right{display:none}
+  .tv .lex-tree .lex-tw{min-height:40px}
+  .tv .tv-bar .btn,.tv .tv-typed{min-height:40px}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.231 від 28.12.2026">v0.9.3.231 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.232 від 28.12.2026">v0.9.3.232 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5140,8 +5147,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.231', VDATE = '28.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.232', VDATE = '28.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.232', '28.12.2026', 'Дерево: свій варіант знімається без зайвих крапок і порожніх рядків; на телефоні більші кнопки, текст — у смузі внизу.'],
   ['0.9.3.231', '28.12.2026', 'Виправлення дерева: не показує старі відмітки після нового пацієнта чи шаблону; пошук знаходить тиск і сатурацію; замок, порожній текст, лічильники.'],
   ['0.9.3.230', '28.12.2026', 'Дерево виглядає охайніше: лінії гілок, квадратики, виразні рівні й лічильники.'],
   ['0.9.3.229', '27.12.2026', '«Пунктики | Дерево» тепер і на телефоні: великі рядки, текст під деревом.'],
@@ -26772,9 +26780,17 @@ const tvCtrls = f => [...f.wrapEl.querySelectorAll('textarea, input:not([type=se
 /* поле «своїми словами» розділу — туди лягають власні варіанти */
 const tvWords = sec => { const L = sec.fields.filter(f=>f.type === 'text' && f.el && tvSeen(f)); return L.find(f=>f.id === 'dod') || L[0] || null; };
 const tvRe = t => new RegExp('(^|[,.;\\n]\\s*)' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s*($|[,.;\\n]))');
+/* зняти фразу разом із її розділовим знаком, не чіпаючи решти набраного лікарем */
+function tvCut(v, m){
+  const at = m.index + m[1].length, sep = v.slice(at + m[0].length - m[1].length).match(/^[ \t]*[,.;]?[ \t]*/)[0];
+  let left = v.slice(0, at), rest = v.slice(at + m[0].length - m[1].length + sep.length);
+  if (rest[0] === '\n' && (!left || left.endsWith('\n'))) rest = rest.slice(1);
+  if (!rest || (!sep.trim() && rest[0] === '\n')) left = left.replace(rest ? /[ \t,;]+$/ : /[\s,;]+$/, '');
+  return left + rest;
+}
 function tvToggle(f, t){
-  const v = f.el.value, re = tvRe(t);
-  f.el.value = re.test(v) ? v.replace(re, '$1').replace(/([,;])\s*(?=[,;.])/g, '').replace(/^[\s,;]+|[\s,;]+$/g, '')
+  const v = f.el.value, m = tvRe(t).exec(v);
+  f.el.value = m ? tvCut(v, m)
     : v.trim() ? v.replace(/[\s,]+$/, '') + (/[.!?;:]\s*$/.test(v) ? ' ' : ', ') + t : t;
   f.el.dispatchEvent(new Event('input', {bubbles:true}));
 }
