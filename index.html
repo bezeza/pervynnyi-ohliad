@@ -2861,6 +2861,8 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 .tv-text[contenteditable="true"]{border:1px dashed var(--line);border-radius:var(--r-s);padding:6px}
 .tv-warn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:var(--fs-1);color:#8a5a00}
 .tv-warn[hidden]{display:none}
+
+.lf-tag{margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-1);color:var(--muted);font-weight:400}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2871,7 +2873,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.224 від 27.12.2026">v0.9.3.224 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.225 від 27.12.2026">v0.9.3.225 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5095,8 +5097,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.224', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.225', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.225', '27.12.2026', 'Дерево: угорі гілка «Часті» — те, що ви відмічаєте найчастіше.'],
   ['0.9.3.224', '27.12.2026', 'У режимі «Дерево»: цифри й свої слова, власні варіанти в будь-якій гілці, керування з клавіатури, правка готового тексту.'],
   ['0.9.3.223', '27.12.2026', 'Перемикач «Пунктики | Дерево»: заповнювати кнопками форми або деревом із пошуком і готовим текстом поруч.'],
   ['0.9.3.222', '27.12.2026', 'Дерево фраз: значки «+ / −» з лініями; «Повне» — увесь огляд деревом, клік по варіанту натискає кнопку у формі.'],
@@ -26676,7 +26679,7 @@ function lexFullDraw(tree, redraw, keep){
 function lfRow(n, redraw, keep, force, extra){
 
     if (!n.c) return h('div', {class:'lex-n', role:'treeitem', 'aria-selected':n.on ? 'true' : 'false'}, h('div', {class:'lex-r'},
-      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, (n.on ? '☑ ' : '☐ ') + n.t), n.tools ? n.tools() : null));
+      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : '') + (n.cls ? ' ' + n.cls : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, (n.on ? '☑ ' : '☐ ') + n.t, n.tag ? h('span', {class:'lf-tag'}, n.tag) : ''), n.tools ? n.tools() : null));
     const open = force || lfOpen.has(n.id), count = lfCount(n), flip = ()=>{ open ? lfOpen.delete(n.id) : lfOpen.add(n.id); redraw(); };
     return h('div', {class:'lex-n', role:'treeitem', 'aria-expanded':open ? 'true' : 'false'}, h('div', {class:'lex-r'},
       h('button', {type:'button', class:'lex-tw', 'aria-label':(open ? 'Згорнути ' : 'Розгорнути ') + n.t, onmousedown:keep, onclick:flip}, lexBox(open)),
@@ -26801,13 +26804,15 @@ tvFind.addEventListener('keydown', e=>{
   if (e.key === 'ArrowDown'){ e.preventDefault(); tvRows()[0]?.focus(); }
   else if (e.key === 'Enter'){ e.preventDefault(); tvList.querySelector('.lf-v')?.click(); }
 });
+/* доповнення дерева: tree(вузли) → вузли; draw() — після перемальовування */
+const TV_HOOKS = {tree:[], draw:[]};
 function tvDraw(){
   const show_ = tvOn && tvHas(active);
   TV.hidden = !show_; document.body.classList.toggle('treeview', show_);
   TV_SEG.replaceChildren(...[[false, 'Пунктики'], [true, 'Дерево']].map(([on, l])=>h('button', {type:'button', 'aria-pressed':tvOn === on ? 'true' : 'false', onclick:()=>tvSet(on)}, l)));
   if (!show_) return;
   const words = tvNorm(tvQuery.trim()).split(/\s+/).filter(Boolean);
-  let full = tvTree(); if (words.length) full = tvFilter(full, words, '');
+  let full = tvTree(); TV_HOOKS.tree.forEach(fn=>{ try{ full = fn(full); }catch(e){ poErr(e, 'дерево: доповнення'); } }); if (words.length) full = tvFilter(full, words, '');
   /* перемальовування не забирає курсор: повертаємо фокус на той самий рядок або поле */
   const top = tvList.scrollTop, ae = document.activeElement, SEL = 'button.lex-t, .tv-fields input, .tv-fields textarea';
   const at = ae && tvList.contains(ae) ? [...tvList.querySelectorAll(SEL)].indexOf(ae) : -1, pos = at >= 0 ? ae.selectionStart : null;
@@ -26816,6 +26821,7 @@ function tvDraw(){
   tvList.scrollTop = top;
   if (at >= 0){ const el = tvList.querySelectorAll(SEL)[at]; if (el){ el.focus({preventScroll:true}); if (pos != null) try{ el.setSelectionRange(pos, pos); }catch(e){} } }
   tvShowText();
+  TV_HOOKS.draw.forEach(fn=>{ try{ fn(); }catch(e){ poErr(e, 'дерево: доповнення'); } });
 }
 function tvReveal(){
   const sec = TABS[active]; if (!sec) return;
@@ -26836,6 +26842,25 @@ function tvSet(on, keep){
 { const x0 = goTab; goTab = function(id, fld){ if (fld && tvOn) tvSet(false, false); return x0.apply(this, arguments); }; }
 { const x0 = searchItems; searchItems = function(){ return x0.apply(this, arguments).map(it=>it.k === 'Дія' || it.k === 'Розділ' || it.k === 'Хвороба' ? it : Object.assign({}, it, {go:()=>{ if (tvOn) tvSet(false, false); it.go(); }})); }; }
 try{ tvDraw(); }catch(e){ poErr(e, 'дерево: запуск'); }
+/* ===== 0.9.3.225 · «Часті» вгорі дерева =====
+   Лічимо лише назви пунктів, які лікар відмічає в дереві (без пацієнтів і дат); від двох разів — у «Часті». */
+const TF_KEY = 'po.freq';
+function tfLoad(){ try{ const o = JSON.parse(localStorage.getItem(TF_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
+function tfCount(id){ const o = tfLoad(); o[id] = (+o[id] || 0) + 1;
+  const top = Object.entries(o).sort((a,b)=>b[1] - a[1]).slice(0, 300);
+  try{ localStorage.setItem(TF_KEY, JSON.stringify(Object.fromEntries(top))); }catch(e){} }
+TV_HOOKS.tree.push(full=>{
+  const freq = tfLoad(), found = [];
+  const walk = (n, sec, field) => {
+    if (n.c) return Object.assign({}, n, {c:n.c.map(x=>walk(x, sec, field || n.id))});
+    const id = field + '|' + n.t, leaf = Object.assign({}, n, {act:()=>{ const was = n.on; n.act(); if (!was) tfCount(id); }});
+    if (freq[id] >= 2) found.push({n:freq[id], leaf:Object.assign({}, leaf, {t:sec + ': ' + n.t, tools:null})});
+    return leaf;
+  };
+  const out = full.map(stage=>Object.assign({}, stage, {c:stage.c.map(sec=>Object.assign({}, sec, {c:sec.c.map(f=>f.typed ? f : walk(f, sec.t, ''))}))}));
+  if (found.length) out.unshift({id:'~freq', t:'Часті', c:found.sort((a,b)=>b.n - a.n).slice(0, 12).map(x=>x.leaf)});
+  return out;
+});
 </script>
 
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>

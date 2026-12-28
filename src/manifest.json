@@ -239,6 +239,7 @@
     "746-backup-defs.js",
     "747-group-tabs.js",
     "748-lex-full.js",
-    "749-tree-mode.js"
+    "749-tree-mode.js",
+    "750-tree-frequent.js"
  ]
 }
