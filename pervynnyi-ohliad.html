@@ -26903,7 +26903,8 @@ TV_HOOKS.tree.push(full=>{
     const was = tvWas(field, n);
     return was === null || was === !!n.on ? n : Object.assign({}, n, {cls:n.on ? 'lf-new' : 'lf-gone', tag:n.on ? 'нове' : 'було'});
   };
-  return full.map(stage=>Object.assign({}, stage, {c:stage.c.map(sec=>sec.id[0] === '~' ? sec : Object.assign({}, sec, {c:sec.c.map(f=>walk(f, ''))}))}));
+  /* «Часті» й «Мої шаблони» — гілки без розділів, їх не порівнюємо */
+  return full.map(stage=>stage.id[0] === '~' ? stage : Object.assign({}, stage, {c:stage.c.map(sec=>Object.assign({}, sec, {c:sec.c.map(f=>walk(f, ''))}))}));
 });
 const tvLike = h('button', {type:'button', class:'btn sm', 'data-tv':'like', hidden:'', onclick:()=>{ likePrevious(); tvDraw(); }}, 'Як минулий запис');
 $('#treeView .tv-bar').append(tvLike);
