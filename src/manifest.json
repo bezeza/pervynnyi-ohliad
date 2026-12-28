@@ -241,6 +241,7 @@
     "748-lex-full.js",
     "749-tree-mode.js",
     "750-tree-frequent.js",
-    "751-tree-sets.js"
+    "751-tree-sets.js",
+    "752-tree-diary.js"
  ]
 }

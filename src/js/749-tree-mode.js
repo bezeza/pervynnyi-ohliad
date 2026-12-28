@@ -53,7 +53,7 @@ function tvInput(value, done){
 function tvOwn(sec, node){
   const words = tvWords(sec), key = node.id; if (!words) return node;
   const mine = ((lexRootOf(key) || {}).c || []).filter(x=>!x.c.length);
-  const leaves = mine.map(x=>({t:x.t, on:tvRe(x.t).test(words.el.value), act:()=>tvToggle(words, x.t), tools:()=>{
+  const leaves = mine.map(x=>({words:words.el.id, t:x.t, on:tvRe(x.t).test(words.el.value), act:()=>tvToggle(words, x.t), tools:()=>{
     const id = key + '|' + x.t;
     if (tvRename === id) return tvInput(x.t, v=>{ const t = v.trim(); if (t) x.t = t.slice(0, 1000); lexSave(); tvRename = null; tvDraw(); });
     return h('span', {class:'tv-mine'},
