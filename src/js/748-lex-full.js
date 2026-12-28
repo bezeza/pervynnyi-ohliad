@@ -7,7 +7,7 @@ const lfOpen = new Set();
 const lexBox = open => h('span', {class:'lex-box' + (open === undefined ? ' leaf' : ''), 'aria-hidden':'true'}, open === undefined ? '' : open ? '−' : '+');
 function lfField(sec, f){
   const lab = String(f.label || sec.title).replace(/\s*\(.*?\)\s*$/, ''), opt = i => O(f.opts[i]);
-  if (f.type === 'sel') return {id:sec.id + '.' + f.id, t:lab, c:f.opts.map((o, i)=>({t:g(String(opt(i).l || opt(i).t || '')), on:f.el.value === String(i), act:()=>{
+  if (f.type === 'sel') return {id:sec.id + '.' + f.id, t:lab, c:f.opts.map((o, i)=>({t:g(String(opt(i).l || opt(i).t || '')), on:f.el.value === String(i), fixed:!!f.headOnly, act:()=>{
     f.el.value = f.el.value === String(i) && !f.headOnly ? '' : String(i);
     f.el.dispatchEvent(new Event('input', {bubbles:true})); f.el.dispatchEvent(new Event('change', {bubbles:true})); }}))};
   const leaf = i => ({t:g(String(opt(i).t || '')), on:f.chips[i].getAttribute('aria-pressed') === 'true', act:()=>f.chips[i].click()});
@@ -21,7 +21,7 @@ function lexFullTree(){
   return phtGroups().map(stage=>({id:'=' + stage.l, t:stage.l, c:stage.idx.map(i=>TABS[i]).filter(sec=>SECTIONS.includes(sec)).map(sec=>({id:sec.id, t:sec.title,
     c:sec.fields.filter(f=>!f.noOut && f.opts && (f.type === 'sel' ? f.el : f.type === 'multi' && f.chips) && f.wrapEl && !f.wrapEl.hidden).map(f=>lfField(sec, f)).filter(n=>n.c.length)})).filter(n=>n.c.length)})).filter(n=>n.c.length);
 }
-const lfCount = n => n.c ? n.c.reduce((a, x)=>a + lfCount(x), 0) : n.on ? 1 : 0;
+const lfCount = n => n.c ? n.c.reduce((a, x)=>a + lfCount(x), 0) : n.on && !n.fixed ? 1 : 0;
 function lexFullDraw(tree, redraw, keep){
   const full = lexFullTree(), cur = TABS[active];
   if (!lfSeen){ lfSeen = true; full.forEach(s=>s.c.forEach(n=>{ if (cur && n.id === cur.id){ lfOpen.add(s.id); lfOpen.add(n.id); } })); }

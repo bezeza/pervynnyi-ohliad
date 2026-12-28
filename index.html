@@ -2910,6 +2910,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 .lf-v .lf-tag{margin-left:auto}
 .lex-tree .tv-typed{display:inline-block;margin:2px 0 6px 34px}
 .tv-bar input{flex:1 1 100%}
+.tv-text.empty::before{content:'Відмітьте що-небудь у дереві — тут зʼявиться текст.';color:var(--muted);font-weight:400}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2920,7 +2921,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.230 від 28.12.2026">v0.9.3.230 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.231 від 28.12.2026">v0.9.3.231 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5144,8 +5145,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.230', VDATE = '28.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.231', VDATE = '28.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.231', '28.12.2026', 'Виправлення дерева: не показує старі відмітки після нового пацієнта чи шаблону; пошук знаходить тиск і сатурацію; замок, порожній текст, лічильники.'],
   ['0.9.3.230', '28.12.2026', 'Дерево виглядає охайніше: лінії гілок, квадратики, виразні рівні й лічильники.'],
   ['0.9.3.229', '27.12.2026', '«Пунктики | Дерево» тепер і на телефоні: великі рядки, текст під деревом.'],
   ['0.9.3.228', '27.12.2026', 'Дерево підказує можливу суперечність: щось заперечено й тут же згадано.'],
@@ -26703,7 +26705,7 @@ const lfOpen = new Set();
 const lexBox = open => h('span', {class:'lex-box' + (open === undefined ? ' leaf' : ''), 'aria-hidden':'true'}, open === undefined ? '' : open ? '−' : '+');
 function lfField(sec, f){
   const lab = String(f.label || sec.title).replace(/\s*\(.*?\)\s*$/, ''), opt = i => O(f.opts[i]);
-  if (f.type === 'sel') return {id:sec.id + '.' + f.id, t:lab, c:f.opts.map((o, i)=>({t:g(String(opt(i).l || opt(i).t || '')), on:f.el.value === String(i), act:()=>{
+  if (f.type === 'sel') return {id:sec.id + '.' + f.id, t:lab, c:f.opts.map((o, i)=>({t:g(String(opt(i).l || opt(i).t || '')), on:f.el.value === String(i), fixed:!!f.headOnly, act:()=>{
     f.el.value = f.el.value === String(i) && !f.headOnly ? '' : String(i);
     f.el.dispatchEvent(new Event('input', {bubbles:true})); f.el.dispatchEvent(new Event('change', {bubbles:true})); }}))};
   const leaf = i => ({t:g(String(opt(i).t || '')), on:f.chips[i].getAttribute('aria-pressed') === 'true', act:()=>f.chips[i].click()});
@@ -26717,7 +26719,7 @@ function lexFullTree(){
   return phtGroups().map(stage=>({id:'=' + stage.l, t:stage.l, c:stage.idx.map(i=>TABS[i]).filter(sec=>SECTIONS.includes(sec)).map(sec=>({id:sec.id, t:sec.title,
     c:sec.fields.filter(f=>!f.noOut && f.opts && (f.type === 'sel' ? f.el : f.type === 'multi' && f.chips) && f.wrapEl && !f.wrapEl.hidden).map(f=>lfField(sec, f)).filter(n=>n.c.length)})).filter(n=>n.c.length)})).filter(n=>n.c.length);
 }
-const lfCount = n => n.c ? n.c.reduce((a, x)=>a + lfCount(x), 0) : n.on ? 1 : 0;
+const lfCount = n => n.c ? n.c.reduce((a, x)=>a + lfCount(x), 0) : n.on && !n.fixed ? 1 : 0;
 function lexFullDraw(tree, redraw, keep){
   const full = lexFullTree(), cur = TABS[active];
   if (!lfSeen){ lfSeen = true; full.forEach(s=>s.c.forEach(n=>{ if (cur && n.id === cur.id){ lfOpen.add(s.id); lfOpen.add(n.id); } })); }
@@ -26744,7 +26746,7 @@ function lfRow(n, redraw, keep, force, extra){
 /* ===== 0.9.3.223 · «Пунктики | Дерево»: два способи заповнювати той самий огляд =====
    «Дерево» займає місце форми: ліворуч етап → розділ → пункт → варіант із пошуком, праворуч готовий текст.
    Варіант натискає ту саму кнопку, що й у формі. Цифри, власні слова й свої варіанти — теж у дереві. */
-let tvOn = false, tvQuery = '';
+let tvOn = false, tvQuery = '', tvLastSec = '';
 try{ tvOn = localStorage.getItem('po.view') === 'tree'; }catch(e){}
 try{ if (typeof FS_SET_KEYS !== 'undefined' && !FS_SET_KEYS.includes('po.view')) FS_SET_KEYS.push('po.view'); }catch(e){}
 const TV_SEG = h('div', {class:'tvseg vseg', id:'tvSeg', role:'group', 'aria-label':'Як заповнювати'});
@@ -26763,6 +26765,8 @@ function tvAll(list, on){ list.forEach(n=>{ if (n.c){ on ? lfOpen.add(n.id) : lf
 function tvFilter(list, words, path){
   return list.map(n=>{ const p = path + ' ' + tvNorm(n.t);
     if (words.every(w=>p.includes(w))) return n;
+    if (n.typed){ const hit = n.typed.filter(f=>words.every(w=>tvNorm(p + ' ' + (f.label || '') + ' ' + tvCtrls(f).map(c=>c.getAttribute('aria-label') || '').join(' ')).includes(w)));
+      return hit.length ? Object.assign({}, n, {typed:hit}) : null; }
     if (!n.c) return null;
     const c = tvFilter(n.c, words, p); return c.length ? Object.assign({}, n, {c}) : null; }).filter(Boolean);
 }
@@ -26818,7 +26822,7 @@ function tvTree(){
 function tvField(f){
   return h('div', {class:'tv-field'}, h('span', {class:'tv-lab'}, String(f.label || '').replace(/\s*\(.*?\)\s*$/, '')), ...tvCtrls(f).map((src, k)=>{
     const p = src.cloneNode(false); p.removeAttribute('id'); p.removeAttribute('style'); p.value = src.value;
-    p.setAttribute('aria-label', src.getAttribute('aria-label') || f.label || ''); p.dataset.src = f.label + k;
+    p.setAttribute('aria-label', src.getAttribute('aria-label') || f.label || ''); p.dataset.src = f.label + k; p.readOnly = !!lkAt(PID) || src.readOnly;
     ['input', 'change'].forEach(ev=>p.addEventListener(ev, ()=>{ if (lkStop()){ p.value = src.value; return; } src.value = p.value; src.dispatchEvent(new Event(ev, {bubbles:true})); if (ev === 'input') tvShowText(); }));
     return p; }));
 }
@@ -26836,7 +26840,9 @@ tvText.before(tvWarn);
 function tvShowText(force){
   const locked = !!lkAt(PID);
   tvText.setAttribute('contenteditable', locked ? 'false' : 'true');
-  if (force || document.activeElement !== tvText) tvText.innerHTML = document.getElementById('out').innerHTML;
+  const out = document.getElementById('out');
+  if (force || document.activeElement !== tvText) tvText.innerHTML = out.innerHTML;
+  tvText.classList.toggle('empty', !itext(out).trim());
   tvWarn.hidden = !dirty;
 }
 tvText.addEventListener('input', ()=>{ const out = document.getElementById('out'); out.innerHTML = tvText.innerHTML; out.dispatchEvent(new Event('input', {bubbles:true})); tvWarn.hidden = !dirty; });
@@ -26877,6 +26883,8 @@ function tvDraw(){
 }
 function tvReveal(){
   const sec = TABS[active]; if (!sec) return;
+  if (tvQuery && tvLastSec !== sec.id){ tvQuery = ''; tvFind.value = ''; }   /* перейшли в інший розділ — старий пошук не ховає його */
+  tvLastSec = sec.id;
   tvTree().forEach(s=>s.c.forEach(n=>{ if (n.id === sec.id){ lfOpen.add(s.id); lfOpen.add(n.id); } }));
   tvDraw();
   const b = [...tvList.querySelectorAll('.lex-t.br')].find(x=>x.textContent.replace(/ · \d+$/, '') === sec.title);
@@ -26890,6 +26898,14 @@ function tvSet(on, keep){
 { const x0 = show; show = function(){ const r = x0.apply(this, arguments); try{ if (tvOn) tvReveal(); else tvDraw(); }catch(e){ poErr(e, 'дерево: розділ'); } return r; }; }
 { let t = 0; const sync = e => { if (!tvOn || !(e.target && e.target.closest && e.target.closest('#panels, .docbar, #ptbar'))) return; clearTimeout(t); t = setTimeout(tvDraw, 60); };
   document.addEventListener('click', sync); document.addEventListener('change', sync); }
+/* новий пацієнт, інший запис, шаблон, «Норма», скасування — усе закінчується update(): дерево йде слідом за формою */
+{ let t = 0; const u0 = update; update = function(){ const r = u0.apply(this, arguments);
+  if (tvOn || (lexFull && lexRedraw)){ clearTimeout(t); t = setTimeout(()=>{ try{ if (tvOn && !tvList.querySelector('.tv-own')) tvDraw(); if (lexFull && lexRedraw) lexRedraw(); }catch(e){ poErr(e, 'дерево: оновлення'); } }, 60); }
+  return r; }; }
+/* свої варіанти видно й у «Повному» дереві бічної панелі */
+{ const x0 = lexFullTree; lexFullTree = function(){
+  return x0.apply(this, arguments).map(stage=>Object.assign({}, stage, {c:stage.c.map(n=>{ const sec = SECTIONS.find(s=>s.id === n.id);
+    return Object.assign({}, n, {c:n.c.map(f=>{ const x = tvOwn(sec, f); return Object.assign({}, x, {c:x.c.map(l=>l.words ? Object.assign({}, l, {tools:null}) : l)}); })}); })})); }; }
 /* перехід до конкретного поля (пошук Ctrl+K, «Перевірка») веде у форму */
 { const x0 = goTab; goTab = function(id, fld){ if (fld && tvOn) tvSet(false, false); return x0.apply(this, arguments); }; }
 { const x0 = searchItems; searchItems = function(){ return x0.apply(this, arguments).map(it=>it.k === 'Дія' || it.k === 'Розділ' || it.k === 'Хвороба' ? it : Object.assign({}, it, {go:()=>{ if (tvOn) tvSet(false, false); it.go(); }})); }; }
