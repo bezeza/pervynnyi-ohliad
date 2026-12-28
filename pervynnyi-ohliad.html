@@ -26894,9 +26894,9 @@ function tvSet(on, keep){
 { let t = 0; const sync = e => { if (!tvOn || !(e.target && e.target.closest && e.target.closest('#panels, .docbar, #ptbar'))) return; clearTimeout(t); t = setTimeout(tvDraw, 60); };
   document.addEventListener('click', sync); document.addEventListener('change', sync); }
 /* новий пацієнт, інший запис, шаблон, «Норма», скасування — усе закінчується update(): дерево йде слідом за формою */
-{ let t = 0; const u0 = update; update = function(){ const r = u0.apply(this, arguments);
-  if (tvOn || (lexFull && lexRedraw)){ clearTimeout(t); t = setTimeout(()=>{ try{ if (tvOn && !tvList.querySelector('.tv-own')) tvDraw(); if (lexFull && lexRedraw) lexRedraw(); }catch(e){ poErr(e, 'дерево: оновлення'); } }, 60); }
-  return r; }; }
+{ let t = 0; onUpdate('749-tree', ()=>{
+  if (!tvOn && !(lexFull && lexRedraw)) return;
+  clearTimeout(t); t = setTimeout(()=>{ try{ if (tvOn && !tvList.querySelector('.tv-own')) tvDraw(); if (lexFull && lexRedraw) lexRedraw(); }catch(e){ poErr(e, 'дерево: оновлення'); } }, 60); }); }
 /* свої варіанти видно й у «Повному» дереві бічної панелі */
 { const x0 = lexFullTree; lexFullTree = function(){
   return x0.apply(this, arguments).map(stage=>Object.assign({}, stage, {c:stage.c.map(n=>{ const sec = SECTIONS.find(s=>s.id === n.id);
