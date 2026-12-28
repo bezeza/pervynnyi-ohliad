@@ -2692,8 +2692,7 @@ ok('Ноутбук: верхній рядок може переноситись'
   const first=all()[0]; first.click(); w.eval("DIARIES.push({dt:'', rec:'', html:'<p>запис</p>', data:diaryFields()})"); w.eval('tvDraw()');
   ok('Щоденник: те саме, що минулого разу, без позначки', !tv.querySelector('.lf-new') && !tv.querySelector('.lf-gone') && !tv.querySelector('[data-tv="like"]').hidden);
   all()[1].click(); ok('Щоденник: нове й зняте позначені', !!tv.querySelector('.lf-new') && /нове/.test(tv.textContent), sec);
-<<<<<<< HEAD
-  w.eval("DIARIES.length=0; tvSet(false); switchDoc('ohl'); clearAll(true)"); }
+  w.eval("PRESETS.splice(PRESETS.findIndex(p=>p.key==='__td'),1); DIARIES.length=0; tvSet(false); switchDoc('ohl'); clearAll(true)"); }
 // 0.9.3.228: підказка про суперечність
 { ok('Суперечність: «без X» і X поруч', w.eval("tvClash(['без набряків','набряки гомілок']).length")===1);
   ok('Суперечність: «X не вислуховуються» і X поруч', w.eval("tvClash(['хрипи не вислуховуються','поодинокі сухі хрипи']).length")===1);
@@ -2702,9 +2701,6 @@ ok('Ноутбук: верхній рядок може переноситись'
   const tv=doc.getElementById('treeView'), ta=w.eval("F('dyh.dod').el"); ta.value='хрипи не вислуховуються, поодинокі сухі хрипи'; ta.dispatchEvent(new w.Event('input',{bubbles:true})); w.eval('tvDraw()');
   ok('Суперечність: підказка над деревом із назвою розділу', /Перевірте: Органи дихання/.test(tv.querySelector('.tv-clash').textContent) && !tv.querySelector('.tv-clash').hidden);
   w.eval("tvSet(false); clearAll(true)"); }
-=======
-  w.eval("PRESETS.splice(PRESETS.findIndex(p=>p.key==='__td'),1); DIARIES.length=0; tvSet(false); switchDoc('ohl'); clearAll(true)"); }
->>>>>>> feat/tree-diary
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
