@@ -2703,6 +2703,12 @@ ok('Ноутбук: верхній рядок може переноситись'
   w.eval("tvSet(false); clearAll(true)"); }
 // 0.9.3.229: дерево на телефоні
 { const css=[...doc.querySelectorAll('style')].map(s=>s.textContent).join(''); ok('Дерево на телефоні: є стилі для вузького екрана', /max-width:899px\)\{\s*\.tvseg\{display:flex/.test(css.replace(/\n\s*/g,''))); }
+// 0.9.3.230: вигляд дерева
+{ w.eval("switchDoc('ohl'); clearAll(true); lfOpen.clear(); tvSet(false); goTab('dyh'); tvSet(true)");
+  const tv=doc.getElementById('treeView'); [...tv.querySelectorAll('.lex-t.br')].find(b=>/Перкусія/.test(b.textContent)).click(); tv.querySelector('.lf-v').click();
+  const v=tv.querySelector('.lf-v.on'); ok('Вигляд дерева: квадратик окремим значком, текст пункту без змін', !!v.querySelector('.lf-mark') && v.textContent.startsWith('☑ '));
+  ok('Вигляд дерева: лічильник на гілці', !!tv.querySelector('.lf-n') && / · \d+$/.test(tv.querySelector('.lf-n').textContent));
+  w.eval("tvSet(false); clearAll(true)"); }
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);
