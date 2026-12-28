@@ -35,11 +35,11 @@ function lexFullDraw(tree, redraw, keep){
 function lfRow(n, redraw, keep, force, extra){
 
     if (!n.c) return h('div', {class:'lex-n', role:'treeitem', 'aria-selected':n.on ? 'true' : 'false'}, h('div', {class:'lex-r'},
-      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : '') + (n.cls ? ' ' + n.cls : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, (n.on ? '☑ ' : '☐ ') + n.t, n.tag ? h('span', {class:'lf-tag'}, n.tag) : ''), n.tools ? n.tools() : null));
+      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : '') + (n.cls ? ' ' + n.cls : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, h('span', {class:'lf-mark', 'aria-hidden':'true'}, n.on ? '☑ ' : '☐ '), n.t, n.tag ? h('span', {class:'lf-tag'}, n.tag) : ''), n.tools ? n.tools() : null));
     const open = force || lfOpen.has(n.id), count = lfCount(n), flip = ()=>{ open ? lfOpen.delete(n.id) : lfOpen.add(n.id); redraw(); };
     return h('div', {class:'lex-n', role:'treeitem', 'aria-expanded':open ? 'true' : 'false'}, h('div', {class:'lex-r'},
       h('button', {type:'button', class:'lex-tw', 'aria-label':(open ? 'Згорнути ' : 'Розгорнути ') + n.t, onmousedown:keep, onclick:flip}, lexBox(open)),
-      h('button', {type:'button', class:'lex-t br', onmousedown:keep, onclick:flip}, n.t, count ? h('span', {class:'lf-n'}, ' · ' + count) : '')),
+      h('button', {type:'button', class:'lex-t br', onmousedown:keep, onclick:flip}, n.t, count ? h('span', {class:'lf-n'}, h('span', {class:'lf-dot'}, ' · '), String(count)) : '')),
       open ? h('div', {class:'lex-c', role:'group'}, ...n.c.map(x=>lfRow(x, redraw, keep, force, extra)), extra ? extra(n) : null) : null);
 }
 /* позначки в дереві — за формою: змінили у формі — дерево оновлюється */

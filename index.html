@@ -2880,6 +2880,36 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
   .tv-fields{margin-left:4px}.tv-field .tv-lab{flex:1 1 100%}
   .tv-text{white-space:pre-wrap;margin-top:6px}
 }
+
+/* 0.9.3.230 — вигляд дерева: лінії-«гілки», квадратики, чотири рівні (етап → розділ → пункт → варіант) */
+.lex-tree .lex-n{position:relative}
+.lex-tree .lex-r{align-items:center;gap:6px;min-height:30px}
+.lex-tree .lex-c{margin:0 0 0 10px;padding:0 0 0 14px;border:0}
+.lex-tree .lex-c>.lex-n::before{content:'';position:absolute;left:-14px;top:0;bottom:0;border-left:1px solid var(--line)}
+.lex-tree .lex-c>.lex-n::after{content:'';position:absolute;left:-14px;top:15px;width:12px;border-top:1px solid var(--line)}
+.lex-tree .lex-c>.lex-n:last-child::before{bottom:auto;height:15px}
+.lex-tree .lex-tw{flex:0 0 20px;display:flex;align-items:center;justify-content:center;padding:0;min-height:26px}
+.lex-box{width:16px;height:16px;border-radius:4px;border-color:var(--line);color:var(--accent);font-size:13px;box-shadow:0 1px 2px rgba(16,40,64,.08)}
+.lex-box.leaf{width:6px;height:6px;border:0;border-radius:50%;background:var(--line);box-shadow:none}
+.lex-tree .lex-r:has(>.lex-t.lf-v)>.lex-tw{flex:0 0 0;min-width:0;overflow:hidden}
+.lex-tree .lex-r:has(>.lex-t.lf-v)>.lex-tw{visibility:hidden}
+.lex-tree .lex-t{border-radius:var(--r-s);padding:4px 8px;line-height:1.35}
+.lex-tree .lex-t.br{display:flex;align-items:center;gap:8px}
+.lex-tree>.lex-n{margin-bottom:4px}
+.lex-tree>.lex-n>.lex-r{background:var(--accent-soft);border-radius:var(--r-s);padding:2px 4px}
+.lex-tree>.lex-n>.lex-r .lex-t{font-weight:700;font-size:var(--fs-2);text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:none}
+.lex-tree>.lex-n>.lex-c>.lex-n>.lex-r .lex-t.br{font-weight:700;font-size:var(--fs-3)}
+.lex-tree>.lex-n>.lex-c>.lex-n>.lex-c>.lex-n>.lex-r .lex-t.br{font-weight:600;color:var(--muted)}
+.lf-n{min-width:18px;padding:0 6px;border-radius:9px;background:var(--accent);color:var(--surface);font-size:var(--fs-1);line-height:18px;text-align:center;text-transform:none;letter-spacing:0}
+.lf-dot{display:none}
+.lex-tree .lf-v{display:flex;align-items:flex-start;gap:9px;font-weight:400}
+.lex-tree .lf-v.on{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.lf-mark{flex:0 0 15px;height:15px;margin-top:2px;border:1.5px solid var(--muted);border-radius:4px;box-sizing:border-box;font-size:0;background:var(--surface)}
+.lf-v.on .lf-mark{border-color:var(--accent);background:var(--accent)}
+.lf-v.on .lf-mark::after{content:'';display:block;width:4px;height:8px;margin:0 0 0 4px;border:solid var(--surface);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lf-v .lf-tag{margin-left:auto}
+.lex-tree .tv-typed{display:inline-block;margin:2px 0 6px 34px}
+.tv-bar input{flex:1 1 100%}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D5B8A">
@@ -2890,7 +2920,7 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.229 від 27.12.2026">v0.9.3.229 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.230 від 28.12.2026">v0.9.3.230 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5114,8 +5144,9 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.229', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.230', VDATE = '28.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.230', '28.12.2026', 'Дерево виглядає охайніше: лінії гілок, квадратики, виразні рівні й лічильники.'],
   ['0.9.3.229', '27.12.2026', '«Пунктики | Дерево» тепер і на телефоні: великі рядки, текст під деревом.'],
   ['0.9.3.228', '27.12.2026', 'Дерево підказує можливу суперечність: щось заперечено й тут же згадано.'],
   ['0.9.3.227', '27.12.2026', 'Дерево в щоденнику: кнопка «Як минулий запис», а нове й зняте проти нього позначене.'],
@@ -26700,11 +26731,11 @@ function lexFullDraw(tree, redraw, keep){
 function lfRow(n, redraw, keep, force, extra){
 
     if (!n.c) return h('div', {class:'lex-n', role:'treeitem', 'aria-selected':n.on ? 'true' : 'false'}, h('div', {class:'lex-r'},
-      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : '') + (n.cls ? ' ' + n.cls : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, (n.on ? '☑ ' : '☐ ') + n.t, n.tag ? h('span', {class:'lf-tag'}, n.tag) : ''), n.tools ? n.tools() : null));
+      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : '') + (n.cls ? ' ' + n.cls : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, h('span', {class:'lf-mark', 'aria-hidden':'true'}, n.on ? '☑ ' : '☐ '), n.t, n.tag ? h('span', {class:'lf-tag'}, n.tag) : ''), n.tools ? n.tools() : null));
     const open = force || lfOpen.has(n.id), count = lfCount(n), flip = ()=>{ open ? lfOpen.delete(n.id) : lfOpen.add(n.id); redraw(); };
     return h('div', {class:'lex-n', role:'treeitem', 'aria-expanded':open ? 'true' : 'false'}, h('div', {class:'lex-r'},
       h('button', {type:'button', class:'lex-tw', 'aria-label':(open ? 'Згорнути ' : 'Розгорнути ') + n.t, onmousedown:keep, onclick:flip}, lexBox(open)),
-      h('button', {type:'button', class:'lex-t br', onmousedown:keep, onclick:flip}, n.t, count ? h('span', {class:'lf-n'}, ' · ' + count) : '')),
+      h('button', {type:'button', class:'lex-t br', onmousedown:keep, onclick:flip}, n.t, count ? h('span', {class:'lf-n'}, h('span', {class:'lf-dot'}, ' · '), String(count)) : '')),
       open ? h('div', {class:'lex-c', role:'group'}, ...n.c.map(x=>lfRow(x, redraw, keep, force, extra)), extra ? extra(n) : null) : null);
 }
 /* позначки в дереві — за формою: змінили у формі — дерево оновлюється */
