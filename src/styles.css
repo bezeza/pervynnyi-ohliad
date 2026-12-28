@@ -2864,3 +2864,10 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
 .lex-tree .tv-typed{display:inline-block;margin:2px 0 6px 34px}
 .tv-bar input{flex:1 1 100%}
 .tv-text.empty::before{content:'Відмітьте що-небудь у дереві — тут зʼявиться текст.';color:var(--muted);font-weight:400}
+
+/* телефон: текст уже є в смузі внизу й у вкладці «Текст»; кнопки — під палець */
+@media screen and (max-width:899px){
+  .tv .tv-right{display:none}
+  .tv .lex-tree .lex-tw{min-height:40px}
+  .tv .tv-bar .btn,.tv .tv-typed{min-height:40px}
+}
