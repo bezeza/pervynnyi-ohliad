@@ -2685,12 +2685,14 @@ ok('Ноутбук: верхній рядок може переноситись'
   w.eval("PRESETS.splice(PRESETS.findIndex(p=>p.key==='__tv'),1); tvSet(false); goTab('dyh'); clearAll(true)"); }
 // 0.9.3.227: що змінилось проти минулого щоденника
 { w.eval("switchDoc('shch'); clearAll(true); DIARIES.length=0; lfOpen.clear(); tvSet(false)");
+  w.eval("PRESETS.push({key:'__td', name:'Шаблон для перевірки щоденника', custom:true, group:'my', skarhy:[], set:{}})");
   const sec=w.eval("(()=>{ const s=SECTIONS.find(s=>DSEC.includes(s.id) && s.fields.some(f=>f.type==='sel' && !f.wrapEl.hidden && f.opts.length>1)); goTab(s.id); tvSet(true); return s.id; })()");
-  const tv=doc.getElementById('treeView'), all=()=>{ tv.querySelector('[data-tv="expand"]').click(); return [...tv.querySelectorAll('.lf-v')]; };
+  const tv=doc.getElementById('treeView'), all=()=>{ tv.querySelector('[data-tv="expand"]').click(); const title=w.eval(`SECTIONS.find(s=>s.id==='${sec}').title`); return [...[...tv.querySelectorAll('.lex-t.br')].find(b=>b.textContent.replace(/ · \d+$/,'')===title).closest('.lex-n').querySelectorAll('.lf-v')]; };
   ok('Щоденник: без попередніх записів позначок немає', all().length>0 && !tv.querySelector('.lf-tag') && tv.querySelector('[data-tv="like"]').hidden);
   const first=all()[0]; first.click(); w.eval("DIARIES.push({dt:'', rec:'', html:'<p>запис</p>', data:diaryFields()})"); w.eval('tvDraw()');
   ok('Щоденник: те саме, що минулого разу, без позначки', !tv.querySelector('.lf-new') && !tv.querySelector('.lf-gone') && !tv.querySelector('[data-tv="like"]').hidden);
   all()[1].click(); ok('Щоденник: нове й зняте позначені', !!tv.querySelector('.lf-new') && /нове/.test(tv.textContent), sec);
+<<<<<<< HEAD
   w.eval("DIARIES.length=0; tvSet(false); switchDoc('ohl'); clearAll(true)"); }
 // 0.9.3.228: підказка про суперечність
 { ok('Суперечність: «без X» і X поруч', w.eval("tvClash(['без набряків','набряки гомілок']).length")===1);
@@ -2700,6 +2702,9 @@ ok('Ноутбук: верхній рядок може переноситись'
   const tv=doc.getElementById('treeView'), ta=w.eval("F('dyh.dod').el"); ta.value='хрипи не вислуховуються, поодинокі сухі хрипи'; ta.dispatchEvent(new w.Event('input',{bubbles:true})); w.eval('tvDraw()');
   ok('Суперечність: підказка над деревом із назвою розділу', /Перевірте: Органи дихання/.test(tv.querySelector('.tv-clash').textContent) && !tv.querySelector('.tv-clash').hidden);
   w.eval("tvSet(false); clearAll(true)"); }
+=======
+  w.eval("PRESETS.splice(PRESETS.findIndex(p=>p.key==='__td'),1); DIARIES.length=0; tvSet(false); switchDoc('ohl'); clearAll(true)"); }
+>>>>>>> feat/tree-diary
 ok('Без помилок JavaScript', errs.length===0, errs.join(' | '));
  console.log(R.join('\n')); console.log('\nРазом: '+R.filter(x=>x[0]==='✅').length+' з '+R.length);
  process.exit(R.some(x=>x[0]==='❌')?1:0);

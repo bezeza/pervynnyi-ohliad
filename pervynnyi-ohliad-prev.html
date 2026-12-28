@@ -2816,12 +2816,59 @@ body.lex-on #cbDlg{left:0}@media (min-width:1100px){body.lex-on #cbDlg{left:var(
   #print .rf-list li{display:flex;gap:1.5mm;break-inside:avoid;margin:0 0 .5mm}
   #print .rf-box{flex:0 0 3mm;height:3mm;border:1px solid #000;font-size:8pt;line-height:3mm;text-align:center}
 }
+
+/* чотири вкладки етапів */
+.gtabs{display:none}
+@media screen and (min-width:900px){
+  .gtabs:not([hidden]){display:flex;gap:4px;margin:4px 0 8px;border-bottom:2px solid var(--line)}
+  .gt-b{flex:1 1 0;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--muted);font:600 var(--fs-3)/1.2 var(--f-ui);padding:9px 6px;cursor:pointer}
+  .gt-b:hover{color:var(--ink)}
+  .gt-b[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+  body.grpview #tabs .tgrp.gt-off{display:none}
+}
+@media print{.gtabs{display:none!important}}
+
+/* дерево з «+ / −» і лініями */
+.lex-box{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid var(--muted);border-radius:2px;background:var(--surface);font:700 12px/1 var(--f-ui);color:var(--ink)}
+.lex-box.leaf{border:0;width:11px;height:0;border-top:1px dotted var(--muted);border-radius:0;background:none}
+.lex-tree .lex-c{margin-left:10px;padding-left:6px;border-left:1px dotted var(--muted)}
+.lex-all{display:flex;gap:4px;margin:2px 0 6px}
+.lex-t.lf-v.on{color:var(--accent);font-weight:600}
+.lf-n{color:var(--accent);font-weight:600}
+
+/* «Пунктики | Дерево» */
+.tvseg,.tv{display:none}
+@media screen and (min-width:900px){
+  .tvseg{display:flex;width:max-content;margin:4px 0 8px}
+  .tv:not([hidden]){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+  body.treeview #panels,body.treeview #tabnav{display:none}
+  .tv-left,.tv-right{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:10px}
+  .tv-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .tv-bar input{flex:1;min-width:200px}
+  .tv-list{max-height:calc(100vh - 230px);min-height:240px;overflow:auto}
+  .tv-right{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}
+  .tv-text{white-space:pre-wrap;margin-top:6px;font-size:var(--fs-2)}
+  .tv-typed{margin:2px 0 8px 24px}
+}
+@media print{.tvseg,.tv{display:none!important}}
+
+.tv-fields{margin:4px 0 6px 24px;display:grid;gap:6px}
+.tv-field{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tv-field .tv-lab{flex:0 0 170px;font-size:var(--fs-1);color:var(--muted)}
+.tv-field input{width:110px}.tv-field input[type=text],.tv-field textarea{flex:1;min-width:200px}
+.tv-add{display:flex;gap:6px;flex:1;margin:2px 0 4px 24px}.tv-add input{flex:1;min-width:160px}
+.tv-mine{display:flex;gap:2px}
+.tv-text[contenteditable="true"]{border:1px dashed var(--line);border-radius:var(--r-s);padding:6px}
+.tv-warn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:var(--fs-1);color:#8a5a00}
+.tv-warn[hidden]{display:none}
+
+.lf-tag{margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-1);color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.220 від 27.12.2026">v0.9.3.220 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
+  <h1 class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%231D5B8A%22/%3E%3Cg id=%22art%22%3E%3Crect x=%2264%22 y=%22104%22 width=%22384%22 height=%22262%22 rx=%2226%22 fill=%22%23fff%22/%3E%3Cpath d=%22M196 410 H316 M256 366 V410%22 stroke=%22%23E2ECF5%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M102 190 c12 -40 26 40 38 0 s26 40 38 0 s26 40 38 0%22 fill=%22none%22 stroke=%22%238FA6B8%22 stroke-width=%2216%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M246 190 H272%22 stroke=%22%238FA6B8%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M284 172 l20 18 l-20 18%22 fill=%22none%22 stroke=%22%23B3261E%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M102 258 H352 M102 314 H292%22 stroke=%22%231D5B8A%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(312 316) rotate(-50)%22%3E%3Cpath d=%22M0 0 L24 -18 H138 V18 H24 Z%22 fill=%22%23F2B544%22/%3E%3Crect x=%22138%22 y=%22-18%22 width=%2232%22 height=%2236%22 rx=%228%22 fill=%22%23B3261E%22/%3E%3Cpath d=%22M0 0 L24 -18 V18 Z%22 fill=%22%2315212C%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" width="40" height="40"><span class="bt"><span class="bn">Первинний огляд <span class="vbadge" id="vBadge" title="Версія 0.9.3.225 від 27.12.2026">v0.9.3.225 бета</span></span><small class="author">від <a href="https://github.com/bezeza" target="_blank" rel="noopener">bezeza</a></small><small id="subT" class="hide-m">Стаціонар · генератор тексту огляду, шкали, критерії госпіталізації</small></span></h1>
   <div class="seg" id="modeSeg" role="group" aria-label="Напрям">
     <button type="button" data-mode="hosp" aria-pressed="true">Стаціонар</button>
     <button type="button" data-mode="amb" aria-pressed="false">Амбулаторно</button>
@@ -5045,8 +5092,13 @@ function clearAll(forRestore){
 
 /* 0.10, етап 6: під час побудови update() лише позначає, що оновлення потрібне (див. 101-boot.js) */
 { const u0 = update; update = function(){ if (PO_BOOT){ PO_BOOT_UPD = true; return; } return u0.apply(this, arguments); }; }
-const VERSION = '0.9.3.220', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
+const VERSION = '0.9.3.225', VDATE = '27.12.2026', STAGE = 'бета', AUTHOR = 'bezeza';
 const CHANGELOG = [
+  ['0.9.3.225', '27.12.2026', 'Дерево: угорі гілка «Часті» — те, що ви відмічаєте найчастіше.'],
+  ['0.9.3.224', '27.12.2026', 'У режимі «Дерево»: цифри й свої слова, власні варіанти в будь-якій гілці, керування з клавіатури, правка готового тексту.'],
+  ['0.9.3.223', '27.12.2026', 'Перемикач «Пунктики | Дерево»: заповнювати кнопками форми або деревом із пошуком і готовим текстом поруч.'],
+  ['0.9.3.222', '27.12.2026', 'Дерево фраз: значки «+ / −» з лініями; «Повне» — увесь огляд деревом, клік по варіанту натискає кнопку у формі.'],
+  ['0.9.3.221', '27.12.2026', 'Вкладки «Пацієнт · Анамнез · Огляд · Висновок»: усі розділи вкладки на одній сторінці. Пошук Ctrl+K знаходить кнопки-варіанти (напр. «задишку»), ЕКГ, резервну копію, лікарняний.'],
   ['0.9.3.220', '27.12.2026', '«≡ Фрази» тепер у шапці поруч із «Текст» і «Друк»; кнопка під полями помітніша. У дерево поля можна додати всі готові варіанти розділу.'],
   ['0.9.3.219', '27.12.2026', 'Резервна копія й файл перенесення тепер містять дерево фраз, свої бланки та список обстежень.'],
   ['0.9.3.218', '27.12.2026', 'Виправлено: під замком запису «Норма всюди», шаблони, скасування й вставка з ШІ не змінюють форму; довгі пункти листа обстежень більше не обрізаються на друку. «Нова госпіталізація» переносить лист уточнених діагнозів.'],
@@ -17401,19 +17453,22 @@ const OPG = { on:false, qe:true, lock:0, raf:0 };
 /* 0.9.3.116: за замовчуванням — по одному розділу (лікар: «дуже довгі гортання»); однією сторінкою — лише якщо обрано */
 try{ OPG.on = localStorage.getItem('po.onepage') === '1'; OPG.qe = localStorage.getItem('po.qedit') !== '0'; }catch(e){}
 const OP_SKIP = ['hv', 'calc', 'tpl', 'set', 'help'];
-function opSet(){ return tabOrder().filter(i=>TABS[i] && !OP_SKIP.includes(TABS[i].id)); }
+/* grp — режим «вкладками»: на одній сторінці лише розділи вкладки, де стоїть розділ i */
+function opSet(i){ const all = tabOrder().filter(k=>TABS[k] && !OP_SKIP.includes(TABS[k].id));
+  const k = i === undefined ? active : i; return OPG.grp && all.includes(k) ? all.filter(n=>tabGroupLabel(n) === tabGroupLabel(k)) : all; }
 function opScrollTo(el, off){ OPG.lock = Date.now(); const y = el.getBoundingClientRect().top + window.scrollY - (off || 70); window.scrollTo({top:Math.max(0, y)}); }
 { const s0 = show; show = function(i){
     try{ qeClose(); }catch(e){}
-    const set = OPG.on ? opSet() : [], on = set.includes(i);
+    const set = OPG.on ? opSet(i) : [], on = set.includes(i);
     document.body.classList.toggle('onepage', on);
     const r = s0.apply(this, arguments);
+    TABS.forEach(t=>{ t.panel.style.order = ''; });
     if (on){
       set.forEach((k, n)=>{ const t = TABS[k]; t.panel.hidden = false; t.panel.style.order = n; });
       try{ if (set.some(k=>TABS[k].id === 'dx') && TABS[i].id !== 'dx') dxPanel(); }catch(e){}
       try{ if (set.some(k=>TABS[k] === RXT) && TABS[i] !== RXT) renderRx(); }catch(e){}
       if (!OPG.quiet) opScrollTo(TABS[i].panel);
-    } else TABS.forEach(t=>{ t.panel.style.order = ''; });
+    }
     return r;
   }; }
 { const gf0 = goField; goField = function(){ OPG.lock = Date.now() + 600; return gf0.apply(this, arguments); }; }
@@ -25937,7 +25992,7 @@ function lexOpen(key){
   const where = h('div', {class:'lex-where'});
   function row(n){
     const kids = n.c.length > 0, open = lexOpenSet.has(n);
-    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? (open ? '▾' : '▸') : '·');
+    const tw = h('button', {type:'button', class:'lex-tw', 'aria-label': open ? 'Згорнути' : 'Розгорнути', onmousedown:keep, onclick:()=>{ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); }}, kids ? lexBox(open) : lexBox());
     const name = h('button', {type:'button', class:'lex-t' + (kids ? ' br' : '') + (lexSel === n && lexEdit ? ' sel' : ''), onmousedown:keep, onclick:()=>{
       if (lexEdit){ lexSel = n; inp.value = n.t; draw(); return; }
       if (kids){ open ? lexOpenSet.delete(n) : lexOpenSet.add(n); draw(); } else lexInsert(g(n.t));
@@ -25948,10 +26003,12 @@ function lexOpen(key){
   function draw(){
     edit.setAttribute('aria-pressed', lexEdit ? 'true' : 'false');
     tools.hidden = !lexEdit;
-    tree.innerHTML = ''; where.innerHTML = '';
+    const top = tree.scrollTop; tree.innerHTML = ''; where.innerHTML = '';
     const fieldKey = lexKey || lexKeyOf(lexLast);
-    if (fieldKey) where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'own', 'aria-pressed':lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexKey = fieldKey; lexSel = null; draw(); }}, 'Дерево поля'),
-      h('button', {type:'button', class:'btn sm', 'data-lex':'all', 'aria-pressed':lexKey ? 'false' : 'true', onmousedown:keep, onclick:()=>{ lexKey = null; lexSel = null; draw(); }}, 'Загальне'));
+    if (fieldKey) where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'own', 'aria-pressed':!lexFull && lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexFull = false; lexKey = fieldKey; lexSel = null; draw(); }}, 'Дерево поля'));
+    where.append(h('button', {type:'button', class:'btn sm', 'data-lex':'all', 'aria-pressed':!lexFull && !lexKey ? 'true' : 'false', onmousedown:keep, onclick:()=>{ lexFull = false; lexKey = null; lexSel = null; draw(); }}, 'Загальне'),
+      h('button', {type:'button', class:'btn sm', 'data-lex':'full', 'aria-pressed':lexFull ? 'true' : 'false', title:'Увесь огляд деревом: етап → розділ → пункт → варіант', onmousedown:keep, onclick:()=>{ lexFull = true; lexEdit = false; lexSel = null; draw(); }}, 'Повне'));
+    edit.hidden = punct.hidden = lexFull; if (lexFull){ tools.hidden = true; lexFullDraw(tree, draw, keep); tree.scrollTop = top; return; }
     if (lexKey){
       tree.append(h('div', {class:'lex-top'}, lexFieldTitle(lexKey)));
       if (!view().length){
@@ -26535,6 +26592,270 @@ function bkApply(defs, replace){
   if (rf && (replace || !rfSaved())){ rfSave(rf.filter(x=>typeof x === 'string').slice(0, 60)); done.push('список обстежень'); }
   return done.join(', ');
 }
+/* ===== 0.9.3.221 · чотири вкладки: Пацієнт · Анамнез · Огляд · Висновок =====
+   Замість переходів по одному розділу: вкладка показує всі свої розділи на одній сторінці, а зміст ліворуч —
+   лише їх. Вмикається натисканням на вкладку; повернути — «Вигляд» → «Розділи» → «По одному». */
+try{ OPG.grp = localStorage.getItem('po.grptabs') === '1'; if (OPG.grp) OPG.on = true; }catch(e){ OPG.grp = false; }
+try{ if (typeof FS_SET_KEYS !== 'undefined' && !FS_SET_KEYS.includes('po.grptabs')) FS_SET_KEYS.push('po.grptabs'); }catch(e){}
+const GT_BAR = h('div', {class:'gtabs', id:'gtabs', role:'group', 'aria-label':'Вкладки: етапи огляду'});
+$('#panels').before(GT_BAR);
+function gtRender(){
+  const G = phtGroups(), cur = phtGroupOf(active);
+  GT_BAR.hidden = G.length < 2;
+  GT_BAR.replaceChildren(...G.map(g=>h('button', {type:'button', class:'gt-b', 'aria-pressed':OPG.grp && g.l === cur ? 'true' : 'false',
+    title:'Усі розділи «' + g.l + '» на одній сторінці', onclick:()=>gtOpen(g.l)}, g.l)));
+  document.body.classList.toggle('grpview', !!OPG.grp && !!cur);
+  document.querySelectorAll('#tabs .tgrp').forEach(box=>{ const l = box.querySelector('.tgl'), name = l ? l.textContent : '';
+    box.classList.toggle('gt-off', !!OPG.grp && !!cur && G.some(g=>g.l === name) && name !== cur); });
+}
+function gtOpen(label){
+  const g = phtGroups().find(x=>x.l === label); if (!g) return;
+  OPG.grp = true; try{ localStorage.setItem('po.grptabs', '1'); }catch(e){}
+  show(g.idx[0]); OPG.on = true; try{ localStorage.setItem('po.onepage', '1'); }catch(e){}
+  show(g.idx[0]); try{ renderViewCtl(); }catch(e){}
+  window.scrollTo({top:0});
+}
+/* вибір у «Вигляді» вимикає вкладки */
+{ const x0 = oneSecSet; oneSecSet = function(on){ OPG.grp = false; try{ localStorage.removeItem('po.grptabs'); }catch(e){} const r = x0.apply(this, arguments); try{ gtRender(); }catch(e){} return r; }; }
+{ const x0 = renderTabNav; renderTabNav = function(){ const r = x0.apply(this, arguments); try{ gtRender(); }catch(e){ poErr(e, 'вкладки'); } return r; }; }
+{ const x0 = show; show = function(){ const r = x0.apply(this, arguments); try{ gtRender(); }catch(e){ poErr(e, 'вкладки'); } return r; }; }
+try{ gtRender(); if (OPG.grp) opApply(); }catch(e){ poErr(e, 'вкладки: запуск'); }
+
+/* ===== пошук: кнопки-варіанти полів і дії, яких у Ctrl+K не було ===== */
+{ const x0 = searchItems; searchItems = function(){
+  const L = x0.apply(this, arguments);
+  const act = (t, s, go) => L.push({k:'Дія', t, s, go});
+  act('Резервна копія: зберегти у файл', 'копія бекап зберегти дані', ()=>exportAll());
+  act('Журнал обстежень', 'ЕКГ аналізи рентген УЗД ЕхоКГ лабораторія', ()=>labsOpen());
+  act('Лист обстежень із галочками', 'направлення ЕКГ аналізи друк для пацієнта', ()=>rfOpen());
+  if (!tabOrder().some(i=>TABS[i].id === 'eln')) act('Лікарняний (листок непрацездатності)', 'є в режимі «Амбулаторія»', ()=>toast('Листок непрацездатності є в режимі «Амбулаторія» — перемкніть «Профіль» угорі.'));
+  SECTIONS.forEach(sc=>{ const i = TABS.indexOf(sc); if (i < 0 || !sc.tab || sc.tab.hidden) return;
+    sc.fields.forEach(f=>{ if (!f.opts || (f.type !== 'sel' && f.type !== 'multi')) return;
+      f.opts.forEach((o, k)=>{ const t = String(O(o).t || ''); if (t.length < 3 || t.includes('{')) return;
+        L.push({k:sc.short || sc.title, t, s:f.label || '', go:()=>{ show(i); setTimeout(()=>{ const el = (f.chips && f.chips[k]) || f.el || f.wrapEl; if (!el) return;
+          for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+          if (f.wrapEl && !el.getClientRects().length && f.wrapEl.querySelector('.cg')){ f.wrapEl.classList.add('si-open'); try{ siTglText(); }catch(e){} }
+          el.scrollIntoView({block:'center'}); try{ el.focus({preventScroll:true}); }catch(e){} }, 60); }}); }); }); });
+  return L; }; }
+/* ===== 0.9.3.222 · дерево з «+ / −» і повне дерево огляду =====
+   Повне дерево будується з самої форми: етап → розділ → пункт → (група скарг) → варіант. Клік по варіанту натискає
+   ту саму кнопку, що й у формі, тож речення складає програма, а позначки в дереві й формі завжди однакові.
+   Власні фрази лікаря лишаються в «Дерево поля» і «Загальне». */
+let lexFull = false, lfSeen = false;
+const lfOpen = new Set();
+const lexBox = open => h('span', {class:'lex-box' + (open === undefined ? ' leaf' : ''), 'aria-hidden':'true'}, open === undefined ? '' : open ? '−' : '+');
+function lfField(sec, f){
+  const lab = String(f.label || sec.title).replace(/\s*\(.*?\)\s*$/, ''), opt = i => O(f.opts[i]);
+  if (f.type === 'sel') return {id:sec.id + '.' + f.id, t:lab, c:f.opts.map((o, i)=>({t:g(String(opt(i).l || opt(i).t || '')), on:f.el.value === String(i), act:()=>{
+    f.el.value = f.el.value === String(i) && !f.headOnly ? '' : String(i);
+    f.el.dispatchEvent(new Event('input', {bubbles:true})); f.el.dispatchEvent(new Event('change', {bubbles:true})); }}))};
+  const leaf = i => ({t:g(String(opt(i).t || '')), on:f.chips[i].getAttribute('aria-pressed') === 'true', act:()=>f.chips[i].click()});
+  const groups = new Map();
+  f.chips.forEach((c, i)=>{ const box = c.closest('.cg'), head = box && box.querySelector('.cgl, b, h4'), name = (head && head.textContent.trim()) || '';
+    if (!groups.has(name)) groups.set(name, []); groups.get(name).push(leaf(i)); });
+  const kids = groups.size > 1 ? [...groups].map(([name, c])=>({id:sec.id + '.' + f.id + '.' + name, t:name || 'Інші', c})) : [...groups.values()][0] || [];
+  return {id:sec.id + '.' + f.id, t:lab, c:kids};
+}
+function lexFullTree(){
+  return phtGroups().map(stage=>({id:'=' + stage.l, t:stage.l, c:stage.idx.map(i=>TABS[i]).filter(sec=>SECTIONS.includes(sec)).map(sec=>({id:sec.id, t:sec.title,
+    c:sec.fields.filter(f=>!f.noOut && f.opts && (f.type === 'sel' ? f.el : f.type === 'multi' && f.chips) && f.wrapEl && !f.wrapEl.hidden).map(f=>lfField(sec, f)).filter(n=>n.c.length)})).filter(n=>n.c.length)})).filter(n=>n.c.length);
+}
+const lfCount = n => n.c ? n.c.reduce((a, x)=>a + lfCount(x), 0) : n.on ? 1 : 0;
+function lexFullDraw(tree, redraw, keep){
+  const full = lexFullTree(), cur = TABS[active];
+  if (!lfSeen){ lfSeen = true; full.forEach(s=>s.c.forEach(n=>{ if (cur && n.id === cur.id){ lfOpen.add(s.id); lfOpen.add(n.id); } })); }
+  const all = (list, on) => list.forEach(n=>{ if (n.c){ on ? lfOpen.add(n.id) : lfOpen.delete(n.id); all(n.c, on); } });
+  tree.append(h('div', {class:'lex-all'},
+    h('button', {type:'button', class:'btn sm', 'data-lex':'expand', onmousedown:keep, onclick:()=>{ all(full, true); redraw(); }}, '+ Розгорнути все'),
+    h('button', {type:'button', class:'btn sm', 'data-lex':'collapse', onmousedown:keep, onclick:()=>{ all(full, false); redraw(); }}, '− Згорнути все')));
+  tree.append(...full.map(n=>lfRow(n, redraw, keep)));
+}
+/* один вузол дерева; force — пошук: усе знайдене розкрите; extra(n) — додатковий вміст гілки */
+function lfRow(n, redraw, keep, force, extra){
+
+    if (!n.c) return h('div', {class:'lex-n', role:'treeitem', 'aria-selected':n.on ? 'true' : 'false'}, h('div', {class:'lex-r'},
+      h('span', {class:'lex-tw'}, lexBox()), h('button', {type:'button', class:'lex-t lf-v' + (n.on ? ' on' : '') + (n.cls ? ' ' + n.cls : ''), 'aria-pressed':n.on ? 'true' : 'false', onmousedown:keep, onclick:()=>{ if (lkStop()) return; n.act(); redraw(); }}, (n.on ? '☑ ' : '☐ ') + n.t, n.tag ? h('span', {class:'lf-tag'}, n.tag) : ''), n.tools ? n.tools() : null));
+    const open = force || lfOpen.has(n.id), count = lfCount(n), flip = ()=>{ open ? lfOpen.delete(n.id) : lfOpen.add(n.id); redraw(); };
+    return h('div', {class:'lex-n', role:'treeitem', 'aria-expanded':open ? 'true' : 'false'}, h('div', {class:'lex-r'},
+      h('button', {type:'button', class:'lex-tw', 'aria-label':(open ? 'Згорнути ' : 'Розгорнути ') + n.t, onmousedown:keep, onclick:flip}, lexBox(open)),
+      h('button', {type:'button', class:'lex-t br', onmousedown:keep, onclick:flip}, n.t, count ? h('span', {class:'lf-n'}, ' · ' + count) : '')),
+      open ? h('div', {class:'lex-c', role:'group'}, ...n.c.map(x=>lfRow(x, redraw, keep, force, extra)), extra ? extra(n) : null) : null);
+}
+/* позначки в дереві — за формою: змінили у формі — дерево оновлюється */
+{ let t = 0; const sync = e => { if (!lexFull || !lexRedraw || !(e.target && e.target.closest && e.target.closest('#panels, #tabs, #gtabs'))) return; clearTimeout(t); t = setTimeout(()=>{ if (lexRedraw) lexRedraw(); }, 60); };
+  document.addEventListener('click', sync); document.addEventListener('change', sync); }
+/* ===== 0.9.3.223 · «Пунктики | Дерево»: два способи заповнювати той самий огляд =====
+   «Дерево» займає місце форми: ліворуч етап → розділ → пункт → варіант із пошуком, праворуч готовий текст.
+   Варіант натискає ту саму кнопку, що й у формі. Цифри, власні слова й свої варіанти — теж у дереві. */
+let tvOn = false, tvQuery = '';
+try{ tvOn = localStorage.getItem('po.view') === 'tree'; }catch(e){}
+try{ if (typeof FS_SET_KEYS !== 'undefined' && !FS_SET_KEYS.includes('po.view')) FS_SET_KEYS.push('po.view'); }catch(e){}
+const TV_SEG = h('div', {class:'tvseg vseg', id:'tvSeg', role:'group', 'aria-label':'Як заповнювати'});
+const TV = h('div', {class:'tv', id:'treeView', hidden:''});
+const tvList = h('div', {class:'tv-list lex-tree', role:'tree'});
+const tvText = h('div', {class:'tv-text', 'aria-label':'Готовий текст'});
+const tvFind = h('input', {type:'search', id:'tvFind', placeholder:'Пошук у дереві: хрип, набряк, задиш…', 'aria-label':'Пошук у дереві'});
+const tvTool = (label, id, fn) => h('button', {type:'button', class:'btn sm', 'data-tv':id, onclick:fn}, label);
+TV.append(h('div', {class:'tv-left'}, h('div', {class:'tv-bar'}, tvFind,
+  tvTool('+ Розгорнути все', 'expand', ()=>{ tvAll(tvTree(), true); tvDraw(); }), tvTool('− Згорнути все', 'collapse', ()=>{ tvAll(tvTree(), false); tvDraw(); })), tvList),
+  h('div', {class:'tv-right'}, h('b', {}, 'Готовий текст'), tvText));
+$('#panels').before(TV_SEG, TV);
+tvFind.addEventListener('input', ()=>{ tvQuery = tvFind.value; tvDraw(); });
+const tvNorm = t => String(t).toLowerCase().replace(/[’ʼ']/g, '');
+function tvAll(list, on){ list.forEach(n=>{ if (n.c){ on ? lfOpen.add(n.id) : lfOpen.delete(n.id); tvAll(n.c, on); } }); }
+function tvFilter(list, words, path){
+  return list.map(n=>{ const p = path + ' ' + tvNorm(n.t);
+    if (words.every(w=>p.includes(w))) return n;
+    if (!n.c) return null;
+    const c = tvFilter(n.c, words, p); return c.length ? Object.assign({}, n, {c}) : null; }).filter(Boolean);
+}
+/* дерево показуємо лише там, де є з чого будувати; пацієнт, шаблони, налаштування — як завжди */
+const TV_TYPED = ['text', 'line', 'num', 'numsel', 'date', 'time', 'period'];
+const tvSeen = f => f.wrapEl && !f.wrapEl.hidden && !f.noOut && !f.loc;
+const tvCtrls = f => [...f.wrapEl.querySelectorAll('textarea, input:not([type=search]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden])')];
+/* поле «своїми словами» розділу — туди лягають власні варіанти */
+const tvWords = sec => { const L = sec.fields.filter(f=>f.type === 'text' && f.el && tvSeen(f)); return L.find(f=>f.id === 'dod') || L[0] || null; };
+const tvRe = t => new RegExp('(^|[,.;\\n]\\s*)' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s*($|[,.;\\n]))');
+function tvToggle(f, t){
+  const v = f.el.value, re = tvRe(t);
+  f.el.value = re.test(v) ? v.replace(re, '$1').replace(/([,;])\s*(?=[,;.])/g, '').replace(/^[\s,;]+|[\s,;]+$/g, '')
+    : v.trim() ? v.replace(/[\s,]+$/, '') + (/[.!?;:]\s*$/.test(v) ? ' ' : ', ') + t : t;
+  f.el.dispatchEvent(new Event('input', {bubbles:true}));
+}
+let tvAdding = null, tvRename = null, tvDel = null;
+function tvSaveOwn(key, text){
+  const t = String(text || '').trim().slice(0, 1000); if (!t) return false;
+  if (lexTotal() >= LEX_MAX){ toast('Забагато фраз — видаліть зайві'); return false; }
+  const r = lexRoot(key); if (!r.c.some(x=>x.t === t)) r.c.push({t, c: []});
+  lexSave(); return true;
+}
+/* поле введення власної фрази прямо в дереві: Enter — зберегти, Esc — передумати */
+function tvInput(value, done){
+  const i = h('input', {type:'text', class:'tv-own', value, maxlength:'1000', placeholder:'Ваша фраза — і Enter', 'aria-label':'Ваш варіант'});
+  i.addEventListener('keydown', e=>{ e.stopPropagation(); if (e.key === 'Enter'){ e.preventDefault(); done(i.value); } else if (e.key === 'Escape'){ tvAdding = tvRename = null; tvDraw(); } });
+  return h('span', {class:'tv-add'}, i, h('button', {type:'button', class:'btn sm', 'data-tv':'save', onclick:()=>done(i.value)}, 'Зберегти'));
+}
+/* власні варіанти гілки — та сама «Дерево поля» лексичного конструктора (po.lexicon, входить у резервну копію) */
+function tvOwn(sec, node){
+  const words = tvWords(sec), key = node.id; if (!words) return node;
+  const mine = ((lexRootOf(key) || {}).c || []).filter(x=>!x.c.length);
+  const leaves = mine.map(x=>({t:x.t, on:tvRe(x.t).test(words.el.value), act:()=>tvToggle(words, x.t), tools:()=>{
+    const id = key + '|' + x.t;
+    if (tvRename === id) return tvInput(x.t, v=>{ const t = v.trim(); if (t) x.t = t.slice(0, 1000); lexSave(); tvRename = null; tvDraw(); });
+    return h('span', {class:'tv-mine'},
+      h('button', {type:'button', class:'lex-ins', 'data-tv':'ren', title:'Переписати', 'aria-label':'Переписати: ' + x.t, onclick:()=>{ tvRename = id; tvDraw(); tvList.querySelector('.tv-own')?.focus(); }}, '✎'),
+      h('button', {type:'button', class:'lex-ins', 'data-tv':'del', title:'Видалити свій варіант', 'aria-label':'Видалити: ' + x.t, onclick:()=>{
+        if (tvDel !== id){ tvDel = id; tvDraw(); return; } tvDel = null; const r = lexRootOf(key); r.c.splice(r.c.indexOf(x), 1); lexSave(); tvDraw(); }}, tvDel === id ? 'Точно?' : '✕'));
+  }}));
+  return Object.assign({}, node, {own:sec, c:[...node.c, ...leaves]});
+}
+function tvTree(){
+  return phtGroups().map(stage=>({id:'=' + stage.l, t:stage.l, c:stage.idx.map(i=>TABS[i]).filter(sec=>SECTIONS.includes(sec)).map(sec=>{
+    const c = sec.fields.filter(f=>!f.noOut && f.opts && (f.type === 'sel' ? f.el : f.type === 'multi' && f.chips) && tvSeen(f)).map(f=>tvOwn(sec, lfField(sec, f))).filter(n=>n.c.length);
+    const typed = sec.fields.filter(f=>TV_TYPED.includes(f.type) && tvSeen(f) && tvCtrls(f).length);
+    if (typed.length) c.push({id:sec.id + '.#', t:'Цифри і свої слова', typed, c:[]});
+    return {id:sec.id, t:sec.title, c};
+  }).filter(n=>n.c.length)})).filter(n=>n.c.length);
+}
+/* поле форми в дереві: копія, що пише у справжнє поле */
+function tvField(f){
+  return h('div', {class:'tv-field'}, h('span', {class:'tv-lab'}, String(f.label || '').replace(/\s*\(.*?\)\s*$/, '')), ...tvCtrls(f).map((src, k)=>{
+    const p = src.cloneNode(false); p.removeAttribute('id'); p.removeAttribute('style'); p.value = src.value;
+    p.setAttribute('aria-label', src.getAttribute('aria-label') || f.label || ''); p.dataset.src = f.label + k;
+    ['input', 'change'].forEach(ev=>p.addEventListener(ev, ()=>{ if (lkStop()){ p.value = src.value; return; } src.value = p.value; src.dispatchEvent(new Event(ev, {bubbles:true})); if (ev === 'input') tvShowText(); }));
+    return p; }));
+}
+function tvBranch(n){
+  if (n.typed) return h('div', {class:'tv-fields'}, ...n.typed.map(tvField));
+  if (!n.own) return null;
+  if (tvAdding === n.id) return tvInput('', v=>{ if (tvSaveOwn(n.id, v)){ tvAdding = null; tvDraw(); } });
+  return h('button', {type:'button', class:'more tv-typed', 'data-tv':'own', onclick:()=>{ tvAdding = n.id; tvDraw(); tvList.querySelector('.tv-own')?.focus(); }}, '+ свій варіант');
+}
+const tvHas = i => !!TABS[i] && SECTIONS.includes(TABS[i]) && tvTree().some(s=>s.c.some(n=>n.id === TABS[i].id));
+/* --- готовий текст праворуч: його можна правити, як у вікні «Текст» --- */
+const tvWarn = h('div', {class:'tv-warn', hidden:''}, h('span', {}, 'Текст правлено вручну: нові відмітки в нього не потраплять.'),
+  h('button', {type:'button', class:'btn sm', 'data-tv':'regen', onclick:()=>{ document.getElementById('regen').click(); tvShowText(true); }}, 'Оновити з форми (правки зникнуть)'));
+tvText.before(tvWarn);
+function tvShowText(force){
+  const locked = !!lkAt(PID);
+  tvText.setAttribute('contenteditable', locked ? 'false' : 'true');
+  if (force || document.activeElement !== tvText) tvText.innerHTML = document.getElementById('out').innerHTML;
+  tvWarn.hidden = !dirty;
+}
+tvText.addEventListener('input', ()=>{ const out = document.getElementById('out'); out.innerHTML = tvText.innerHTML; out.dispatchEvent(new Event('input', {bubbles:true})); tvWarn.hidden = !dirty; });
+tvText.addEventListener('paste', e=>{ e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+/* --- клавіатура: ↑↓ по рядках, → розкрити, ← згорнути, Enter — відмітити --- */
+const tvRows = () => [...tvList.querySelectorAll('button.lex-t')];
+tvList.addEventListener('keydown', e=>{
+  const b = e.target.closest && e.target.closest('button.lex-t'); if (!b) return;
+  const L = tvRows(), i = L.indexOf(b), go = j => { if (L[j]) L[j].focus(); else if (j < 0) tvFind.focus(); };
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); go(i + (e.key === 'ArrowDown' ? 1 : -1)); }
+  else if (e.key === 'ArrowRight' && b.classList.contains('br')){ e.preventDefault(); if (b.closest('.lex-n').getAttribute('aria-expanded') === 'false') b.click(); else go(i + 1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); const node = b.closest('.lex-n');
+    if (b.classList.contains('br') && node.getAttribute('aria-expanded') === 'true') b.click();
+    else { const up = node.parentElement.closest('.lex-n'); if (up) up.querySelector('button.lex-t').focus(); } }
+});
+tvFind.addEventListener('keydown', e=>{
+  if (e.key === 'ArrowDown'){ e.preventDefault(); tvRows()[0]?.focus(); }
+  else if (e.key === 'Enter'){ e.preventDefault(); tvList.querySelector('.lf-v')?.click(); }
+});
+/* доповнення дерева: tree(вузли) → вузли; draw() — після перемальовування */
+const TV_HOOKS = {tree:[], draw:[]};
+function tvDraw(){
+  const show_ = tvOn && tvHas(active);
+  TV.hidden = !show_; document.body.classList.toggle('treeview', show_);
+  TV_SEG.replaceChildren(...[[false, 'Пунктики'], [true, 'Дерево']].map(([on, l])=>h('button', {type:'button', 'aria-pressed':tvOn === on ? 'true' : 'false', onclick:()=>tvSet(on)}, l)));
+  if (!show_) return;
+  const words = tvNorm(tvQuery.trim()).split(/\s+/).filter(Boolean);
+  let full = tvTree(); TV_HOOKS.tree.forEach(fn=>{ try{ full = fn(full); }catch(e){ poErr(e, 'дерево: доповнення'); } }); if (words.length) full = tvFilter(full, words, '');
+  /* перемальовування не забирає курсор: повертаємо фокус на той самий рядок або поле */
+  const top = tvList.scrollTop, ae = document.activeElement, SEL = 'button.lex-t, .tv-fields input, .tv-fields textarea';
+  const at = ae && tvList.contains(ae) ? [...tvList.querySelectorAll(SEL)].indexOf(ae) : -1, pos = at >= 0 ? ae.selectionStart : null;
+  tvList.replaceChildren(...full.map(n=>lfRow(n, tvDraw, undefined, words.length > 0, tvBranch)));
+  if (!full.length) tvList.append(h('p', {class:'chips-hint'}, 'Нічого не знайдено'));
+  tvList.scrollTop = top;
+  if (at >= 0){ const el = tvList.querySelectorAll(SEL)[at]; if (el){ el.focus({preventScroll:true}); if (pos != null) try{ el.setSelectionRange(pos, pos); }catch(e){} } }
+  tvShowText();
+  TV_HOOKS.draw.forEach(fn=>{ try{ fn(); }catch(e){ poErr(e, 'дерево: доповнення'); } });
+}
+function tvReveal(){
+  const sec = TABS[active]; if (!sec) return;
+  tvTree().forEach(s=>s.c.forEach(n=>{ if (n.id === sec.id){ lfOpen.add(s.id); lfOpen.add(n.id); } }));
+  tvDraw();
+  const b = [...tvList.querySelectorAll('.lex-t.br')].find(x=>x.textContent.replace(/ · \d+$/, '') === sec.title);
+  if (b) tvList.scrollTop += b.getBoundingClientRect().top - tvList.getBoundingClientRect().top;   /* гортаємо лише дерево, не сторінку */
+}
+/* keep = false — тимчасово (перехід із пошуку чи перевірки), вибір не запамʼятовується */
+function tvSet(on, keep){
+  tvOn = !!on; if (keep !== false) try{ localStorage.setItem('po.view', on ? 'tree' : 'form'); }catch(e){}
+  if (tvOn) tvReveal(); else tvDraw();
+}
+{ const x0 = show; show = function(){ const r = x0.apply(this, arguments); try{ if (tvOn) tvReveal(); else tvDraw(); }catch(e){ poErr(e, 'дерево: розділ'); } return r; }; }
+{ let t = 0; const sync = e => { if (!tvOn || !(e.target && e.target.closest && e.target.closest('#panels, .docbar, #ptbar'))) return; clearTimeout(t); t = setTimeout(tvDraw, 60); };
+  document.addEventListener('click', sync); document.addEventListener('change', sync); }
+/* перехід до конкретного поля (пошук Ctrl+K, «Перевірка») веде у форму */
+{ const x0 = goTab; goTab = function(id, fld){ if (fld && tvOn) tvSet(false, false); return x0.apply(this, arguments); }; }
+{ const x0 = searchItems; searchItems = function(){ return x0.apply(this, arguments).map(it=>it.k === 'Дія' || it.k === 'Розділ' || it.k === 'Хвороба' ? it : Object.assign({}, it, {go:()=>{ if (tvOn) tvSet(false, false); it.go(); }})); }; }
+try{ tvDraw(); }catch(e){ poErr(e, 'дерево: запуск'); }
+/* ===== 0.9.3.225 · «Часті» вгорі дерева =====
+   Лічимо лише назви пунктів, які лікар відмічає в дереві (без пацієнтів і дат); від двох разів — у «Часті». */
+const TF_KEY = 'po.freq';
+function tfLoad(){ try{ const o = JSON.parse(localStorage.getItem(TF_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } }
+function tfCount(id){ const o = tfLoad(); o[id] = (+o[id] || 0) + 1;
+  const top = Object.entries(o).sort((a,b)=>b[1] - a[1]).slice(0, 300);
+  try{ localStorage.setItem(TF_KEY, JSON.stringify(Object.fromEntries(top))); }catch(e){} }
+TV_HOOKS.tree.push(full=>{
+  const freq = tfLoad(), found = [];
+  const walk = (n, sec, field) => {
+    if (n.c) return Object.assign({}, n, {c:n.c.map(x=>walk(x, sec, field || n.id))});
+    const id = field + '|' + n.t, leaf = Object.assign({}, n, {act:()=>{ const was = n.on; n.act(); if (!was) tfCount(id); }});
+    if (freq[id] >= 2) found.push({n:freq[id], leaf:Object.assign({}, leaf, {t:sec + ': ' + n.t, tools:null})});
+    return leaf;
+  };
+  const out = full.map(stage=>Object.assign({}, stage, {c:stage.c.map(sec=>Object.assign({}, sec, {c:sec.c.map(f=>f.typed ? f : walk(f, sec.t, ''))}))}));
+  if (found.length) out.unshift({id:'~freq', t:'Часті', c:found.sort((a,b)=>b.n - a.n).slice(0, 12).map(x=>x.leaf)});
+  return out;
+});
 </script>
 
 </body>
